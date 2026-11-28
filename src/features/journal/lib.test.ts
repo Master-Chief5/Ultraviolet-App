@@ -62,7 +62,10 @@ describe('text helpers', () => {
       heading: 'Grace is enough.',
       excerpt: 'And more after.',
     });
-    expect(cardText({ title: 'T', body: 'Body text' })).toEqual({ heading: 'T', excerpt: 'Body text' });
+    expect(cardText({ title: 'T', body: 'Body text' })).toEqual({
+      heading: 'T',
+      excerpt: 'Body text',
+    });
   });
 
   it('keeps paragraphs and line breaks', () => {
@@ -72,8 +75,17 @@ describe('text helpers', () => {
 
   it('validates composer passages', () => {
     expect(passageFromParams({})).toBeUndefined();
-    expect(passageFromParams({ bookId: 'jhn', chapter: 3, verse: 16, endVerse: 99 })).toEqual({ bookId: 'JHN', chapter: 3, verse: 16, endVerse: 36 });
-    expect(passageFromParams({ bookId: 'JHN', chapter: 3, verse: 16, endVerse: 2 })).toEqual({ bookId: 'JHN', chapter: 3, verse: 16 });
+    expect(passageFromParams({ bookId: 'jhn', chapter: 3, verse: 16, endVerse: 99 })).toEqual({
+      bookId: 'JHN',
+      chapter: 3,
+      verse: 16,
+      endVerse: 36,
+    });
+    expect(passageFromParams({ bookId: 'JHN', chapter: 3, verse: 16, endVerse: 2 })).toEqual({
+      bookId: 'JHN',
+      chapter: 3,
+      verse: 16,
+    });
     expect(passageFromParams({ bookId: 'JHN', chapter: 22 })).toBe('invalid');
     expect(passageFromParams({ bookId: 'XYZ', chapter: 1 })).toBe('invalid');
     expect(passageFromParams({ bookId: 'JHN' })).toBe('invalid');
@@ -88,8 +100,20 @@ describe('text helpers', () => {
 });
 
 describe('search and filters', () => {
-  const a = entry({ title: 'Lean not', body: 'Trust with all your heart', tags: ['trust'], ref: { bookId: 'PRO', chapter: 3 }, mood: 'curious' });
-  const b = entry({ body: 'Do not worry about tomorrow', kind: 'prayer', via: 'voice', tags: ['anxiety'], ref: { bookId: 'MAT', chapter: 6 } });
+  const a = entry({
+    title: 'Lean not',
+    body: 'Trust with all your heart',
+    tags: ['trust'],
+    ref: { bookId: 'PRO', chapter: 3 },
+    mood: 'curious',
+  });
+  const b = entry({
+    body: 'Do not worry about tomorrow',
+    kind: 'prayer',
+    via: 'voice',
+    tags: ['anxiety'],
+    ref: { bookId: 'MAT', chapter: 6 },
+  });
   const c = entry({ body: 'Café thoughts, mercy renewed', kind: 'note', via: 'mixed' });
   const all = [a, b, c];
 
@@ -116,7 +140,11 @@ describe('search and filters', () => {
 });
 
 describe('tags', () => {
-  const all = [entry({ tags: ['hope', 'grace'] }), entry({ tags: ['hope'] }), entry({ tags: ['grief'] })];
+  const all = [
+    entry({ tags: ['hope', 'grace'] }),
+    entry({ tags: ['hope'] }),
+    entry({ tags: ['grief'] }),
+  ];
   it('counts and suggests', () => {
     const counts = tagCounts(all);
     expect(counts[0]).toEqual({ tag: 'hope', count: 2 });
@@ -131,7 +159,11 @@ describe('tags', () => {
 
 describe('grouping, stats, on this day', () => {
   it('groups by month in order', () => {
-    const list = sortEntries([entry({ day: '2026-10-02' }), entry({ day: '2026-11-03' }), entry({ day: '2026-11-01' })]);
+    const list = sortEntries([
+      entry({ day: '2026-10-02' }),
+      entry({ day: '2026-11-03' }),
+      entry({ day: '2026-11-01' }),
+    ]);
     const groups = groupByMonth(list, 'en-US');
     expect(groups.map((g) => g.key)).toEqual(['2026-11', '2026-10']);
     expect(groups[0].label).toBe('November 2026');
@@ -139,7 +171,12 @@ describe('grouping, stats, on this day', () => {
   });
 
   it('counts words and days', () => {
-    expect(journalStats([entry({ body: 'a b c', title: 'd', day: '2026-01-01' }), entry({ body: 'e', day: '2026-01-01' })])).toEqual({
+    expect(
+      journalStats([
+        entry({ body: 'a b c', title: 'd', day: '2026-01-01' }),
+        entry({ body: 'e', day: '2026-01-01' }),
+      ]),
+    ).toEqual({
       entries: 2,
       words: 5,
       days: 1,
@@ -177,10 +214,17 @@ describe('export', () => {
     mood: 'curious',
     createdAt: '2026-11-02T08:00:00.000Z',
   });
-  const e2 = entry({ body: 'Untitled thought here. More.', kind: 'prayer', createdAt: '2026-11-05T08:00:00.000Z' });
+  const e2 = entry({
+    body: 'Untitled thought here. More.',
+    kind: 'prayer',
+    createdAt: '2026-11-05T08:00:00.000Z',
+  });
 
   it('builds markdown newest first', () => {
-    const md = journalToMarkdown([e1, e2], { formatDate: fmt, now: new Date('2026-11-28T00:00:00Z') });
+    const md = journalToMarkdown([e1, e2], {
+      formatDate: fmt,
+      now: new Date('2026-11-28T00:00:00Z'),
+    });
     expect(md.startsWith('# Selah journal\n')).toBe(true);
     expect(md).toContain('_2 entries · exported 2026-11-28_');
     expect(md.indexOf('## Untitled thought here.')).toBeLessThan(md.indexOf('## Lean not'));
@@ -212,7 +256,8 @@ describe('prompts', () => {
   });
   it('avoids the current prompt and cycles', () => {
     const list = promptsFor('reflection', true);
-    for (let i = 0; i < 20; i++) expect(pickPrompt('reflection', true, () => 0, list[0])).not.toBe(list[0]);
+    for (let i = 0; i < 20; i++)
+      expect(pickPrompt('reflection', true, () => 0, list[0])).not.toBe(list[0]);
     expect(pickPrompt('reflection', true, () => 0.9999)).toBe(list[list.length - 1]);
     expect(nextPrompt('reflection', true, list[list.length - 1])).toBe(list[0]);
     expect(nextPrompt('prayer', false, 'not in list')).toBe(promptsFor('prayer', false)[0]);

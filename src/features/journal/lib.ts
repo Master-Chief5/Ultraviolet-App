@@ -4,13 +4,23 @@
  */
 import { formatChapter, formatVerse, getBook, versesInChapter, type BookId } from '@/lib/canon';
 import { parseDayKey, type DayKey } from '@/lib/dates';
-import { MOODS, wordCount, type EntryKind, type JournalEntry, type Mood, type PassageRef } from '@/store/journal';
+import {
+  MOODS,
+  wordCount,
+  type EntryKind,
+  type JournalEntry,
+  type Mood,
+  type PassageRef,
+} from '@/store/journal';
 import { KIND_LABEL } from './prompts';
 
 // ───────────────────────────── references ─────────────────────────────
 
 /** "John 3", "John 3:16–18"; undefined when the book is unknown. */
-export function refLabel(ref: PassageRef | undefined, opts: { short?: boolean } = {}): string | undefined {
+export function refLabel(
+  ref: PassageRef | undefined,
+  opts: { short?: boolean } = {},
+): string | undefined {
   if (!ref || !getBook(ref.bookId)) return undefined;
   return ref.verse
     ? formatVerse(ref.bookId, ref.chapter, ref.verse, ref.endVerse, opts)
@@ -21,7 +31,12 @@ export function refLabel(ref: PassageRef | undefined, opts: { short?: boolean } 
  * The passage named by composer URL params: undefined when none was given, 'invalid' when the
  * book, chapter or verse does not exist. A reversed or out-of-range end verse is dropped.
  */
-export function passageFromParams(o: { bookId?: BookId; chapter?: number; verse?: number; endVerse?: number }): PassageRef | undefined | 'invalid' {
+export function passageFromParams(o: {
+  bookId?: BookId;
+  chapter?: number;
+  verse?: number;
+  endVerse?: number;
+}): PassageRef | undefined | 'invalid' {
   if (!o.bookId && !o.chapter) return undefined;
   const book = o.bookId ? getBook(o.bookId.toUpperCase()) : undefined;
   if (!book || !o.chapter || o.chapter > book.chapterCount) return 'invalid';
@@ -47,7 +62,10 @@ export function excerpt(text: string, max = 200): string {
   if (flat.length <= max) return flat;
   const cut = flat.slice(0, max + 1);
   const space = cut.lastIndexOf(' ');
-  const base = (space > max * 0.6 ? cut.slice(0, space) : flat.slice(0, max)).replace(/[\s,;:.–—-]+$/, '');
+  const base = (space > max * 0.6 ? cut.slice(0, space) : flat.slice(0, max)).replace(
+    /[\s,;:.–—-]+$/,
+    '',
+  );
   return `${base}…`;
 }
 
@@ -59,12 +77,16 @@ export function firstLine(body: string, max = 64): string {
 }
 
 /** What a card shows: a heading and the excerpt beneath it (without repeating the heading). */
-export function cardText(e: Pick<JournalEntry, 'title' | 'body'>, max = 200): { heading: string; excerpt: string } {
+export function cardText(
+  e: Pick<JournalEntry, 'title' | 'body'>,
+  max = 200,
+): { heading: string; excerpt: string } {
   if (e.title.trim()) return { heading: e.title.trim(), excerpt: excerpt(e.body, max) };
   const heading = firstLine(e.body);
   const flat = e.body.replace(/\s+/g, ' ').trim();
   const bare = heading.replace(/…$/, '');
-  const rest = !heading.endsWith('…') && flat.startsWith(bare) ? flat.slice(bare.length).trim() : flat;
+  const rest =
+    !heading.endsWith('…') && flat.startsWith(bare) ? flat.slice(bare.length).trim() : flat;
   return { heading, excerpt: excerpt(rest, max) };
 }
 
@@ -93,10 +115,7 @@ export function hasFilters(f: JournalFilters): boolean {
 }
 
 function fold(s: string): string {
-  return s
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase();
+  return s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
 /** Everything searchable about an entry, folded once. */
@@ -104,8 +123,15 @@ export function haystack(e: JournalEntry): string {
   const ref = refLabel(e.ref);
   const book = e.ref ? getBook(e.ref.bookId) : undefined;
   return fold(
-    [e.title, e.body, e.tags.map((t) => `#${t}`).join(' '), ref ?? '', book?.abbr ?? '', e.prompt ?? '', KIND_LABEL[e.kind] ?? '']
-      .join('\n'),
+    [
+      e.title,
+      e.body,
+      e.tags.map((t) => `#${t}`).join(' '),
+      ref ?? '',
+      book?.abbr ?? '',
+      e.prompt ?? '',
+      KIND_LABEL[e.kind] ?? '',
+    ].join('\n'),
   );
 }
 
@@ -153,11 +179,18 @@ export function sortEntries(entries: readonly JournalEntry[]): JournalEntry[] {
 export function tagCounts(entries: readonly JournalEntry[]): Array<{ tag: string; count: number }> {
   const map = new Map<string, number>();
   for (const e of entries) for (const t of e.tags) map.set(t, (map.get(t) ?? 0) + 1);
-  return [...map.entries()].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+  return [...map.entries()]
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 
 /** Tag suggestions for the composer: used tags starting with (then containing) the typed text. */
-export function suggestTags(all: ReadonlyArray<{ tag: string }>, typed: string, taken: readonly string[], limit = 6): string[] {
+export function suggestTags(
+  all: ReadonlyArray<{ tag: string }>,
+  typed: string,
+  taken: readonly string[],
+  limit = 6,
+): string[] {
   const q = normalizeTag(typed);
   const free = all.map((t) => t.tag).filter((t) => !taken.includes(t));
   if (!q) return free.slice(0, limit);
@@ -194,7 +227,11 @@ export function groupByMonth(entries: readonly JournalEntry[], locale?: string):
     let g = groups[groups.length - 1];
     if (!g || g.key !== key) {
       const d = parseDayKey(`${key}-01`);
-      g = { key, label: d.toLocaleDateString(locale, { month: 'long', year: 'numeric' }), entries: [] };
+      g = {
+        key,
+        label: d.toLocaleDateString(locale, { month: 'long', year: 'numeric' }),
+        entries: [],
+      };
       groups.push(g);
     }
     g.entries.push(e);
@@ -222,12 +259,18 @@ export function journalStats(entries: readonly JournalEntry[]): JournalStats {
  * Entries written on this calendar day (same day of the month) in an earlier month or year,
  * newest first. Same-date-in-earlier-years come before same-day-in-earlier-months.
  */
-export function onThisDay(entries: readonly JournalEntry[], today: DayKey, limit = 3): JournalEntry[] {
+export function onThisDay(
+  entries: readonly JournalEntry[],
+  today: DayKey,
+  limit = 3,
+): JournalEntry[] {
   const dom = today.slice(8, 10);
   const md = today.slice(5, 10);
   const earlier = entries.filter((e) => e.day < today && e.day.slice(8, 10) === dom);
   const rank = (e: JournalEntry) => (e.day.slice(5, 10) === md ? 0 : 1);
-  return [...earlier].sort((a, b) => rank(a) - rank(b) || b.createdAt.localeCompare(a.createdAt)).slice(0, limit);
+  return [...earlier]
+    .sort((a, b) => rank(a) - rank(b) || b.createdAt.localeCompare(a.createdAt))
+    .slice(0, limit);
 }
 
 /** "A year ago", "3 months ago", "2 years ago" — for "on this day". */
@@ -235,13 +278,17 @@ export function agoLabel(day: DayKey, today: DayKey): string {
   const a = parseDayKey(day);
   const b = parseDayKey(today);
   const months = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
-  if (months % 12 === 0 && months >= 12) return months === 12 ? 'A year ago today' : `${months / 12} years ago today`;
+  if (months % 12 === 0 && months >= 12)
+    return months === 12 ? 'A year ago today' : `${months / 12} years ago today`;
   if (months === 1) return 'A month ago today';
   return `${months} months ago today`;
 }
 
 /** Older (earlier) and newer neighbours of an entry in time. */
-export function neighbours(entries: readonly JournalEntry[], id: string): { older?: JournalEntry; newer?: JournalEntry } {
+export function neighbours(
+  entries: readonly JournalEntry[],
+  id: string,
+): { older?: JournalEntry; newer?: JournalEntry } {
   const sorted = sortEntries(entries);
   const i = sorted.findIndex((e) => e.id === id);
   if (i < 0) return {};
@@ -291,7 +338,15 @@ export function journalToMarkdown(entries: readonly JournalEntry[], o: ExportOpt
     `_${sorted.length} ${sorted.length === 1 ? 'entry' : 'entries'} · exported ${fmt((o.now ?? new Date()).toISOString())}_`,
   ];
   for (const e of sorted) {
-    out.push('', '---', '', `## ${heading(e).replace(/\n/g, ' ')}`, '', `*${entryMeta(e, fmt).join(' · ')}*`, '');
+    out.push(
+      '',
+      '---',
+      '',
+      `## ${heading(e).replace(/\n/g, ' ')}`,
+      '',
+      `*${entryMeta(e, fmt).join(' · ')}*`,
+      '',
+    );
     if (e.prompt) out.push(`> ${e.prompt}`, '');
     out.push(e.body.trim());
     if (e.tags.length) out.push('', `Tags: ${e.tags.map((t) => `#${t}`).join(' ')}`);
@@ -303,7 +358,10 @@ export function journalToMarkdown(entries: readonly JournalEntry[], o: ExportOpt
 export function journalToText(entries: readonly JournalEntry[], o: ExportOptions = {}): string {
   const fmt = o.formatDate ?? defaultDate;
   const sorted = sortEntries(entries);
-  const out: string[] = ['SELAH JOURNAL', `${sorted.length} ${sorted.length === 1 ? 'entry' : 'entries'}, exported ${fmt((o.now ?? new Date()).toISOString())}`];
+  const out: string[] = [
+    'SELAH JOURNAL',
+    `${sorted.length} ${sorted.length === 1 ? 'entry' : 'entries'}, exported ${fmt((o.now ?? new Date()).toISOString())}`,
+  ];
   for (const e of sorted) {
     out.push('', '* * *', '', heading(e), entryMeta(e, fmt).join(' · '), '');
     if (e.prompt) out.push(`(${e.prompt})`, '');

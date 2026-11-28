@@ -50,7 +50,7 @@ export function BookSheet({ progress, focusChapter, onClose }: BookSheetProps) {
 
   const openChapter = (chapter: number) => {
     if (!book) return;
-    onClose();
+    // Leave the sheet in history so Back returns to it.
     navigate(to.read(book.id, chapter));
   };
 
@@ -93,8 +93,8 @@ export function BookSheet({ progress, focusChapter, onClose }: BookSheetProps) {
               value={mode}
               onChange={setMode}
               options={[
-                { value: 'mark', label: 'Tick it off' },
-                { value: 'open', label: 'Open it' },
+                { value: 'mark', label: 'Tick off' },
+                { value: 'open', label: 'Open' },
               ]}
             />
           </div>

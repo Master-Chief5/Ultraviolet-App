@@ -35,16 +35,26 @@ export interface DictationDockProps {
   onUseKeyboard: () => void;
 }
 
-export function DictationDock({ d, words, armed, onDisarm, floatingInterim, onUseKeyboard }: DictationDockProps) {
+export function DictationDock({
+  d,
+  words,
+  armed,
+  onDisarm,
+  floatingInterim,
+  onUseKeyboard,
+}: DictationDockProps) {
   const { snap } = d;
   const listening = snap.status === 'listening';
   const starting = snap.status === 'requesting';
   const elapsed = useElapsed(snap.since, listening);
 
   let notice: (DictationNotice & { kind: 'error' | 'pause' }) | undefined;
-  if (snap.status === 'error' && snap.error) notice = { ...describeError(snap.error, platform()), kind: 'error' };
-  else if (snap.status === 'paused' && snap.pause) notice = { ...describePause(snap.pause), kind: 'pause' };
-  else if (armed && !d.supported) notice = { ...describeError('unsupported', platform()), kind: 'error' };
+  if (snap.status === 'error' && snap.error)
+    notice = { ...describeError(snap.error, platform()), kind: 'error' };
+  else if (snap.status === 'paused' && snap.pause)
+    notice = { ...describePause(snap.pause), kind: 'pause' };
+  else if (armed && !d.supported)
+    notice = { ...describeError('unsupported', platform()), kind: 'error' };
 
   const showInvite = armed && d.supported && snap.status === 'idle';
 
@@ -73,14 +83,21 @@ export function DictationDock({ d, words, armed, onDisarm, floatingInterim, onUs
   return (
     <>
       <p className="sr-only" aria-live="polite">
-        {listening ? 'Listening. Speak, and your words will appear on the page.' : starting ? 'Opening the microphone' : ''}
+        {listening
+          ? 'Listening. Speak, and your words will appear on the page.'
+          : starting
+            ? 'Opening the microphone'
+            : ''}
       </p>
 
       <AnimatePresence initial={false}>
         {notice && (
           <motion.div
             key={`${notice.kind}-${notice.title}`}
-            className={cx('journal-notice glass glass--strong', notice.kind === 'error' && 'journal-notice--error')}
+            className={cx(
+              'journal-notice glass glass--strong',
+              notice.kind === 'error' && 'journal-notice--error',
+            )}
             role={notice.kind === 'error' ? 'alert' : 'status'}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -88,15 +105,29 @@ export function DictationDock({ d, words, armed, onDisarm, floatingInterim, onUs
             transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="journal-notice__icon" aria-hidden>
-              {notice.action === 'keyboard' ? <Keyboard strokeWidth={1.7} /> : <MicOff strokeWidth={1.7} />}
+              {notice.action === 'keyboard' ? (
+                <Keyboard strokeWidth={1.7} />
+              ) : (
+                <MicOff strokeWidth={1.7} />
+              )}
             </div>
             <div className="journal-notice__text">
               <p className="ui-title">{notice.title}</p>
               <p className="muted">{notice.message}</p>
               <div className="row row--wrap journal-notice__actions">
-                <Button size="sm" variant={notice.action === 'keyboard' ? 'glass' : 'primary'} onClick={act}
-                  icon={notice.action === 'keyboard' ? <Keyboard aria-hidden /> : <Mic aria-hidden />}>
-                  {notice.action === 'keyboard' ? 'Use the keyboard' : notice.action === 'resume' ? 'Carry on' : 'Try again'}
+                <Button
+                  size="sm"
+                  variant={notice.action === 'keyboard' ? 'glass' : 'primary'}
+                  onClick={act}
+                  icon={
+                    notice.action === 'keyboard' ? <Keyboard aria-hidden /> : <Mic aria-hidden />
+                  }
+                >
+                  {notice.action === 'keyboard'
+                    ? 'Use the keyboard'
+                    : notice.action === 'resume'
+                      ? 'Carry on'
+                      : 'Try again'}
                 </Button>
                 <Button
                   size="sm"
@@ -131,7 +162,9 @@ export function DictationDock({ d, words, armed, onDisarm, floatingInterim, onUs
             </span>
             <span className="journal-invite__text">
               <span className="display display--sm">Tap to speak</span>
-              <span className="muted">Say what you are thinking. Your words will appear on the page.</span>
+              <span className="muted">
+                Say what you are thinking. Your words will appear on the page.
+              </span>
             </span>
           </motion.button>
         )}
@@ -145,7 +178,10 @@ export function DictationDock({ d, words, armed, onDisarm, floatingInterim, onUs
 
       <div
         ref={d.meterRef as RefObject<HTMLDivElement | null>}
-        className={cx('journal-dock glass glass--strong', (listening || starting) && 'is-listening')}
+        className={cx(
+          'journal-dock glass glass--strong',
+          (listening || starting) && 'is-listening',
+        )}
       >
         <button
           type="button"
@@ -176,7 +212,9 @@ export function DictationDock({ d, words, armed, onDisarm, floatingInterim, onUs
               {formatElapsed(elapsed)}
             </span>
           ) : (
-            <span className="journal-dock__sub">{d.supported ? 'Or type. Both work together.' : 'Use your keyboard’s microphone'}</span>
+            <span className="journal-dock__sub">
+              {d.supported ? 'Or type. Both work together.' : 'Use your keyboard’s microphone'}
+            </span>
           )}
         </div>
         <span className="journal-dock__words tabular" aria-label={`${words} words`}>

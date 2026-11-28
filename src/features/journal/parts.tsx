@@ -16,7 +16,13 @@ import { KIND_LABEL } from './prompts';
 const PREVIEW_VERSES = 4;
 
 /** The passage being written about: a chip that opens to its text, to look back while writing. */
-export function PassageContext({ passage, defaultOpen = false }: { passage: PassageRef; defaultOpen?: boolean }) {
+export function PassageContext({
+  passage,
+  defaultOpen = false,
+}: {
+  passage: PassageRef;
+  defaultOpen?: boolean;
+}) {
   const [open, setOpen] = useState(defaultOpen);
   const [all, setAll] = useState(false);
   const panelId = useId();
@@ -26,10 +32,13 @@ export function PassageContext({ passage, defaultOpen = false }: { passage: Pass
   const verses = useMemo(() => {
     const list = (chapter.data?.verses ?? []).filter((v) => v.text);
     if (passage.verse) {
-      const end = passage.endVerse && passage.endVerse >= passage.verse ? passage.endVerse : passage.verse;
+      const end =
+        passage.endVerse && passage.endVerse >= passage.verse ? passage.endVerse : passage.verse;
       return { shown: list.filter((v) => v.n >= passage.verse! && v.n <= end), more: 0 };
     }
-    return all ? { shown: list, more: 0 } : { shown: list.slice(0, PREVIEW_VERSES), more: Math.max(0, list.length - PREVIEW_VERSES) };
+    return all
+      ? { shown: list, more: 0 }
+      : { shown: list.slice(0, PREVIEW_VERSES), more: Math.max(0, list.length - PREVIEW_VERSES) };
   }, [chapter.data, passage.verse, passage.endVerse, all]);
 
   return (
@@ -59,14 +68,21 @@ export function PassageContext({ passage, defaultOpen = false }: { passage: Pass
             {chapter.error ? (
               <div className="journal-passage__state" role="alert">
                 <p className="muted">The passage could not be loaded.</p>
-                <Button size="sm" variant="ghost" icon={<RotateCw aria-hidden />} onClick={chapter.retry}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  icon={<RotateCw aria-hidden />}
+                  onClick={chapter.retry}
+                >
                   Try again
                 </Button>
               </div>
             ) : chapter.loading || !chapter.data ? (
               <Loader label="Opening the passage" />
             ) : verses.shown.length === 0 ? (
-              <p className="muted journal-passage__state">This passage has no text in your translation.</p>
+              <p className="muted journal-passage__state">
+                This passage has no text in your translation.
+              </p>
             ) : (
               <>
                 <p className="journal-passage__text">
@@ -83,7 +99,13 @@ export function PassageContext({ passage, defaultOpen = false }: { passage: Pass
                       Show more
                     </Button>
                   )}
-                  <Link className="journal-link" to={to.read(passage.bookId, passage.chapter, { verse: passage.verse, endVerse: passage.endVerse })}>
+                  <Link
+                    className="journal-link"
+                    to={to.read(passage.bookId, passage.chapter, {
+                      verse: passage.verse,
+                      endVerse: passage.endVerse,
+                    })}
+                  >
                     Open in the reader <ExternalLink aria-hidden strokeWidth={1.7} />
                   </Link>
                 </div>
@@ -98,11 +120,21 @@ export function PassageContext({ passage, defaultOpen = false }: { passage: Pass
 
 // ───────────────────────────── mood ─────────────────────────────
 
-export function MoodPicker({ value, onChange }: { value?: Mood; onChange: (m: Mood | undefined) => void }) {
+export function MoodPicker({
+  value,
+  onChange,
+}: {
+  value?: Mood;
+  onChange: (m: Mood | undefined) => void;
+}) {
   return (
     <div className="journal-chips" role="group" aria-label="How did it land?">
       {MOODS.map((m) => (
-        <Chip key={m.id} selected={value === m.id} onClick={() => onChange(value === m.id ? undefined : m.id)}>
+        <Chip
+          key={m.id}
+          selected={value === m.id}
+          onClick={() => onChange(value === m.id ? undefined : m.id)}
+        >
           <span aria-hidden>{m.emoji}</span>
           {m.label}
         </Chip>
@@ -162,7 +194,12 @@ export function TagInput({
         {tags.map((t) => (
           <span key={t} className="ui-chip ui-chip--sm journal-tags__tag">
             #{t}
-            <button type="button" className="journal-tags__remove" aria-label={`Remove tag ${t}`} onClick={() => onChange(tags.filter((x) => x !== t))}>
+            <button
+              type="button"
+              className="journal-tags__remove"
+              aria-label={`Remove tag ${t}`}
+              onClick={() => onChange(tags.filter((x) => x !== t))}
+            >
               <X aria-hidden strokeWidth={1.8} />
             </button>
           </span>
@@ -186,7 +223,11 @@ export function TagInput({
         />
       </div>
       {suggestions.length > 0 && (
-        <div className="journal-chips journal-chips--small" aria-label="Suggested tags" role="group">
+        <div
+          className="journal-chips journal-chips--small"
+          aria-label="Suggested tags"
+          role="group"
+        >
           {suggestions.map((s) => (
             <Chip key={s} size="sm" onMouseDown={(e) => e.preventDefault()} onClick={() => add(s)}>
               #{s}
@@ -201,7 +242,13 @@ export function TagInput({
 // ───────────────────────────── entry card ─────────────────────────────
 
 /** One entry in the timeline. Plain elements (no motion component) so long lists stay light. */
-export const EntryCard = memo(function EntryCard({ entry, today }: { entry: JournalEntry; today: string }) {
+export const EntryCard = memo(function EntryCard({
+  entry,
+  today,
+}: {
+  entry: JournalEntry;
+  today: string;
+}) {
   const { heading, excerpt } = cardText(entry, 220);
   const ref = refLabel(entry.ref, { short: false });
   return (
@@ -210,10 +257,16 @@ export const EntryCard = memo(function EntryCard({ entry, today }: { entry: Jour
         <span className="journal-card__date">
           {formatRelativeDay(entry.day, today)} · {formatTime(entry.createdAt)}
         </span>
-        {entry.kind !== 'reflection' && <span className="journal-card__kind">{KIND_LABEL[entry.kind]}</span>}
+        {entry.kind !== 'reflection' && (
+          <span className="journal-card__kind">{KIND_LABEL[entry.kind]}</span>
+        )}
         <span className="grow" />
-        {entry.pinned && <Pin aria-label="Pinned" className="journal-card__icon" strokeWidth={1.7} />}
-        {entry.via !== 'typed' && <Mic aria-label="Spoken" className="journal-card__icon" strokeWidth={1.7} />}
+        {entry.pinned && (
+          <Pin aria-label="Pinned" className="journal-card__icon" strokeWidth={1.7} />
+        )}
+        {entry.via !== 'typed' && (
+          <Mic aria-label="Spoken" className="journal-card__icon" strokeWidth={1.7} />
+        )}
         <MoodMark mood={entry.mood} />
       </span>
       <span className="journal-card__title">{heading}</span>

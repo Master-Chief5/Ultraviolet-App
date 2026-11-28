@@ -83,12 +83,14 @@ const Grid = memo(function Grid({
   );
 });
 
-export const YearInLight = memo(function YearInLight({ log, today }: { log: readonly ReadEvent[]; today: DayKey }) {
-  const counts = useMemo(() => {
-    const m = new Map<DayKey, number>();
-    for (const e of log) if (e.source !== 'manual') m.set(e.day, (m.get(e.day) ?? 0) + 1);
-    return m;
-  }, [log]);
+export interface YearInLightProps {
+  log: readonly ReadEvent[];
+  /** activityByDay(log) */
+  counts: ReadonlyMap<DayKey, number>;
+  today: DayKey;
+}
+
+export const YearInLight = memo(function YearInLight({ log, counts, today }: YearInLightProps) {
   const weekStart = useMemo(() => localeWeekStart(), []);
   const calendar = useMemo(() => buildCalendar(counts, { today, weeks: WEEKS, weekStart }), [counts, today, weekStart]);
   const byDay = useMemo(() => sessionsByDay(log), [log]);
@@ -201,8 +203,8 @@ export const YearInLight = memo(function YearInLight({ log, today }: { log: read
                     if (!ref) return null;
                     return (
                       <li key={`${s.key}-${s.at}`}>
-                        <Link className="progress-link" to={to.read(ref.bookId, ref.chapter)}>
-                          <span className="progress-link__title">{formatChapter(ref.bookId, ref.chapter)}</span>
+                        <Link className="progress-link" to={to.read(ref.book.id, ref.chapter)}>
+                          <span className="progress-link__title">{formatChapter(ref.book.id, ref.chapter)}</span>
                           <span className="progress-link__meta">
                             {s.source === 'daily' ? 'Daily reading' : 'In the reader'} · {formatTime(s.at)}
                           </span>

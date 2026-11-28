@@ -14,7 +14,7 @@ export const Recent = memo(function Recent({ log, today }: { log: readonly ReadE
       const e = log[i];
       if (e.source === 'manual') continue;
       const ref = parseChapterKey(e.key);
-      if (ref) out.push({ ...e, bookId: ref.bookId, chapter: ref.chapter });
+      if (ref) out.push({ ...e, bookId: ref.book.id, chapter: ref.chapter });
     }
     return out;
   }, [log]);

@@ -11,7 +11,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { haptic } from '@/lib/platform';
 import { useSettings } from '@/store';
-import { DictationController, type DictationSnapshot, type RecognizerFactory, type RecognizerLike } from './dictation';
+import {
+  DictationController,
+  type DictationSnapshot,
+  type RecognizerFactory,
+  type RecognizerLike,
+} from './dictation';
 
 type Ctor = new () => RecognizerLike;
 
@@ -50,7 +55,10 @@ export function useDictation({ onFinal }: { onFinal: (text: string) => void }): 
     const android = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
     const controller = new DictationController({
       createRecognizer: recognizerFactory(),
-      lang: () => useSettings.getState().speechLang || (typeof navigator !== 'undefined' ? navigator.language : '') || 'en-US',
+      lang: () =>
+        useSettings.getState().speechLang ||
+        (typeof navigator !== 'undefined' ? navigator.language : '') ||
+        'en-US',
       onFinal: (t) => onFinalRef.current(t),
       onChange: (s) => setSnap(s),
       onActivity: (level) => {

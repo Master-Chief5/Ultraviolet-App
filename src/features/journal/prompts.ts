@@ -67,7 +67,12 @@ export function promptsFor(kind: EntryKind, hasPassage: boolean): readonly strin
 }
 
 /** A prompt from the set, avoiding `avoid` (the one showing now) when there is a choice. */
-export function pickPrompt(kind: EntryKind, hasPassage: boolean, rand: () => number, avoid?: string): string {
+export function pickPrompt(
+  kind: EntryKind,
+  hasPassage: boolean,
+  rand: () => number,
+  avoid?: string,
+): string {
   const list = promptsFor(kind, hasPassage);
   const pool = list.length > 1 && avoid ? list.filter((p) => p !== avoid) : list;
   const i = Math.min(pool.length - 1, Math.floor(rand() * pool.length));

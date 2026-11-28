@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { appendDictation, composePiece, insertDictation, normalizeChunk, splitCommands } from './transcript';
+import {
+  appendDictation,
+  composePiece,
+  insertDictation,
+  normalizeChunk,
+  splitCommands,
+} from './transcript';
 
 /** Feed a sequence of final results the way the composer does: each lands at the caret the last one left. */
 function dictate(chunks: string[], start = ''): string {
@@ -125,14 +131,18 @@ describe('insertDictation', () => {
 
 describe('spoken commands', () => {
   it('starts a paragraph when "new paragraph" is its own result', () => {
-    expect(dictate(['it is not conditional', 'new paragraph', 'therefore there is now no condemnation'])).toBe(
-      'It is not conditional\n\nTherefore there is now no condemnation',
-    );
+    expect(
+      dictate(['it is not conditional', 'new paragraph', 'therefore there is now no condemnation']),
+    ).toBe('It is not conditional\n\nTherefore there is now no condemnation');
   });
 
   it('handles "new paragraph" spoken in the middle of a run', () => {
-    expect(dictate(['that was it new paragraph and then I prayed'])).toBe('That was it\n\nAnd then I prayed');
-    expect(dictate(['That was it. New paragraph. And then I prayed.'])).toBe('That was it.\n\nAnd then I prayed.');
+    expect(dictate(['that was it new paragraph and then I prayed'])).toBe(
+      'That was it\n\nAnd then I prayed',
+    );
+    expect(dictate(['That was it. New paragraph. And then I prayed.'])).toBe(
+      'That was it.\n\nAnd then I prayed.',
+    );
   });
 
   it('starts a line when "new line" is its own result', () => {
@@ -157,11 +167,19 @@ describe('spoken commands', () => {
   });
 
   it('leaves normal speech alone', () => {
-    expect(dictate(['for a long period of time I doubted'])).toBe('For a long period of time I doubted');
+    expect(dictate(['for a long period of time I doubted'])).toBe(
+      'For a long period of time I doubted',
+    );
     expect(dictate(['God drew a new line in the sand'])).toBe('God drew a new line in the sand');
-    expect(dictate(['it felt like a new paragraph in my life'])).toBe('It felt like a new paragraph in my life');
-    expect(dictate(['there is a comma where I expected a full stop'])).toBe('There is a comma where I expected a full stop');
-    expect(dictate(['I have a question mark over all of this'])).toBe('I have a question mark over all of this');
+    expect(dictate(['it felt like a new paragraph in my life'])).toBe(
+      'It felt like a new paragraph in my life',
+    );
+    expect(dictate(['there is a comma where I expected a full stop'])).toBe(
+      'There is a comma where I expected a full stop',
+    );
+    expect(dictate(['I have a question mark over all of this'])).toBe(
+      'I have a question mark over all of this',
+    );
   });
 
   it('splitCommands reports the pieces', () => {

@@ -15,7 +15,10 @@ export interface Insertion {
   caret: number;
 }
 
-type Segment = { type: 'text'; value: string } | { type: 'break'; value: 'paragraph' | 'line' } | { type: 'mark'; value: string };
+type Segment =
+  | { type: 'text'; value: string }
+  | { type: 'break'; value: 'paragraph' | 'line' }
+  | { type: 'mark'; value: string };
 
 /** Collapse every run of whitespace (engines pad results unpredictably) and trim. */
 export function normalizeChunk(raw: string): string {
@@ -49,7 +52,23 @@ const WHOLE_CHUNK: Record<string, Segment> = {
 };
 
 /** Words that, in front of "new paragraph", mean the speaker is talking about one rather than asking for one. */
-const DETERMINERS = new Set(['a', 'the', 'this', 'that', 'another', 'my', 'your', 'our', 'his', 'her', 'their', 'each', 'every', 'whole', 'brand']);
+const DETERMINERS = new Set([
+  'a',
+  'the',
+  'this',
+  'that',
+  'another',
+  'my',
+  'your',
+  'our',
+  'his',
+  'her',
+  'their',
+  'each',
+  'every',
+  'whole',
+  'brand',
+]);
 
 /**
  * Split a final result into words and the commands spoken in it.
@@ -172,7 +191,10 @@ export function insertDictation(text: string, start: number, end: number, raw: s
   }
 
   const caret = out.length;
-  const spacer = endsWithWords && after !== '' && !/^\s/.test(after) && !STARTS_WITH_CLOSER.test(after) ? ' ' : '';
+  const spacer =
+    endsWithWords && after !== '' && !/^\s/.test(after) && !STARTS_WITH_CLOSER.test(after)
+      ? ' '
+      : '';
   return { text: out + spacer + after, caret };
 }
 

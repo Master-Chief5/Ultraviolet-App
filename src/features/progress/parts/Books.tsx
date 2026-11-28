@@ -2,7 +2,7 @@ import { memo, useMemo } from 'react';
 import { Check } from 'lucide-react';
 import { GROUPS } from '@/lib/canon';
 import type { BookProgress } from '@/lib/stats';
-import { MotionGlass, Segmented, cx, fadeUp } from '@/ui';
+import { Chip, MotionGlass, cx, fadeUp } from '@/ui';
 import { BOOK_FILTERS, matchesFilter, type BookFilter } from '../lib/journey';
 
 export interface BooksProps {
@@ -64,14 +64,13 @@ export const Books = memo(function Books({ books, filter, onFilter, onOpenBook }
         <p className="progress-card__aside tabular">{complete} complete</p>
       </header>
 
-      <Segmented
-        label="Show books"
-        options={BOOK_FILTERS.map((f) => ({ value: f.id, label: f.label }))}
-        value={filter}
-        onChange={onFilter}
-        block
-        className="progress-books__filter"
-      />
+      <div className="progress-books__filter" role="group" aria-label="Show books">
+        {BOOK_FILTERS.map((f) => (
+          <Chip key={f.id} selected={filter === f.id} onClick={() => onFilter(f.id)}>
+            {f.label}
+          </Chip>
+        ))}
+      </div>
 
       <p className="sr-only" aria-live="polite">
         {shown} {shown === 1 ? 'book' : 'books'} shown

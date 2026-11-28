@@ -153,16 +153,20 @@ export function localeWeekStart(locale?: string): Weekday {
   return 1;
 }
 
+const dayFormats = new Map<string, Intl.DateTimeFormat>();
+
 /** "Tuesday 24 November" in the device's own order; the year is added when it is not `today`'s year. */
 export function formatDayName(day: DayKey, today?: DayKey, locale?: string): string {
   const date = parseDayKey(day);
   const sameYear = !today || parseDayKey(today).getFullYear() === date.getFullYear();
-  return date.toLocaleDateString(locale, {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    ...(sameYear ? {} : { year: 'numeric' }),
-  });
+  // Formatters are cached: the heat-map labels a whole year of days at once.
+  const key = `${locale ?? ''}|${sameYear}`;
+  let fmt = dayFormats.get(key);
+  if (!fmt) {
+    fmt = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', ...(sameYear ? {} : { year: 'numeric' }) });
+    dayFormats.set(key, fmt);
+  }
+  return fmt.format(date);
 }
 
 /** Accessible name of one day: "3 chapters on Tuesday 24 November". */

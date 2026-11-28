@@ -17,7 +17,9 @@ class FakeRecognizer implements RecognizerLike {
   onstart: (() => void) | null = null;
   onend: (() => void) | null = null;
   onerror: ((e: { error: string }) => void) | null = null;
-  onresult: ((e: { resultIndex?: number; results: ArrayLike<RecognitionResultLike> }) => void) | null = null;
+  onresult:
+    ((e: { resultIndex?: number; results: ArrayLike<RecognitionResultLike> }) => void) | null =
+    null;
   onspeechstart: (() => void) | null = null;
   started = false;
   aborted = false;
@@ -127,7 +129,8 @@ describe('DictationController', () => {
       const count = recs.length;
       recs[count - 1].end();
       // end each new session the moment it starts
-      for (let t = 0; t < 60 && recs.length === count && last().status !== 'paused'; t++) await vi.advanceTimersByTimeAsync(100);
+      for (let t = 0; t < 60 && recs.length === count && last().status !== 'paused'; t++)
+        await vi.advanceTimersByTimeAsync(100);
     }
     expect(last()).toMatchObject({ status: 'paused', pause: 'stalled' });
     expect(recs.length).toBeLessThanOrEqual(6);
@@ -146,16 +149,19 @@ describe('DictationController', () => {
     expect(last()).toMatchObject({ status: 'paused', pause: 'silence' });
   });
 
-  it.each(['not-allowed', 'audio-capture', 'network'])('turns %s into an error and stops', async (code) => {
-    const { c, recs, last } = setup();
-    c.start();
-    await flush();
-    recs[0].error(code);
-    recs[0].end();
-    await vi.advanceTimersByTimeAsync(2000);
-    expect(last()).toMatchObject({ status: 'error', error: code });
-    expect(recs).toHaveLength(1);
-  });
+  it.each(['not-allowed', 'audio-capture', 'network'])(
+    'turns %s into an error and stops',
+    async (code) => {
+      const { c, recs, last } = setup();
+      c.start();
+      await flush();
+      recs[0].error(code);
+      recs[0].end();
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(last()).toMatchObject({ status: 'error', error: code });
+      expect(recs).toHaveLength(1);
+    },
+  );
 
   it('treats an engine abort as a pause', async () => {
     const { c, recs, last } = setup();

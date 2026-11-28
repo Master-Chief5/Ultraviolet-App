@@ -251,7 +251,7 @@ export function composeReminder({ kind, ref, streak = 0, atRisk = streak > 0 }: 
 export function refLabel(key: ChapterKey | undefined): string | undefined {
   if (!key) return undefined;
   const ref = parseChapterKey(key);
-  return ref ? formatChapter(ref.bookId, ref.chapter) : undefined;
+  return ref ? formatChapter(ref.book.id, ref.chapter) : undefined;
 }
 
 // ───────────────────────────── server push: wire formats ─────────────────────────────

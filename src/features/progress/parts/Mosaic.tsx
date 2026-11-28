@@ -41,26 +41,76 @@ const rgba = (c: [number, number, number], a: number) => `rgba(${c[0]},${c[1]},$
 const mix = (a: [number, number, number], b: [number, number, number], t: number) =>
   `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)})`;
 
-let spriteCache: { key: string; canvas: HTMLCanvasElement } | undefined;
+interface Assets {
+  field: HTMLCanvasElement;
+  glow: HTMLCanvasElement;
+  lights: HTMLCanvasElement[];
+  halo: number;
+}
 
-/** A soft amber halo drawn once and stamped behind every lit chapter (cheap, even mid-animation). */
-function glowSprite(halo: number, dpr: number, color: [number, number, number]): HTMLCanvasElement | null {
-  const key = `${halo}-${dpr}-${color.join(',')}`;
-  if (spriteCache?.key === key) return spriteCache.canvas;
-  const size = Math.max(2, Math.ceil(halo * 2 * dpr));
+let assetCache: { layout: MosaicLayout; pad: number; dpr: number; assets: Assets } | undefined;
+
+function offscreen(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] | null {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
+  canvas.width = Math.max(1, Math.ceil(w));
+  canvas.height = Math.max(1, Math.ceil(h));
   const ctx = canvas.getContext('2d');
-  if (!ctx) return null;
-  const r = size / 2;
-  const g = ctx.createRadialGradient(r, r, 0, r, r, r);
-  g.addColorStop(0, rgba(color, 0.32));
-  g.addColorStop(0.45, rgba(color, 0.12));
-  g.addColorStop(1, rgba(color, 0));
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, size, size);
-  spriteCache = { key, canvas };
-  return canvas;
+  return ctx ? [canvas, ctx] : null;
+}
+
+function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, w, h, r);
+  else ctx.rect(x, y, w, h);
+  ctx.fill();
+}
+
+/**
+ * Everything that does not change between frames, rendered once per layout: the dark field of
+ * 1,189 cells, one soft halo and four warmths of lit cell. Each frame is then a few hundred cheap
+ * drawImage stamps, which keeps the entrance smooth with most of the Bible read.
+ */
+function mosaicAssets(layout: MosaicLayout, pad: number, dpr: number, palette: Palette): Assets | null {
+  if (assetCache && assetCache.layout === layout && assetCache.pad === pad && assetCache.dpr === dpr) return assetCache.assets;
+  const { cell } = layout;
+  const radius = Math.max(1, cell * 0.28);
+  const f = offscreen((layout.width + pad * 2) * dpr, (layout.height + pad * 2) * dpr);
+  if (!f) return null;
+  const [field, fctx] = f;
+  fctx.scale(dpr, dpr);
+  const even = rgba(palette.dim, 0.115);
+  const odd = rgba(palette.dim, 0.075);
+  for (const c of layout.cells) {
+    fctx.fillStyle = c.book % 2 ? odd : even;
+    roundedRect(fctx, c.x + pad, c.y + pad, cell, cell, radius);
+  }
+
+  const halo = cell * 1.1;
+  const g = offscreen(halo * 2 * dpr, halo * 2 * dpr);
+  if (!g) return null;
+  const [glow, gctx] = g;
+  const r = glow.width / 2;
+  const grad = gctx.createRadialGradient(r, r, 0, r, r, r);
+  grad.addColorStop(0, rgba(palette.glow, 0.32));
+  grad.addColorStop(0.45, rgba(palette.glow, 0.12));
+  grad.addColorStop(1, rgba(palette.glow, 0));
+  gctx.fillStyle = grad;
+  gctx.fillRect(0, 0, glow.width, glow.height);
+
+  const lights: HTMLCanvasElement[] = [];
+  for (let v = 0; v < 4; v++) {
+    const l = offscreen(cell * dpr, cell * dpr);
+    if (!l) return null;
+    const [light, lctx] = l;
+    lctx.scale(dpr, dpr);
+    lctx.fillStyle = mix(palette.lit, palette.litWarm, (v / 3) * 0.75);
+    roundedRect(lctx, 0, 0, cell, cell, radius);
+    lights.push(light);
+  }
+
+  const assets = { field, glow, lights, halo };
+  assetCache = { layout, pad, dpr, assets };
+  return assets;
 }
 
 /** Read flags in canonical chapter order. */
@@ -124,52 +174,42 @@ export const Mosaic = memo(function Mosaic({ summary, onOpenBook }: MosaicProps)
       canvas.width = bw;
       canvas.height = bh;
     }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, cssW, cssH);
-    const t = progressRef.current;
     const { cell } = layout;
-    const radius = Math.max(1, cell * 0.28);
-    const round = typeof ctx.roundRect === 'function';
-    const rect = (x: number, y: number, w: number, h: number, r: number) => {
-      ctx.beginPath();
-      if (round) ctx.roundRect(x, y, w, h, r);
-      else ctx.rect(x, y, w, h);
-      ctx.fill();
-    };
+    const assets = mosaicAssets(layout, pad, dpr, palette);
+    const t = progressRef.current;
 
-    // the dark field
-    for (const c of layout.cells) {
-      ctx.fillStyle = rgba(palette.dim, c.book % 2 ? 0.075 : 0.115);
-      rect(c.x + pad, c.y + pad, cell, cell, radius);
-    }
+    // the dark field (pre-rendered once per layout)
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, bw, bh);
+    if (assets) ctx.drawImage(assets.field, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // the lights: halo first (additive), then the flame
+    // the lights: halo first (additive), then the flame — both stamped from small sprites
     const total = layout.cells.length;
     const alphas = new Float32Array(total);
     for (let i = 0; i < total; i++) {
       if (!lit[i]) continue;
       alphas[i] = t >= 1 ? 1 : Math.max(0, Math.min(1, (t * 1.3 - lightDelay(i, total)) / 0.3));
     }
-    const halo = cell * 1.1;
-    const sprite = glowSprite(halo, dpr, palette.glow);
-    if (sprite) {
+    if (assets) {
+      const halo = assets.halo;
       ctx.globalCompositeOperation = 'lighter';
       for (let i = 0; i < total; i++) {
         const a = alphas[i];
         if (!a) continue;
         const c = layout.cells[i];
         ctx.globalAlpha = a;
-        ctx.drawImage(sprite, c.x + pad + cell / 2 - halo, c.y + pad + cell / 2 - halo, halo * 2, halo * 2);
+        ctx.drawImage(assets.glow, c.x + pad + cell / 2 - halo, c.y + pad + cell / 2 - halo, halo * 2, halo * 2);
       }
       ctx.globalCompositeOperation = 'source-over';
-    }
-    for (let i = 0; i < total; i++) {
-      const a = alphas[i];
-      if (!a) continue;
-      const c = layout.cells[i];
-      ctx.globalAlpha = a;
-      ctx.fillStyle = mix(palette.lit, palette.litWarm, flicker(i) * 0.75);
-      rect(c.x + pad, c.y + pad, cell, cell, radius);
+      const variants = assets.lights.length;
+      for (let i = 0; i < total; i++) {
+        const a = alphas[i];
+        if (!a) continue;
+        const c = layout.cells[i];
+        ctx.globalAlpha = a;
+        ctx.drawImage(assets.lights[Math.min(variants - 1, Math.floor(flicker(i) * variants))], c.x + pad, c.y + pad, cell, cell);
+      }
     }
     ctx.globalAlpha = 1;
 
@@ -191,8 +231,10 @@ export const Mosaic = memo(function Mosaic({ summary, onOpenBook }: MosaicProps)
     }
   }, [layout, pad, palette, lit, focusBook, hover]);
 
+  const drawRef = useRef(draw);
   // Redraw whenever anything changes (the entrance loop draws by itself while it runs).
   useLayoutEffect(() => {
+    drawRef.current = draw;
     if (!frameRef.current) draw();
   }, [draw]);
 
@@ -214,7 +256,7 @@ export const Mosaic = memo(function Mosaic({ summary, onOpenBook }: MosaicProps)
         const start = performance.now();
         const tick = (now: number) => {
           progressRef.current = Math.min(1, (now - start) / ENTRANCE_MS);
-          draw();
+          drawRef.current();
           frameRef.current = progressRef.current < 1 ? requestAnimationFrame(tick) : 0;
         };
         frameRef.current = requestAnimationFrame(tick);
@@ -339,7 +381,12 @@ export const Mosaic = memo(function Mosaic({ summary, onOpenBook }: MosaicProps)
               );
             })}
             {tip && (
-              <div className="progress-mosaic__tip" style={{ left: tip.x, top: tip.y }} aria-hidden>
+              <div
+                className="progress-mosaic__tip"
+                // keep the label inside the card near the edges
+                style={{ left: Math.max(84, Math.min(layout.width + pad * 2 - 84, tip.x)), top: tip.y }}
+                aria-hidden
+              >
                 {tip.text}
               </div>
             )}

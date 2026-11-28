@@ -169,7 +169,8 @@ export class DictationController {
       this.set({ status: 'error', interim: '', error: 'unsupported' });
       return;
     }
-    if (this.wanted && (this.snap.status === 'listening' || this.snap.status === 'requesting')) return;
+    if (this.wanted && (this.snap.status === 'listening' || this.snap.status === 'requesting'))
+      return;
     this.wanted = true;
     this.silent = 0;
     this.failures = 0;
@@ -225,13 +226,18 @@ export class DictationController {
     this.wanted = false;
     this.clearRestart();
     this.retire(true);
-    this.set(wasListening ? { status: 'paused', interim: '', pause: 'away' } : { status: 'idle', interim: '' });
+    this.set(
+      wasListening
+        ? { status: 'paused', interim: '', pause: 'away' }
+        : { status: 'idle', interim: '' },
+    );
   }
 
   /** Clear an error or a pause without starting. */
   dismiss(): void {
     if (this.disposed) return;
-    if (this.snap.status === 'error' || this.snap.status === 'paused') this.set({ status: 'idle', interim: '' });
+    if (this.snap.status === 'error' || this.snap.status === 'paused')
+      this.set({ status: 'idle', interim: '' });
   }
 
   /** Release everything. The controller is inert afterwards. */
@@ -327,7 +333,12 @@ export class DictationController {
       if (!live()) return;
       s.startedAt = now();
       this.everListened = true;
-      if (this.wanted) this.set({ status: 'listening', interim: this.snap.interim, since: this.snap.since ?? now() });
+      if (this.wanted)
+        this.set({
+          status: 'listening',
+          interim: this.snap.interim,
+          since: this.snap.since ?? now(),
+        });
     };
     rec.onspeechstart = () => {
       if (live() && this.wanted) this.opts.onActivity?.(0.45);
@@ -348,7 +359,10 @@ export class DictationController {
       this.session = null;
       const name = err instanceof Error ? err.name : '';
       if (auto && this.everListened) this.pause('needs-tap');
-      else this.fail(name === 'NotAllowedError' || name === 'SecurityError' ? 'not-allowed' : 'unknown');
+      else
+        this.fail(
+          name === 'NotAllowedError' || name === 'SecurityError' ? 'not-allowed' : 'unknown',
+        );
     }
   }
 
@@ -433,7 +447,11 @@ export class DictationController {
     }
     if (!this.wanted) {
       // Stopped by the user (or already paused / failed): settle.
-      if (this.snap.status === 'listening' || this.snap.status === 'requesting' || this.snap.status === 'idle') {
+      if (
+        this.snap.status === 'listening' ||
+        this.snap.status === 'requesting' ||
+        this.snap.status === 'idle'
+      ) {
         this.set({ status: 'idle', interim: '' });
       } else {
         this.set({ ...this.snap, interim: '' });
@@ -556,7 +574,8 @@ export function describeError(code: DictationErrorCode, p: Platform = {}): Dicta
     case 'audio-capture':
       return {
         title: 'No microphone found',
-        message: 'Check that a microphone is connected and that no other app is using it, then try again.',
+        message:
+          'Check that a microphone is connected and that no other app is using it, then try again.',
         action: 'retry',
       };
     case 'network':
@@ -569,13 +588,15 @@ export function describeError(code: DictationErrorCode, p: Platform = {}): Dicta
     case 'language-not-supported':
       return {
         title: 'That language is not supported',
-        message: 'This browser cannot recognise the voice typing language chosen in Settings. Pick another there, then try again.',
+        message:
+          'This browser cannot recognise the voice typing language chosen in Settings. Pick another there, then try again.',
         action: 'retry',
       };
     default:
       return {
         title: 'Voice typing stopped',
-        message: 'Something went wrong while listening. Your words are safe. Try again, or keep writing by hand.',
+        message:
+          'Something went wrong while listening. Your words are safe. Try again, or keep writing by hand.',
         action: 'retry',
       };
   }
@@ -585,15 +606,38 @@ export function describeError(code: DictationErrorCode, p: Platform = {}): Dicta
 export function describePause(reason: PauseReason): DictationNotice {
   switch (reason) {
     case 'silence':
-      return { title: 'Paused', message: 'I did not hear anything for a while, so I stopped listening. Tap the microphone when you are ready.', action: 'resume' };
+      return {
+        title: 'Paused',
+        message:
+          'I did not hear anything for a while, so I stopped listening. Tap the microphone when you are ready.',
+        action: 'resume',
+      };
     case 'interrupted':
-      return { title: 'Paused', message: 'Something else took the microphone. Tap to carry on.', action: 'resume' };
+      return {
+        title: 'Paused',
+        message: 'Something else took the microphone. Tap to carry on.',
+        action: 'resume',
+      };
     case 'needs-tap':
-      return { title: 'Paused', message: 'Your browser stopped listening. Tap the microphone to carry on from where you were.', action: 'resume' };
+      return {
+        title: 'Paused',
+        message:
+          'Your browser stopped listening. Tap the microphone to carry on from where you were.',
+        action: 'resume',
+      };
     case 'stalled':
-      return { title: 'Paused', message: 'Listening kept stopping. Tap the microphone to try again, or keep writing by hand.', action: 'resume' };
+      return {
+        title: 'Paused',
+        message:
+          'Listening kept stopping. Tap the microphone to try again, or keep writing by hand.',
+        action: 'resume',
+      };
     case 'away':
-      return { title: 'Paused', message: 'Listening stopped while you were away. Tap the microphone to carry on.', action: 'resume' };
+      return {
+        title: 'Paused',
+        message: 'Listening stopped while you were away. Tap the microphone to carry on.',
+        action: 'resume',
+      };
   }
 }
 
