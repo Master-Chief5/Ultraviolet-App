@@ -23,6 +23,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Google sign-in returns from the system browser through selah://auth?code=…&state=…
+                 (singleTask above: the running app receives it). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="selah" android:host="auth" />
+            </intent-filter>
+
         </activity>
 
         <provider

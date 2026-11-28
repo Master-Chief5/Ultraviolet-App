@@ -109,4 +109,6 @@ export const STORAGE_KEYS = {
   daily: 'selah:daily',
   journal: 'selah:journal',
   saved: 'selah:saved',
+  account: 'selah:account',
+  syncMeta: 'selah:sync-meta',
 } as const;

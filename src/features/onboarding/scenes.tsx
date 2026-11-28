@@ -13,6 +13,7 @@ import {
   type FormEvent,
   type MutableRefObject,
 } from 'react';
+import { RestoreFromAccount } from '@/features/account/RestoreFromAccount';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Bell, BellOff, Check, PlusSquare, Share, Upload } from 'lucide-react';
 import { Button, MotionGlass, cx, EASE_OUT, EASE_CINE } from '@/ui';
@@ -169,6 +170,7 @@ export function TitleScene({
               <Upload size={15} strokeWidth={1.7} aria-hidden />
               {busy ? 'Restoring your backup…' : 'I have a backup'}
             </button>
+            <RestoreFromAccount onRestored={onRestored} />
             <input
               ref={fileRef}
               type="file"

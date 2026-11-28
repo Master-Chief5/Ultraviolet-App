@@ -13,6 +13,8 @@ export const ROUTES = {
   progress: '/progress',
   saved: '/saved',
   settings: '/settings',
+  /** Sign-in page opened in the system browser by the Android app */
+  authApp: '/auth/app',
 } as const;
 
 export interface ReadOptions {

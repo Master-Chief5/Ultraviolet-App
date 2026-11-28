@@ -77,12 +77,62 @@ Berean Standard Bible work offline; the other translations, the topical index, c
 and the meaning-search model are downloaded the first time they are used and then also work
 offline. Use your browser's "Install" or "Add to Home Screen" to keep it like an app.
 
-**Your data.** There is no account and no server-side copy of your journal or progress. Everything
-is stored in the browser on this device (IndexedDB). Settings → Your data lets you export a backup
+**Your data.** Everything is stored in the browser on this device (IndexedDB), and Selah works fully
+without an account. If you sign in with Google (see *Sync and Google sign-in* below), a copy is also
+kept with your account so it appears on your other devices. Settings → Your data lets you export a backup
 file, import one (merge or replace) and erase everything. Make a backup before clearing browser
 data or changing phones. If you switch on push reminders, the server stores only what it needs to
 send them: the push subscription, your reminder time and time zone, your first name if you gave
 one (for the greeting), today's chapter, your streak and whether today's reading is done.
+
+## Sync and Google sign-in
+
+Your data always lives on each device, and Selah keeps working signed out and offline. When you
+sign in with Google (Settings → Account & sync, or "Sign in to restore" on the first welcome
+card), your progress, daily readings, reflections, saved verses and settings sync through your
+Vercel deployment and appear on every device where you sign in with the same account. Journal
+drafts, the onboarding state and the push-reminder switch stay on each device.
+
+**How conflicts resolve.** Devices merge rather than overwrite: for each reflection or saved verse
+the most recently edited copy wins, and a deletion wins over any older copy, so deleting on one
+device removes it everywhere. Reading progress is combined from all devices, and settings follow
+whichever device changed them last. The first sign-in on a device that already has data simply
+combines it with your account's copy.
+
+**Privacy.** The copy is stored as one private file per Google account in the project owner's own
+Vercel Blob store (the file name is a hash of the account id, not the email). Nobody else's
+service holds it. Sign-in only proves which Google account you are; Selah never sees your
+password. "Delete cloud copy" removes the file; "Sign out" keeps this device's data.
+
+**One-time setup** (until then the app quietly shows "Sync is not set up yet"):
+
+1. In the Vercel project, open **Storage → Create → Blob**, create a store with **private** access
+   and connect it to the project (this adds `BLOB_READ_WRITE_TOKEN`; the push-reminder store can
+   be reused).
+2. In the Google Cloud console, **APIs & Services → Credentials → Create credentials → OAuth
+   client ID**, type **Web application**. Under **Authorised JavaScript origins** add your site's
+   address, e.g. `https://your-selah.vercel.app` (and `http://localhost:5173` if you want to try
+   it with `vercel dev`). No redirect URIs are needed. If Google asks for a consent screen, an
+   "External" app in testing mode with yourself as a test user is enough.
+3. Put the client ID and the site address in `selah.cloud.json`:
+
+   ```json
+   { "googleClientId": "1234-abc.apps.googleusercontent.com", "siteOrigin": "https://your-selah.vercel.app", "allowedEmails": [] }
+   ```
+
+   or set `GOOGLE_CLIENT_ID` and `SITE_ORIGIN` as environment variables instead (they win over
+   the file). Optionally list the Google accounts allowed to sync in `allowedEmails` (or
+   `ALLOWED_EMAILS`, comma separated); when the list is empty, up to 50 accounts can sign in.
+   These values are public, not secrets.
+4. Redeploy. To use sync in the Android app, rebuild the APK after step 3, or type the site
+   address into Settings → Account & sync in the app.
+
+The session signing key is generated automatically and kept in the private Blob store; set a
+`SESSION_SECRET` (32+ random characters) only if you prefer to manage it yourself. Changing it
+signs every device out (their data stays on the devices).
+
+In the Android app, Google does not allow sign-in inside the app itself, so "Sign in with Google"
+opens your browser at `/auth/app`, and "Return to Selah" brings you back signed in.
 
 ## Running it
 
@@ -122,7 +172,7 @@ tap Install. Open Selah and allow notifications when it asks for them.
 
 **Your data lives inside the app.** Uninstalling Selah deletes your progress and journal. Before
 you uninstall or change phones, export a backup in Settings → Your data, and import it again
-afterwards. The Android app and the website keep separate data.
+afterwards. The Android app and the website keep separate data unless you sign in to sync on both.
 
 **Updates** install over the old version only if they are signed with the same keystore. Keep
 the keystore and its password safe: if they are lost, a new build has to be installed fresh
@@ -168,8 +218,9 @@ the system-bar and notification settings.
 | `src/scene` | the WebGL backdrop and its painted fallbacks |
 | `src/pwa` | service-worker registration and updates |
 | `src/notifications` | reminder scheduling across the three delivery layers |
+| `src/sync` | Google sign-in and cloud sync: the sync document and its merge, deletion tracking, the sync engine |
 | `src/sw.ts` | the service worker |
-| `api` | Vercel serverless functions for push reminders (`api/push/*`, `api/cron/remind`) |
+| `api` | Vercel serverless functions for push reminders (`api/push/*`, `api/cron/remind`) and sync (`api/cloud/*`) |
 | `scripts` | Python scripts that build the data files; `scripts/dev` holds Playwright helpers for development |
 | `public/data` | the Bible texts, topical index, cross references and meaning-search pack |
 

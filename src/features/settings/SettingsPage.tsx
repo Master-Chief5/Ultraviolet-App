@@ -10,11 +10,13 @@ import { AtmosphereSection } from './Atmosphere';
 import { DataSection } from './DataSection';
 import { ReadingSection } from './Reading';
 import { RemindersSection } from './Reminders';
+import { SyncSection } from './SyncSection';
 import { Block, ChoiceList, ICON, Section } from './parts';
 import './settings.css';
 
 const NAV = [
   { id: 'you', label: 'You' },
+  { id: 'sync', label: 'Account & sync' },
   { id: 'daily', label: 'Daily reading' },
   { id: 'reminders', label: 'Reminders' },
   { id: 'reading', label: 'Reading' },
@@ -232,6 +234,7 @@ export default function SettingsPage() {
           <Section id="you" title="You">
             <NameRow />
           </Section>
+          <SyncSection />
           <DailySection />
           <RemindersSection />
           <SearchSection />

@@ -10,6 +10,8 @@ import { useSaved, savedSnapshot, type SavedData } from '@/store/saved';
 import { parseChapterKey, TOTAL_VERSES } from './canon';
 import { dayKey, isDayKey } from './dates';
 import { saveTextFile } from './platform';
+import { useAccount } from '@/sync/account';
+import { useSyncMeta } from '@/sync/meta';
 
 export const BACKUP_FORMAT = 'selah-backup';
 export const BACKUP_VERSION = 1;
@@ -172,6 +174,7 @@ export function parseBackup(text: string): BackupFile {
         createdAt: isStr(v.createdAt) ? v.createdAt : new Date().toISOString(),
         color: v.color === 'rose' || v.color === 'sage' || v.color === 'sky' ? v.color : 'gold',
         note: isStr(v.note) ? v.note : undefined,
+        updatedAt: isStr(v.updatedAt) ? v.updatedAt : undefined,
       });
     }
   }
@@ -272,11 +275,17 @@ export function restoreBackup(b: BackupFile, mode: 'replace' | 'merge'): BackupS
   };
 }
 
-/** Erase everything on this device (keeps nothing). */
+/**
+ * Erase everything on this device (keeps nothing). Signs out of sync first — otherwise the next
+ * sync would bring everything back — and forgets the sync bookkeeping afterwards, so the erase
+ * is not recorded as deletions. The cloud copy is left alone ("Delete cloud copy" is separate).
+ */
 export function eraseAll(): void {
+  useAccount.getState().signOutLocal(null);
   useProgress.getState().reset();
   useDaily.getState().reset();
   useJournal.getState().reset();
   useSaved.getState().reset();
   useSettings.getState().reset();
+  useSyncMeta.getState().reset();
 }

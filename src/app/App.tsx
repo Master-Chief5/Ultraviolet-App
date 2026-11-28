@@ -7,6 +7,7 @@ import { useReducedMotionPref } from '@/hooks/useMotionPref';
 import { Loader, Toaster, pageTransition } from '@/ui';
 import { initPwa } from '@/pwa';
 import { initNotifications } from '@/notifications';
+import { initSync } from '@/sync';
 import { useChromeStore } from './chrome';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ROUTES } from './routes';
@@ -24,6 +25,7 @@ const ComposePage = lazy(() => import('@/features/journal/ComposePage'));
 const EntryPage = lazy(() => import('@/features/journal/EntryPage'));
 const ProgressPage = lazy(() => import('@/features/progress/ProgressPage'));
 const SettingsPage = lazy(() => import('@/features/settings/SettingsPage'));
+const AppAuthPage = lazy(() => import('@/features/account/AppAuthPage'));
 
 /** The scene to show: the user's pick, or one that follows the time of day. */
 function useScene(): SceneId {
@@ -124,17 +126,20 @@ function Shell() {
   const immersive = useChromeStore((s) => s.immersive);
   const applyScroll = useScrollMemory();
   const atWelcome = location.pathname === ROUTES.welcome;
+  // Opened in a browser that may never have seen Selah: no onboarding, no tab bar.
+  const atAuthApp = location.pathname === ROUTES.authApp;
 
   useEffect(() => {
     initPwa();
     initNotifications();
+    initSync();
   }, []);
 
   useEffect(() => {
     if (onboarded) void requestPersistentStorage();
   }, [onboarded]);
 
-  if (!onboarded && !atWelcome) return <Navigate to={ROUTES.welcome} replace />;
+  if (!onboarded && !atWelcome && !atAuthApp) return <Navigate to={ROUTES.welcome} replace />;
   if (onboarded && atWelcome) return <Navigate to={ROUTES.today} replace />;
 
   return (
@@ -156,6 +161,7 @@ function Shell() {
                   <Route path={ROUTES.journalEntry} element={<EntryPage />} />
                   <Route path={ROUTES.progress} element={<ProgressPage />} />
                   <Route path={ROUTES.settings} element={<SettingsPage />} />
+                  <Route path={ROUTES.authApp} element={<AppAuthPage />} />
                   <Route path="*" element={<Navigate to={ROUTES.today} replace />} />
                 </Routes>
               </Suspense>
@@ -163,8 +169,8 @@ function Shell() {
           </motion.div>
         </AnimatePresence>
       </div>
-      <TabBar hidden={immersive || atWelcome} />
-      <Toaster noDock={immersive || atWelcome} />
+      <TabBar hidden={immersive || atWelcome || atAuthApp} />
+      <Toaster noDock={immersive || atWelcome || atAuthApp} />
     </>
   );
 }
