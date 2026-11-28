@@ -9,6 +9,9 @@
   position: relative;
   z-index: 1;
   min-height: 100dvh;
+  /* decorative bleeds (glows, sweeps) must never widen the page: on mobile a wider layout
+     viewport also stretches the fixed backdrop past the screen and the page scrolls sideways */
+  overflow-x: clip;
 }
 
 /* A permanent soft vignette + bottom scrim so glass and text always have contrast over the backdrop */
@@ -19,7 +22,25 @@
   pointer-events: none;
   background:
     radial-gradient(120% 70% at 50% 0%, transparent 40%, rgba(8, 5, 3, 0.32) 100%),
-    linear-gradient(180deg, transparent 55%, rgba(8, 5, 3, 0.5) 100%);
+    linear-gradient(180deg, transparent 55%, rgba(8, 5, 3, 0.5) 100%),
+    /* the bright scenes put a sun and a glowing horizon right behind page text: hush them a little */
+    linear-gradient(
+        180deg,
+        rgba(8, 5, 3, calc(var(--veil-lift, 0) * 0.6)) 0%,
+        rgba(8, 5, 3, var(--veil-lift, 0)) 28%,
+        rgba(8, 5, 3, var(--veil-lift, 0)) 48%,
+        rgba(8, 5, 3, calc(var(--veil-lift, 0) * 0.5)) 70%
+      );
+  transition: background 2200ms ease;
+}
+:root[data-scene='dawn'] .shell-veil {
+  --veil-lift: 0.3;
+}
+:root[data-scene='day'] .shell-veil {
+  --veil-lift: 0.36;
+}
+:root[data-scene='dusk'] .shell-veil {
+  --veil-lift: 0.26;
 }
 
 /* ── Dock ── */

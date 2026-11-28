@@ -130,11 +130,15 @@ export class TopicMatcher {
         continue;
       }
       if (t.word.length < 4) continue;
+      // a correctly spelt word that no topic name uses ("anxious") is left to the meaning layer;
+      // fuzzing it onto a look-alike ("envious") would match an unrelated topic
+      if (this.semantic?.knowsWord(t.word)) continue;
       const max = t.word.length >= 7 ? 2 : 1;
       let best: { stem: string; d: number } | undefined;
       for (const v of this.vocab) {
         if (Math.abs(v.word.length - t.word.length) > max) continue;
         const d = editDistance(t.word, v.word, max);
+        if (d >= 2 && v.word[0] !== t.word[0]) continue; // "nothing" is not a typo of "tithing"
         if (d <= max && (!best || d < best.d)) best = { stem: v.stem, d };
       }
       if (best) matched.set(best.stem, best.d === 1 ? 0.85 : 0.75);
@@ -210,11 +214,12 @@ export class TopicMatcher {
 
   /** Closest topic-vocabulary word to a misspelt word. */
   correct(word: string): string | undefined {
-    if (word.length < 4) return undefined;
+    if (word.length < 4 || this.semantic?.knowsWord(word)) return undefined;
     const max = word.length >= 7 ? 2 : 1;
     let best: { w: string; d: number } | undefined;
     for (const v of this.vocab) {
       const d = editDistance(word, v.word, max);
+      if (d >= 2 && v.word[0] !== word[0]) continue;
       if (d <= max && (!best || d < best.d)) best = { w: v.word, d };
     }
     return best?.w;

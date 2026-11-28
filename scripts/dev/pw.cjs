@@ -197,7 +197,7 @@ async function shot(page, file, o = {}) {
 
 /** Console errors/warnings captured so far (ignores noisy dev-server lines). */
 function problems(page) {
-  return (page.consoleMessages || []).filter((m) => /^\[(error|pageerror|warning)\]/.test(m) && !/\[vite\]|Download the React DevTools/.test(m));
+  return (page.consoleMessages || []).filter((m) => /^\[(error|pageerror|warning)\]/.test(m) && !/\[vite\]|Download the React DevTools|GL Driver Message|GPU stall due to ReadPixels|You have Reduced Motion enabled/.test(m));
 }
 
 module.exports = { launch, openApp, demoState, freshState, shot, problems, ALL_KEYS, IDS, dayKey };

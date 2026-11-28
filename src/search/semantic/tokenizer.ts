@@ -152,6 +152,11 @@ export class WordPieceTokenizer {
     this.specialRe = special.length ? new RegExp(special.map(escapeRegExp).join('|'), 'g') : null;
   }
 
+  /** Whether the vocabulary holds this exact (already normalised) token as a whole word. */
+  has(token: string): boolean {
+    return this.ids.has(token);
+  }
+
   /** Token ids of a text: no special tokens added, unknown words dropped. */
   encode(text: string): number[] {
     const out: number[] = [];

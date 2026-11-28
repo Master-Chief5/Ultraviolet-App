@@ -248,4 +248,25 @@ describe.skipIf(!hasTranslation('kjv'))('KJV', () => {
     expect(loveth.hits.some((h) => /\bloveth\b/i.test(h.text))).toBe(true);
     expect(rank(top(kjv, { query: 'anxiety' }), 'Philippians 4:6')).toBeGreaterThanOrEqual(0);
   });
+
+  it('does not "correct" a real English word the translation lacks before topic matching', () => {
+    // "anxious" never occurs in the KJV; it must not be rewritten to "envious" (regression)
+    const res = kjv.search({ query: 'anxious for nothing', limit: 20 });
+    expect(res.corrections.map((c) => c.from)).not.toContain('anxious');
+    expect(res.didYouMean).toBeUndefined();
+    const names = res.topics.map((t) => t.name.toLowerCase());
+    expect(names.some((n) => /envi|tithe/.test(n))).toBe(false);
+    expect(anyIn(res.hits, ['Philippians 4:6', '1 Peter 5:7', 'Matthew 6:25'])).toBe(true);
+    // genuine misspellings are still corrected
+    expect(kjv.search({ query: 'forgivness' }).didYouMean).toBe('forgiveness');
+  });
+
+  it('keeps real words intact before the meaning model has loaded', () => {
+    const early = createEngine({ translation: readTranslation('kjv') });
+    early.attach({ topics: readTopics() });
+    const res = early.search({ query: 'anxious for nothing', limit: 20 });
+    expect(res.corrections).toEqual([]);
+    expect(res.topics.map((t) => t.name.toLowerCase()).some((n) => /envi|tith/.test(n))).toBe(false);
+    expect(early.search({ query: 'forgivness' }).didYouMean).toBe('forgiveness');
+  });
 });

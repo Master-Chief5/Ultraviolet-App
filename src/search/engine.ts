@@ -157,6 +157,9 @@ export function createEngine(data: EngineData): SearchEngine {
     for (const w of positiveWords(q)) {
       if (w.stop || w.prefix || w.word.length < 3 || /\d/.test(w.word) || index.word(w.word) >= 0) continue;
       if (out.some((c) => c.from === w.word)) continue;
+      // a real English word this translation never uses ("anxious" in the KJV) is not a typo:
+      // rewriting it to a nearby corpus word ("envious") would change the meaning of the query
+      if (layers.semantic?.knowsWord(w.word)) continue;
       // an unknown form of a known stem ("forgivness") is only corrected to a form of that stem
       const sameStem = index.knows(w.word) ? index.stem(w.stem) : -1;
       const max = w.word.length >= 7 ? 2 : 1;
@@ -167,6 +170,8 @@ export function createEngine(data: EngineData): SearchEngine {
         if (sameStem >= 0 && index.wordStem[id] !== sameStem) continue;
         const d = editDistance(w.word, cand, max);
         if (d > max) continue;
+        // two edits *and* a different first letter is a different word, not a typo ("anxious" → "envious")
+        if (d >= 2 && cand[0] !== w.word[0]) continue;
         // cost: edits, a penalty for a different first letter, a small bonus for common words
         const cost = d + (cand[0] !== w.word[0] ? 0.5 : 0) - 0.1 * Math.log10(1 + index.wordFreq[id]);
         if (!best || cost < best.cost) best = { word: cand, cost };
@@ -500,8 +505,9 @@ export function createEngine(data: EngineData): SearchEngine {
     const tt = now();
     let topicList: RankedList | undefined;
     if (layers.matcher) {
-      const topicQuery = fixes.reduce((s, f) => s.replace(f.from, f.to), freeText);
-      const matches = layers.matcher.match(topicQuery, 6, qVec);
+      // topic names are translation-independent: match the words as typed (the matcher has its
+      // own spelling tolerance against the topic vocabulary); corpus corrections are not applied
+      const matches = layers.matcher.match(freeText, 6, fixes.length ? (sem ? sem.embed(freeText) : null) : qVec);
       res.topics = matches;
       const strong = matches.filter((m) => m.confidence >= STRONG_TOPIC);
       const used = strong.length ? strong : matches.filter((m) => m.confidence >= MIN_TOPIC).slice(0, 2);

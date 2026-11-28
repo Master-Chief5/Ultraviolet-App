@@ -49,6 +49,17 @@ export function useSearchResults(client: SearchClient, state: SearchState, trans
   const [attempt, setAttempt] = useState(0);
   const stateRef = useRef(state);
   stateRef.current = state;
+  // Smart search gets better as topics and the meaning model arrive in the background: run the
+  // current query again when one becomes ready, so results never stay stuck on a partial engine.
+  const [layers, setLayers] = useState('');
+  useEffect(
+    () =>
+      client.onStatus((st) =>
+        setLayers(`${st.topics === 'ready' ? 't' : ''}${st.semantic === 'ready' && st.semanticEnabled ? 'm' : ''}`),
+      ),
+    [client],
+  );
+  const layerKey = state.mode === 'smart' ? layers : '';
 
   useEffect(() => {
     if (!q) {
@@ -89,7 +100,7 @@ export function useSearchResults(client: SearchClient, state: SearchState, trans
     return () => {
       alive = false;
     };
-  }, [client, key, attempt]);
+  }, [client, key, attempt, layerKey]);
 
   const loadMore = useCallback(() => {
     if (!data || data.key !== key || loadingMore) return;

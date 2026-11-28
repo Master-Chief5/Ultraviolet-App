@@ -124,6 +124,7 @@
 
 /* ─────────────── Icon button ─────────────── */
 .ui-iconbtn {
+  position: relative;
   display: inline-grid;
   place-items: center;
   width: 42px;
@@ -176,6 +177,7 @@
 
 /* ─────────────── Chip ─────────────── */
 .ui-chip {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -236,9 +238,13 @@ button.ui-chip:active {
   display: flex;
   width: 100%;
 }
+.ui-seg--block .ui-seg__item {
+  flex: 1 1 0;
+}
 .ui-seg__item {
   position: relative;
-  flex: 1 1 0;
+  /* inline: size to the labels; block (below): share the width equally */
+  flex: 1 1 auto;
   min-width: 0;
   height: 36px;
   padding: 0 14px;
@@ -277,6 +283,23 @@ button.ui-chip:active {
   gap: 6px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ─────────────── Touch targets ───────────────
+   Compact controls keep their look but get an invisible hit area of at least 44 × 44 px. */
+.ui-btn--sm::before,
+.ui-iconbtn::before,
+.ui-chip::before,
+.ui-seg__item::before,
+.ui-switch::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+  border-radius: inherit;
 }
 
 /* ─────────────── Switch ─────────────── */

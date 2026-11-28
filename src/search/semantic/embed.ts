@@ -204,6 +204,14 @@ export class SemanticModel {
     return new SemanticModel(meta, vocab, new Int8Array(tokens), new Int8Array(verses));
   }
 
+  /**
+   * Whether a (lower-case) word is a whole word of the model's English vocabulary — i.e. a real
+   * word, not a misspelling, even when a given Bible translation never uses it.
+   */
+  knowsWord(word: string): boolean {
+    return word.length > 0 && !word.startsWith('##') && this.tokenizer.has(word);
+  }
+
   /** Unit embedding of a text, or null when it contains no known token. */
   embed(text: string): Float32Array | null {
     const out = new Float32Array(this.dims);
