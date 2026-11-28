@@ -60,7 +60,11 @@ export interface RowHit {
  * array. `accept` is only consulted for candidates that would make the cut. NaN and -Infinity
  * scores are never returned.
  */
-export function topK(scores: ArrayLike<number>, k: number, accept?: (index: number) => boolean): RowHit[] {
+export function topK(
+  scores: ArrayLike<number>,
+  k: number,
+  accept?: (index: number) => boolean,
+): RowHit[] {
   const n = scores.length;
   const cap = Math.min(Math.max(0, Math.floor(k)), n);
   if (cap === 0) return [];
@@ -114,7 +118,12 @@ export function topK(scores: ArrayLike<number>, k: number, accept?: (index: numb
  * Dot product of `query` with every row of a row-major [n × dims] matrix (for example the result
  * of `embedMany`; with unit rows and a unit query this is the cosine).
  */
-export function dotRows(rows: Float32Array, dims: number, query: Float32Array, out?: Float32Array): Float32Array {
+export function dotRows(
+  rows: Float32Array,
+  dims: number,
+  query: Float32Array,
+  out?: Float32Array,
+): Float32Array {
   const n = dims > 0 ? Math.floor(rows.length / dims) : 0;
   const res = out && out.length >= n ? out : new Float32Array(n);
   for (let i = 0, o = 0; i < n; i++, o += dims) {
@@ -169,18 +178,28 @@ export class SemanticModel {
   }
 
   /** Build a model from the four files of the pack (the buffers are used in place, not copied). */
-  static fromBuffers(meta: SemanticMeta, vocab: string[], tokens: ArrayBuffer, verses: ArrayBuffer): SemanticModel {
+  static fromBuffers(
+    meta: SemanticMeta,
+    vocab: string[],
+    tokens: ArrayBuffer,
+    verses: ArrayBuffer,
+  ): SemanticModel {
     if (meta.version !== 1) throw new Error(`Unsupported semantic pack version: ${meta.version}`);
-    if (meta.projection != null) throw new Error('Semantic packs with a runtime projection are not supported');
+    if (meta.projection != null)
+      throw new Error('Semantic packs with a runtime projection are not supported');
     if (!(meta.dims > 0)) throw new Error('Semantic pack has no dimensions');
     if (vocab.length !== meta.vocabSize) {
       throw new Error(`Semantic vocabulary has ${vocab.length} tokens, expected ${meta.vocabSize}`);
     }
     if (tokens.byteLength !== meta.vocabSize * meta.dims) {
-      throw new Error(`Semantic token matrix is ${tokens.byteLength} bytes, expected ${meta.vocabSize * meta.dims}`);
+      throw new Error(
+        `Semantic token matrix is ${tokens.byteLength} bytes, expected ${meta.vocabSize * meta.dims}`,
+      );
     }
     if (verses.byteLength !== meta.verseCount * meta.dims) {
-      throw new Error(`Semantic verse matrix is ${verses.byteLength} bytes, expected ${meta.verseCount * meta.dims}`);
+      throw new Error(
+        `Semantic verse matrix is ${verses.byteLength} bytes, expected ${meta.verseCount * meta.dims}`,
+      );
     }
     return new SemanticModel(meta, vocab, new Int8Array(tokens), new Int8Array(verses));
   }
@@ -228,7 +247,9 @@ export class SemanticModel {
   topVerses(query: Float32Array, k: number, accept?: (ord: number) => boolean): VerseHit[] {
     const scores = this.scoreVerses(query, this.scratch);
     const inv = this.invNorm;
-    const ok = accept ? (ord: number) => inv[ord] !== 0 && accept(ord) : (ord: number) => inv[ord] !== 0;
+    const ok = accept
+      ? (ord: number) => inv[ord] !== 0 && accept(ord)
+      : (ord: number) => inv[ord] !== 0;
     const top = topK(scores, k, ok);
     const hits: VerseHit[] = new Array(top.length);
     for (let i = 0; i < top.length; i++) hits[i] = { ord: top[i].index, score: top[i].score };

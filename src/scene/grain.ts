@@ -41,7 +41,7 @@ export function grainTileUrl(): string | null {
         data[o + 1] = 8;
         data[o + 2] = 6;
       }
-      data[o + 3] = Math.min(255, Math.round(Math.abs(g) * 255 * 1.9));
+      data[o + 3] = Math.min(255, Math.round(Math.abs(g) * 255 * 1.5));
     }
     ctx.putImageData(image, 0, 0);
     cached = `url(${canvas.toDataURL('image/png')})`;

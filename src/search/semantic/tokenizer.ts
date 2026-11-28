@@ -68,7 +68,12 @@ function isUnicodeSpace(cp: number): boolean {
 }
 
 function isAsciiPunct(cp: number): boolean {
-  return (cp >= 33 && cp <= 47) || (cp >= 58 && cp <= 64) || (cp >= 91 && cp <= 96) || (cp >= 123 && cp <= 126);
+  return (
+    (cp >= 33 && cp <= 47) ||
+    (cp >= 58 && cp <= 64) ||
+    (cp >= 91 && cp <= 96) ||
+    (cp >= 123 && cp <= 126)
+  );
 }
 
 /** The ranges BERT treats as "Chinese characters". */
@@ -176,7 +181,7 @@ export class WordPieceTokenizer {
   }
 
   private push(id: number, out: number[]): void {
-    if (id !== this.unkId || this.keepUnknown) out.push(id);
+    if (id !== this.unkId || (this.keepUnknown && id >= 0)) out.push(id);
   }
 
   private encodeSegment(segment: string, out: number[]): void {
@@ -282,7 +287,8 @@ export class WordPieceTokenizer {
       const ch = lower && (cp0 > 127 || (cp0 >= 65 && cp0 <= 90)) ? ch0.toLowerCase() : ch0;
       for (const c of ch) {
         const cp = c.codePointAt(0) as number;
-        const cls = cp < 128 ? (isAsciiPunct(cp) ? PUNCT : isUnicodeSpace(cp) ? SPACE : 0) : classOf(cp);
+        const cls =
+          cp < 128 ? (isAsciiPunct(cp) ? PUNCT : isUnicodeSpace(cp) ? SPACE : 0) : classOf(cp);
         if (cls & SPACE) {
           if (chars) emit(word, chars);
           word = '';

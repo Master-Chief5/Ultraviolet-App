@@ -9,7 +9,9 @@ interface ParityFixture {
 }
 
 const vocab = readJson<string[]>(new URL('vocab.json', PACK_DIR));
-const fixture = readJson<ParityFixture>(new URL('./__fixtures__/tokenizer-parity.json', import.meta.url));
+const fixture = readJson<ParityFixture>(
+  new URL('./__fixtures__/tokenizer-parity.json', import.meta.url),
+);
 const tok = new WordPieceTokenizer(vocab);
 const id = (token: string): number => vocab.indexOf(token);
 
@@ -32,7 +34,8 @@ describe('WordPieceTokenizer parity with Hugging Face tokenizers', () => {
       const wrong: Array<{ text: string; expected: number[]; got: number[] }> = [];
       for (const [text, expected] of fixture.groups[group]) {
         const got = tok.encode(text);
-        if (got.length !== expected.length || got.some((v, i) => v !== expected[i])) wrong.push({ text, expected, got });
+        if (got.length !== expected.length || got.some((v, i) => v !== expected[i]))
+          wrong.push({ text, expected, got });
       }
       expect(wrong).toEqual([]);
     });

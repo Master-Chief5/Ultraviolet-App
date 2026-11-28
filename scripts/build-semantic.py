@@ -8,7 +8,7 @@ Model:   minishlab/potion-base-8M (model2vec static embeddings, MIT licence)
 
 What ships (chosen empirically, see the evaluation notes at the bottom of this docstring):
   1. keep the first 148 of the 256 columns (the potion family is nested: potion-base-4M and
-     potion-base-2M are exactly the first 128 / 64 columns of 8M);
+     potion-base-2M are the first 128 / 64 columns of 8M, to within 0.003 per value);
   2. soft-whiten in the principal axes of the Berean Standard Bible verse vectors: every axis j
      is scaled by (s_j / s_1) ** -0.75, where s are the singular values of the unit verse
      matrix. Both steps are linear, so they are baked into the token matrix and the runtime
@@ -27,21 +27,31 @@ Usage:
   python3 scripts/build-semantic.py                 # downloads the model from Hugging Face
   python3 scripts/build-semantic.py --model DIR     # DIR holds model.safetensors + tokenizer.json
   python3 scripts/build-semantic.py --fixtures      # also refresh the vitest parity fixtures
+                                                    # (expected ids and vectors; needed after any
+                                                    # change to the constants below)
   python3 scripts/build-semantic.py --eval topic-scores.txt   # recall@50 / nDCG@20 of the pack
 Requires: numpy, tokenizers, safetensors  (pip install numpy tokenizers safetensors)
 
 Evaluation that picked the configuration (query = openbible.info topic name, relevant = every
-verse inside any of that topic's passages, cosine retrieval over all 31,102 verses, int8 exactly
-as shipped; 1,000 random topics with >= 8 passages, seed 20261128):
-  256 dims plain 15.5 MB recall@50 .1159 | 256 whitened 15.5 MB .1274 (best) | 192 whitened
-  11.6 MB .1250 | 148 whitened 9.0 MB .1213 (-4.8%) | 128 whitened (= potion-base-4M) 7.8 MB
-  .1179 (-7.5%) | 64 whitened (= potion-base-2M) 3.9 MB .0918 on all topics (-27%).
+verse inside any of that topic's passages, cosine retrieval over all 31,102 verses with the int8
+matrices exactly as shipped; 1,000 random topics with >= 8 passages, seed 20261128; recall@50):
+  potion-base-8M as published, 256 dims, 15.5 MB   .1160
+  potion-base-4M as published, 128 dims,  7.8 MB   .1051
+  potion-base-2M as published,  64 dims,  3.9 MB   .0816
+  8M all 256 columns, soft-whitened,     15.5 MB   .1272   (best; exponent 0.5, .1269 at 0.75)
+  8M first 192 columns, soft-whitened,   11.6 MB   .1252   (-1.6%)
+  8M first 148 columns, soft-whitened,    9.0 MB   .1215   (-4.5%)   <- shipped
+  8M first 144 columns, soft-whitened,    8.7 MB   .1207   (-5.1%)
+  8M first 128 columns, soft-whitened,    7.8 MB   .1183   (-7.0%)
+148 is the smallest size within 5% of the best. Whitening is the one "quality lever" kept: it adds
+about 10% recall at every size, removing the top principal components only about 1%.
 """
 import argparse
 import base64
 import json
 import os
 import random
+import subprocess
 import sys
 import tempfile
 import urllib.request
@@ -272,6 +282,11 @@ def refresh_fixtures(fixture_dir, pack, tok, unk_id, verses):
         f.write("\n")
     n = sum(len(g) for g in out["groups"].values())
     print(f"fixtures: {n} tokenizer cases, {len(queries)} embedding cases -> {fixture_dir}")
+    try:  # one case per line, like the rest of the repo
+        subprocess.run(["npx", "--no-install", "prettier", "--write", "--log-level", "warn",
+                        path, os.path.join(fixture_dir, "embedding-parity.json")], cwd=ROOT, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        print("note: prettier is not available; the fixtures were left as compact JSON")
 
 
 # ───────────────────────────── evaluation ─────────────────────────────

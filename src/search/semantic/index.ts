@@ -62,10 +62,14 @@ async function fetchBytes(url: string, tick?: (bytes: number) => void): Promise<
   return out.buffer;
 }
 
-async function fetchPack(onProgress?: (loaded: number, total: number) => void): Promise<SemanticModel> {
+async function fetchPack(
+  onProgress?: (loaded: number, total: number) => void,
+): Promise<SemanticModel> {
   const base = packUrl();
   const meta = (await (await fetchOk(`${base}meta.json`)).json()) as SemanticMeta;
-  const total = meta.bytes ? meta.bytes.vocab + meta.bytes.tokens + meta.bytes.verses : SEMANTIC_BYTES;
+  const total = meta.bytes
+    ? meta.bytes.vocab + meta.bytes.tokens + meta.bytes.verses
+    : SEMANTIC_BYTES;
   let done = 0;
   const tick = onProgress
     ? (bytes: number) => {

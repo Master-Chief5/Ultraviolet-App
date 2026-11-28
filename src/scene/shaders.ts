@@ -165,11 +165,11 @@ vec2 cloudUV(vec2 q, float horizon, float kx) {
 float canopy(float x, float seed) {
   float c = floor(x);
   vec4 r = rnd(vec2(c, seed));
-  float tall = step(0.86, r.w);
-  float w = mix(mix(0.2, 0.35, r.y), 0.11, tall);
+  float tall = step(0.84, r.w);
+  float w = mix(mix(0.2, 0.35, r.y), 0.1, tall);
   float e = (x - c - 0.5 - (r.x - 0.5) * 0.28) / w;
   float h = sqrt(max(1.0 - e * e, 0.0)) * mix(0.55, 1.0, r.z);
-  return h * mix(1.0, 2.3, tall) * step(0.22, r.w);
+  return h * mix(0.8, 2.1, tall) * step(0.6, r.w);
 }
 
 vec3 filmic(vec3 x) {
@@ -220,6 +220,11 @@ void main() {
   sky = mix(sky, mix(uSkyMid, uSkyTop, 0.35), away * uSkyCfg.w * (1.0 - sh * 0.6));
   sky *= 1.0 - 0.35 * uSkyCfg.w * away;
 
+  // light in the air
+  vec3 glow = uGlowCol * (gTight * uGlow.x + gWide * uGlow.y + rays * uGlow.w) + uLightCol * gBand * uGlow.z;
+  sky += glow;
+  vec3 skyClean = sky;
+
   // stars & a dusty river of light (behind everything else in the sky)
   float starMask = 0.0;
   if (uStars.x > 0.001) {
@@ -243,22 +248,20 @@ void main() {
       vec2 off = (r.yz - 0.5) * 0.7;
       float d = length(q - c - 0.5 - off);
       float b = pow(r.w, 6.0 - fl * 1.5) * (2.2 - fl * 0.7) + 0.04;
-      float rad = max(0.045 + 0.07 * b, 1.25 * sc * px);
+      float rad = min(max(0.04 + 0.05 * b, 1.25 * sc * px), 0.15);
       float s = smoothstep(rad, 0.0, d);
-      s = s * s + b * 0.05 * smoothstep(rad * 4.5, 0.0, d);
+      s *= s;
       float tw = 1.0 - uStars.w * (0.5 + 0.5 * sin(t * (0.7 + r.y * 2.3) + r.z * 40.0)) * (0.35 + 0.65 * r.x);
       vec3 tint = mix(vec3(1.0, 0.84, 0.66), vec3(0.84, 0.89, 1.0), smoothstep(0.3, 0.9, r.x));
       // more faint stars crowd into the river
       float present = step(mix(0.52, 0.18, clamp(mw * 1.4, 0.0, 1.0)) - fl * 0.06, r.x);
       starCol += tint * s * b * tw * present;
     }
-    starMask = ext * (1.0 - gTight * 0.85);
+    float skyLum = dot(skyClean, vec3(0.3, 0.6, 0.1));
+    starMask = ext * (1.0 - smoothstep(0.012, 0.11, skyLum));
     sky += (starCol * uStars.x + vec3(0.5, 0.42, 0.6) * mw * 0.05) * starMask;
   }
 
-  // light in the air
-  vec3 glow = uGlowCol * (gTight * uGlow.x + gWide * uGlow.y + rays * uGlow.w) + uLightCol * gBand * uGlow.z;
-  sky += glow;
 
   // sun / moon
   float discR = uSun.z;
@@ -271,7 +274,7 @@ void main() {
     float limb = mix(0.8, 1.0, smoothstep(discR, discR * 0.2, sr));
     sky = mix(sky, uSunCol * uSun.w * body * limb, disc * lit);
     sky += uSunCol * uSun.w * uMoon.w * disc * (1.0 - lit);
-    float ring = exp(-pow((sr - discR * 5.5) / (discR * 1.1), 2.0));
+    float ring = exp(-pow((sr - discR * 6.5) / (discR * 2.2), 2.0));
     sky += uGlowCol * ring * uMoon.z;
   } else {
     // a veiled sun: no hard edge, the disc melts into its own bloom
@@ -298,14 +301,14 @@ void main() {
       float n3 = texture2D(uNoise, cuv2 + drift).r;
       lit = clamp(0.5 + (n1 - n3) * uCloudMove.z, 0.0, 1.0);
     }
-    float nearSun = 0.3 + 0.7 * exp(-gs * 1.7);
+    float nearSun = 0.25 + 0.75 * exp(-gs * 1.5);
     // bodies belong to the sky they float in; only the edges facing the light catch fire
-    vec3 ccol = mix(uCloudDark, sky, 0.22 + 0.3 * (1.0 - thick));
-    ccol += uCloudLit * smoothstep(0.5, 0.95, lit) * nearSun * (1.0 - 0.45 * thick);
-    ccol += uCloudLit * 0.16 * nearSun * (1.0 - thick);
-    ccol += uGlowCol * (gWide * uGlow.y + gTight * uGlow.x * 0.7) * uCloudMove.w * (1.0 - thick * 0.8);
+    vec3 ccol = mix(uCloudDark, skyClean, 0.3 + 0.2 * (1.0 - thick));
+    ccol *= 1.0 - 0.4 * smoothstep(0.5, 0.1, lit) * thick;
+    ccol = mix(ccol, uCloudLit, smoothstep(0.5, 0.92, lit) * nearSun * (1.0 - 0.5 * thick));
+    ccol += uGlowCol * (gWide * uGlow.y + gTight * uGlow.x) * uCloudMove.w * (1.0 - thick * 0.8);
     // clouds sink into the haze near the horizon
-    ccol = mix(ccol, sky, smoothstep(0.2, 0.0, above) * 0.65);
+    ccol = mix(ccol, skyClean, smoothstep(0.2, 0.0, above) * 0.65);
     sky = mix(sky, ccol, cover * uCloud.z);
   }
 
@@ -327,19 +330,26 @@ void main() {
     float nB = texture2D(uNoise, vec2(xi * 0.53 + 0.31, row + 0.41)).a;
     float sB = mix(nB, 1.0 - abs(nB * 2.0 - 1.0), uRidge.z);
     float n = (nA - 0.5) * 1.2 + (sB - 0.5) * 0.9;
+    float rough = 0.0;
     if (uDetail > 0.5) {
-      float nC = texture2D(uNoise, vec2(xi * 1.7, row + 0.77)).r;
-      n += (1.0 - abs(nC * 2.0 - 1.0) - 0.62) * uRidge.y;
+      rough = (texture2D(uNoise, vec2(xi * 1.7, row + 0.77)).r - 0.5) * uRidge.y;
     }
     float amp = mix(0.05, 0.1, depth) * uRidge.x * wide;
     float base = horizon - uLand.y * (0.02 + 0.98 * pow(depth, 1.3)) - uPar.y * (0.001 + 0.006 * near);
+    // the smooth ground carries the mist and shading; roughness and trees only cut the silhouette
     float ground = base + amp * n;
-    float hgt = ground;
+    float crest = ground + amp * rough;
+    float hgt = crest;
     if (uRidge.w > 0.001 && uDetail > 0.5 && i >= 1 && i <= 3) {
-      float grove = smoothstep(0.44, 0.6, texture2D(uNoise, vec2(xi * 0.71 + 0.2, row + 0.21)).g);
-      float f = mix(64.0, 26.0, depth);
-      float trees = max(canopy(xi * f, 3.0 + fi), canopy(xi * f * 1.37 + 0.5, 9.0 + fi) * 0.8);
-      hgt += grove * trees * uRidge.w * mix(0.0045, 0.014, depth);
+      float grove = smoothstep(0.42, 0.6, texture2D(uNoise, vec2(xi * 0.71 + 0.2, row + 0.21)).g);
+      // tree size is fixed in screen space so crowns keep their proportions on any aspect ratio
+      float cell = mix(0.012, 0.034, depth);
+      float xt = xi / (kl * mix(1.25, 0.62, depth) * uLand.z);
+      // a billowing canopy line (rounded crowns, sharp gaps) with the odd cypress standing out of it
+      float crowns = 1.0 - texture2D(uNoise, vec2(xt / (cell * 7.0), row + 0.63)).b;
+      float trees = smoothstep(0.3, 0.95, crowns) * 0.55;
+      trees = max(trees, canopy(xt / cell, 3.0 + fi));
+      hgt += grove * trees * uRidge.w * cell * 0.62;
     }
     float m = smoothstep(-px, px, hgt - uv.y);
     float below = max(ground - uv.y, 0.0);
@@ -352,29 +362,33 @@ void main() {
       float sB2 = mix(nB2, 1.0 - abs(nB2 * 2.0 - 1.0), uRidge.z);
       float face = clamp((sB - sB2) / stepX * 0.45, -1.0, 1.0);
       float fade = exp(-below * mix(9.0, 4.5, depth));
-      rc *= 1.0 + face * fade * uLand.w * (face > 0.0 ? 1.5 : 0.75);
-      rc += uGlowCol * max(face, 0.0) * fade * uLand.w * 0.05 * (1.0 - depth * 0.5);
+      float form = uLand.w * (0.35 + 0.65 * depth);
+      rc *= 1.0 + face * fade * form * (face > 0.0 ? 1.5 : 0.75);
+      rc += uGlowCol * max(face, 0.0) * fade * form * 0.05 * (1.0 - depth * 0.5);
     }
-    float fog = (1.0 - exp(-below * mix(15.0, 6.0, depth))) * uHaze.x * mix(1.0, 0.42, depth);
-    fog *= 0.35 + 1.3 * mix(fogA, fogB, mod(fi, 2.0));
+    // mist pools low in each valley; the crest itself stays clear and dark
+    float fog = smoothstep(0.0, mix(0.1, 0.24, depth), below) * uHaze.x * mix(1.0, 0.3, depth);
+    fog *= 0.3 + 1.4 * mix(fogA, fogB, mod(fi, 2.0));
     float lightSide = clamp(sunSide * (1.0 - depth * 0.55) + (1.0 - depth) * 0.12, 0.0, 1.0);
     vec3 hz = mix(uHazeNear, uHazeFar, lightSide);
     vec3 lc = mix(rc, hz, clamp(fog, 0.0, 0.93));
     // volumetric light sits in front of the far ridges
     lc += air * uHaze.y * pow(1.0 - depth, 1.4);
     // crest rim light toward the luminary
-    float rim = exp(-max(hgt - uv.y, 0.0) * 85.0) * sunSide * sunSide * uHaze.z * (1.0 - depth * 0.7);
+    // (trees stand in front of it as plain silhouettes)
+    float onGround = smoothstep(crest + px, crest - px, uv.y);
+    float rim = exp(-max(crest - uv.y, 0.0) * 55.0) * onGround * sunSide * sunSide * uHaze.z * (1.0 - depth * 0.7);
     lc += uGlowCol * rim;
     if (uStars.z > 0.001 && i == 2) {
       vec2 g = vec2(xi * 150.0, below * 270.0);
       vec2 gc = floor(g);
       vec4 r = rnd(gc + vec2(11.0, 47.0));
-      float town = smoothstep(0.6, 0.72, texture2D(uNoise, vec2(xi * 0.37 + 0.2, 0.93)).g);
-      town *= smoothstep(0.004, 0.016, below) * smoothstep(0.07, 0.025, below);
+      float town = smoothstep(0.62, 0.72, texture2D(uNoise, vec2(xi * 0.37 + 0.2, 0.93)).g);
+      town *= smoothstep(0.003, 0.012, below) * smoothstep(0.05, 0.02, below);
       vec2 lf = g - gc - 0.5 - (r.xy - 0.5) * 0.5;
-      float l = smoothstep(0.26, 0.0, length(lf)) * step(0.84, r.z) * town;
+      float l = smoothstep(0.3, 0.0, length(lf)) * step(0.8, r.z) * town;
       float fl = 0.7 + 0.3 * sin(t * (1.2 + r.w * 2.6) + r.x * 40.0);
-      lc += uLightCol * (l * fl * 1.6 + town * 0.03) * uStars.z;
+      lc += vec3(1.0, 0.62, 0.28) * (l * fl * 1.2 + town * 0.012) * uStars.z;
     }
     col = mix(col, lc, m);
   }
