@@ -99,6 +99,61 @@ npm run preview    # serve the production build locally
 The service worker is only active in the production build, so test offline behaviour with
 `npm run build` and `npm run preview`.
 
+## Android app (APK)
+
+Selah also comes as an Android app, built with Capacitor from the same code. The APK carries
+everything inside it: the app, all three translations, the topical index, cross references and the
+meaning-search pack. It works with no network from the very first launch, and nothing is
+downloaded later.
+
+On Android a few things work differently:
+
+- **Reminders** are scheduled on the phone itself for the next two weeks (re-planned each time
+  you open Selah), so they arrive even when Selah is closed, with no server. Android may deliver
+  them a few minutes late to save battery. Tapping one opens Today.
+- **Voice typing** uses your keyboard's microphone key (the in-app microphone needs speech
+  recognition, which the Android WebView does not have).
+- **Exporting** a backup or your journal opens the share sheet, so you can save the file to Files
+  or Drive, or send it somewhere.
+
+**Installing it.** Copy the `.apk` to the phone (or download it there) and open it. Android asks
+you to allow installs from the app you opened it with (your browser or Files app): allow it, then
+tap Install. Open Selah and allow notifications when it asks for them.
+
+**Your data lives inside the app.** Uninstalling Selah deletes your progress and journal. Before
+you uninstall or change phones, export a backup in Settings → Your data, and import it again
+afterwards. The Android app and the website keep separate data.
+
+**Updates** install over the old version only if they are signed with the same keystore. Keep
+the keystore and its password safe: if they are lost, a new build has to be installed fresh
+(after exporting a backup and uninstalling the old app).
+
+**Rebuilding it.** You need Node.js 22+, JDK 21 and the Android SDK (platform 36, build-tools 35)
+with `ANDROID_HOME` pointing at it.
+
+```sh
+npm install
+npm run android:sync          # vite build --mode native → dist-native (no service worker), then cap sync
+cd android && ./gradlew assembleRelease
+# → android/app/build/outputs/apk/release/app-release.apk
+```
+
+Release signing comes from `android/keystore.properties` (gitignored, never commit it):
+
+```properties
+storeFile=/absolute/path/to/selah-release.keystore
+storePassword=...
+keyAlias=selah
+keyPassword=...
+```
+
+Without that file the release build is signed with the debug key, which is fine for trying it
+out but cannot update an APK signed with the release key. The version name comes from
+`package.json`; raise `versionCode` in `android/app/build.gradle` for each release you hand out.
+The native-only code lives in `src/native/platform.ts` (`isNative()`), `src/notifications/plan.ts`
+and `src/notifications/native.ts`; `capacitor.config.ts` holds the app id (`app.selah.bible`) and
+the system-bar and notification settings.
+
 ## Project layout
 
 | Path | What lives there |

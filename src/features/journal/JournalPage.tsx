@@ -38,6 +38,7 @@ import {
 } from '@/store';
 import { chapterKey, parseChapterKey } from '@/lib/canon';
 import { todayKey } from '@/lib/dates';
+import { saveTextFile } from '@/lib/platform';
 import { useTodayKey } from '@/hooks/useToday';
 import { useReducedMotionPref } from '@/hooks/useMotionPref';
 import {
@@ -84,14 +85,12 @@ function CountUp({ value }: { value: number }) {
 }
 
 function download(name: string, text: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+  saveTextFile(name, text, type).then(
+    (how) => {
+      if (how === 'saved') toast.success('Your journal is downloading');
+    },
+    () => toast.error('The journal could not be exported.'),
+  );
 }
 
 /** Where a saved draft continues. */
@@ -238,7 +237,6 @@ export default function JournalPage() {
       );
     else download(`selah-journal-${stamp}.txt`, journalToText(entries), 'text/plain;charset=utf-8');
     setExportOpen(false);
-    toast.success('Your journal is downloading');
   };
 
   const empty = entries.length === 0;

@@ -14,6 +14,8 @@ export interface ReminderStatus {
   periodic: LayerState;
   /** Layer 3: server Web Push subscription known to the reminder service */
   push: LayerState;
+  /** Android app: reminders scheduled ahead as local notifications */
+  native?: LayerState;
   /** The reminder service answered /api/push/config with enabled: true */
   serverReady: boolean;
   /** Last reminder shown by any layer on this device (epoch ms) */
@@ -35,6 +37,8 @@ export function setStatus(patch: Partial<ReminderStatus>): void {
 }
 
 /** Reminders reach this device even when Selah is fully closed. */
-export function arrivesWhenClosed(s: Pick<ReminderStatus, 'push' | 'periodic'>): boolean {
-  return s.push === 'active' || s.periodic === 'active';
+export function arrivesWhenClosed(
+  s: Pick<ReminderStatus, 'push' | 'periodic'> & Partial<Pick<ReminderStatus, 'native'>>,
+): boolean {
+  return s.native === 'active' || s.push === 'active' || s.periodic === 'active';
 }

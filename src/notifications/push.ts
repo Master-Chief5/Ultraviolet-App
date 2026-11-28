@@ -32,21 +32,31 @@ interface JsonResult {
 }
 
 /** fetch → JSON, treating anything that is not a JSON response as unavailable (status 0). */
-async function requestJson(path: string, init?: { method?: string; body?: unknown }): Promise<JsonResult> {
+async function requestJson(
+  path: string,
+  init?: { method?: string; body?: unknown },
+): Promise<JsonResult> {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : undefined;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), TIMEOUT_MS) : undefined;
   try {
     const res = await fetch(path, {
       method: init?.method ?? 'GET',
-      headers: init?.body !== undefined ? { 'content-type': 'application/json', accept: 'application/json' } : { accept: 'application/json' },
+      headers:
+        init?.body !== undefined
+          ? { 'content-type': 'application/json', accept: 'application/json' }
+          : { accept: 'application/json' },
       body: init?.body !== undefined ? JSON.stringify(init.body) : undefined,
       cache: 'no-store',
       credentials: 'same-origin',
       signal: ctrl?.signal,
     });
-    if (!(res.headers.get('content-type') ?? '').includes('json')) return { status: 0, ok: false, body: null };
+    if (!(res.headers.get('content-type') ?? '').includes('json'))
+      return { status: 0, ok: false, body: null };
     const body = (await res.json().catch(() => null)) as unknown;
-    const obj = typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
+    const obj =
+      typeof body === 'object' && body !== null && !Array.isArray(body)
+        ? (body as Record<string, unknown>)
+        : null;
     return { status: res.status, ok: res.ok && obj?.ok !== false, body: obj };
   } catch {
     return { status: 0, ok: false, body: null };
@@ -60,7 +70,8 @@ let configInFlight: Promise<PushConfig> | undefined;
 
 /** The reminder service's config: cached for 30 minutes, one request at a time. */
 export function fetchPushConfig(fresh = false): Promise<PushConfig> {
-  if (!fresh && configCache && Date.now() - configCache.at < 30 * 60_000) return Promise.resolve(configCache.value);
+  if (!fresh && configCache && Date.now() - configCache.at < 30 * 60_000)
+    return Promise.resolve(configCache.value);
   configInFlight ??= requestJson('/api/push/config')
     .then((r) => {
       const value = r.status === 200 ? parsePushConfig(r.body) : PUSH_UNAVAILABLE;
@@ -75,7 +86,12 @@ export function fetchPushConfig(fresh = false): Promise<PushConfig> {
 }
 
 export function pushCapable(): boolean {
-  return typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window && typeof Notification !== 'undefined';
+  return (
+    typeof window !== 'undefined' &&
+    'serviceWorker' in navigator &&
+    'PushManager' in window &&
+    typeof Notification !== 'undefined'
+  );
 }
 
 /** The active service worker registration, or undefined (dev server, unsupported, still failing to install). */
@@ -102,9 +118,14 @@ const fingerprint = (prefs: PushPrefs, state: PushState) => JSON.stringify([pref
  * Make sure this device has a push subscription the server knows about.
  * Reuses an existing subscription; replaces it when the server's key changed.
  */
-export async function ensurePushSubscription(prefs: PushPrefs, state: PushState, freshConfig = false): Promise<PushOutcome> {
+export async function ensurePushSubscription(
+  prefs: PushPrefs,
+  state: PushState,
+  freshConfig = false,
+): Promise<PushOutcome> {
   if (!pushCapable()) return 'unavailable';
-  if (Notification.permission !== 'granted') return Notification.permission === 'denied' ? 'denied' : 'unavailable';
+  if (Notification.permission !== 'granted')
+    return Notification.permission === 'denied' ? 'denied' : 'unavailable';
   const config = await fetchPushConfig(freshConfig);
   if (!config.enabled || !config.publicKey) return 'unavailable';
   const reg = await registration();
@@ -119,20 +140,42 @@ export async function ensurePushSubscription(prefs: PushPrefs, state: PushState,
       sub = null;
     }
     if (!sub) {
-      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(config.publicKey) });
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(config.publicKey),
+      });
     }
-    const r = await requestJson('/api/push/subscribe', { method: 'POST', body: { subscription: sub.toJSON(), prefs, state } });
+    const r = await requestJson('/api/push/subscribe', {
+      method: 'POST',
+      body: { subscription: sub.toJSON(), prefs, state },
+    });
     if (!r.ok) {
-      setStatus({ lastError: r.status === 0 ? 'The reminder service could not be reached.' : `The reminder service said no (${r.status}).` });
+      setStatus({
+        lastError:
+          r.status === 0
+            ? 'The reminder service could not be reached.'
+            : `The reminder service said no (${r.status}).`,
+      });
       return r.status === 0 ? 'unavailable' : 'error';
     }
     const endpoint = sub.endpoint;
     const key = config.publicKey;
-    await writeNotify((prev) => ({ ...prev, pushKey: key, pushEndpoint: endpoint, syncHash: fingerprint(prefs, state), syncAt: Date.now() }));
+    await writeNotify((prev) => ({
+      ...prev,
+      pushKey: key,
+      pushEndpoint: endpoint,
+      syncHash: fingerprint(prefs, state),
+      syncAt: Date.now(),
+    }));
     setStatus({ lastError: undefined });
     return 'active';
   } catch (err) {
-    setStatus({ lastError: err instanceof Error ? `Push subscription failed: ${err.message}` : 'Push subscription failed.' });
+    setStatus({
+      lastError:
+        err instanceof Error
+          ? `Push subscription failed: ${err.message}`
+          : 'Push subscription failed.',
+    });
     return 'error';
   }
 }
@@ -141,12 +184,20 @@ export async function ensurePushSubscription(prefs: PushPrefs, state: PushState,
  * Tell the server about new prefs/state. Returns 'resubscribe' when the server has forgotten us.
  * Skips the request when nothing changed and the last sync is recent (unless forced).
  */
-export async function syncPush(prefs: PushPrefs, state: PushState, force = false): Promise<'ok' | 'skipped' | 'resubscribe' | 'failed'> {
+export async function syncPush(
+  prefs: PushPrefs,
+  state: PushState,
+  force = false,
+): Promise<'ok' | 'skipped' | 'resubscribe' | 'failed'> {
   const record = await readNotify();
   if (!record.pushEndpoint) return 'resubscribe';
   const hash = fingerprint(prefs, state);
-  if (!force && record.syncHash === hash && Date.now() - (record.syncAt ?? 0) < RESYNC_MS) return 'skipped';
-  const r = await requestJson('/api/push/sync', { method: 'POST', body: { endpoint: record.pushEndpoint, prefs, state } });
+  if (!force && record.syncHash === hash && Date.now() - (record.syncAt ?? 0) < RESYNC_MS)
+    return 'skipped';
+  const r = await requestJson('/api/push/sync', {
+    method: 'POST',
+    body: { endpoint: record.pushEndpoint, prefs, state },
+  });
   if (r.status === 404 && r.body?.error === 'unknown-subscription') return 'resubscribe';
   if (!r.ok) return 'failed';
   await writeNotify((prev) => ({ ...prev, syncHash: hash, syncAt: Date.now() }));
@@ -177,6 +228,9 @@ export async function requestServerTest(): Promise<boolean> {
   if (!record.pushEndpoint) return false;
   // Shown as a system notification even while Selah is focused.
   await writeNotify((prev) => ({ ...prev, forceUntil: Date.now() + 60_000 }));
-  const r = await requestJson('/api/push/test', { method: 'POST', body: { endpoint: record.pushEndpoint } });
+  const r = await requestJson('/api/push/test', {
+    method: 'POST',
+    body: { endpoint: record.pushEndpoint },
+  });
   return r.ok;
 }

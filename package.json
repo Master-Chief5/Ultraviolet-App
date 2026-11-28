@@ -2,12 +2,14 @@
   "name": "selah",
   "private": true,
   "version": "1.0.0",
-  "description": "Selah — a cinematic Bible companion: a daily reading, a reflection journal, progress across all of Scripture and deep topical search.",
+  "description": "Selah \u2014 a cinematic Bible companion: a daily reading, a reflection journal, progress across all of Scripture and deep topical search.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "build:native": "vite build --mode native --outDir dist-native",
+    "android:sync": "npm run build:native && cap sync android",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "format": "prettier --write ."

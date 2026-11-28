@@ -14,6 +14,7 @@ import {
   type ReminderStatus,
 } from '@/notifications';
 import { usePwa } from '@/pwa';
+import { isNative } from '@/native/platform';
 import { ICON, Section } from './parts';
 
 type SheetMode = 'ask' | 'denied' | 'ios' | null;
@@ -28,12 +29,30 @@ function formatNext(time: string): string {
 /** The honest status, as a headline, a supporting line and the three layers. */
 export function describeStatus(
   s: Pick<ReminderStatus, 'permission' | 'push' | 'periodic' | 'serverReady'>,
-  opts: { standalone: boolean },
+  opts: { standalone: boolean; native?: boolean },
 ): { headline: string; detail: string } {
+  if (opts.native) {
+    if (s.permission === 'granted') {
+      return {
+        headline: 'Reminders arrive even when Selah is closed.',
+        detail:
+          'Your phone shows them at the time you chose, and Selah stays quiet on days you have already read.',
+      };
+    }
+    return {
+      headline:
+        s.permission === 'denied'
+          ? 'Notifications are turned off for Selah.'
+          : 'Notifications are not allowed yet.',
+      detail:
+        'Allow notifications for Selah and the reminder will arrive each day, even when Selah is closed.',
+    };
+  }
   if (s.permission === 'denied') {
     return {
       headline: 'Notifications are blocked for Selah.',
-      detail: 'You will see the reminder inside Selah when it is open. Allow notifications to get it on your lock screen.',
+      detail:
+        'You will see the reminder inside Selah when it is open. Allow notifications to get it on your lock screen.',
     };
   }
   if (s.permission !== 'granted') {
@@ -43,12 +62,16 @@ export function describeStatus(
     };
   }
   if (s.push === 'active') {
-    return { headline: 'Reminders arrive even when Selah is closed.', detail: 'Delivered by the reminder service, and skipped once you have read.' };
+    return {
+      headline: 'Reminders arrive even when Selah is closed.',
+      detail: 'Delivered by the reminder service, and skipped once you have read.',
+    };
   }
   if (s.periodic === 'active') {
     return {
       headline: 'Reminders usually arrive even when Selah is closed.',
-      detail: 'Your device lets Selah check in the background a few times a day, so the timing can drift a little.',
+      detail:
+        'Your device lets Selah check in the background a few times a day, so the timing can drift a little.',
     };
   }
   return {
@@ -120,7 +143,12 @@ export function RemindersSection() {
     setBusy(true);
     const r = await sendTestNotification();
     setBusy(false);
-    if (r.ok) toast.success(r.via === 'push' ? 'Sent through the reminder service. It should arrive in a moment.' : 'Sent. It should appear in a moment.');
+    if (r.ok)
+      toast.success(
+        r.via === 'push'
+          ? 'Sent through the reminder service. It should arrive in a moment.'
+          : 'Sent. It should appear in a moment.',
+      );
     else toast.error(r.reason ?? 'The notification could not be shown.');
   };
 
@@ -129,7 +157,8 @@ export function RemindersSection() {
   };
 
   const nudgeApplies = eveningNudgeApplies(reminder.time);
-  const { headline, detail } = describeStatus(status, { standalone });
+  const native = isNative();
+  const { headline, detail } = describeStatus(status, { standalone, native });
   const permissionBlocked = status.permission === 'denied';
 
   return (
@@ -137,7 +166,11 @@ export function RemindersSection() {
       <RowItem
         icon={reminder.enabled ? <Bell {...ICON} /> : <BellOff {...ICON} />}
         title="Daily reminder"
-        description={reminder.enabled ? formatNext(reminder.time) : 'A gentle nudge to come back to the day’s reading'}
+        description={
+          reminder.enabled
+            ? formatNext(reminder.time)
+            : 'A gentle nudge to come back to the day’s reading'
+        }
         trailing={<Switch checked={reminder.enabled} onChange={onToggle} label="Daily reminder" />}
       />
       <RowItem
@@ -187,25 +220,47 @@ export function RemindersSection() {
         <div className="settings-status" role="status" aria-live="polite">
           <p className="settings-status__headline">{headline}</p>
           <p className="settings-status__detail">{detail}</p>
-          <ul className="settings-layers">
-            <Layer name="While Selah is open" state={status.local} />
-            <Layer name="Background check" state={status.periodic} />
-            <Layer name="Reminder service" state={status.push === 'unavailable' && !status.serverReady ? 'notDeployed' : status.push} />
-          </ul>
-          {status.lastError && status.push === 'error' && <p className="settings-status__detail faint">{status.lastError}</p>}
+          {!native && (
+            <ul className="settings-layers">
+              <Layer name="While Selah is open" state={status.local} />
+              <Layer name="Background check" state={status.periodic} />
+              <Layer
+                name="Reminder service"
+                state={
+                  status.push === 'unavailable' && !status.serverReady ? 'notDeployed' : status.push
+                }
+              />
+            </ul>
+          )}
+          {native && status.native === 'error' && status.lastError && (
+            <p className="settings-status__detail faint">{status.lastError}</p>
+          )}
+          {status.lastError && status.push === 'error' && (
+            <p className="settings-status__detail faint">{status.lastError}</p>
+          )}
           <div className="row row--wrap settings-status__actions">
             {permissionBlocked && (
               <Button size="sm" variant="outline" onClick={() => setSheet('denied')}>
                 How to allow
               </Button>
             )}
-            {canInstall && !standalone && (
-              <Button size="sm" variant="glass" icon={<Download {...ICON} />} onClick={() => void promptInstall()}>
+            {!native && canInstall && !standalone && (
+              <Button
+                size="sm"
+                variant="glass"
+                icon={<Download {...ICON} />}
+                onClick={() => void promptInstall()}
+              >
                 Install Selah
               </Button>
             )}
-            {ios && !standalone && (
-              <Button size="sm" variant="glass" icon={<SquarePlus {...ICON} />} onClick={() => setSheet('ios')}>
+            {!native && ios && !standalone && (
+              <Button
+                size="sm"
+                variant="glass"
+                icon={<SquarePlus {...ICON} />}
+                onClick={() => setSheet('ios')}
+              >
                 Add to Home Screen
               </Button>
             )}
@@ -230,10 +285,14 @@ export function RemindersSection() {
       >
         <div className="stack settings-sheet">
           <p>
-            Once a day at <strong className="gold-text">{formatClock(reminder.time)}</strong>, Selah can let you know your reading
-            is waiting — and stays quiet on days you have already read.
+            Once a day at <strong className="gold-text">{formatClock(reminder.time)}</strong>, Selah
+            can let you know your reading is waiting — and stays quiet on days you have already
+            read.
           </p>
-          <p className="muted">Your browser will ask for permission next. You can change the time or turn it off here at any time.</p>
+          <p className="muted">
+            {native ? 'Android' : 'Your browser'} will ask for permission next. You can change the
+            time or turn it off here at any time.
+          </p>
         </div>
       </Sheet>
 
@@ -261,30 +320,58 @@ export function RemindersSection() {
         }
       >
         <div className="stack settings-sheet">
-          <p>Selah cannot show notifications until you allow them again. Only you can change this, in your device settings:</p>
-          <ol className="settings-steps">
-            <li>
-              <strong>In a browser:</strong> tap the icon to the left of the address, open <em>Site settings</em> (or{' '}
-              <em>Permissions</em>) and set Notifications to <em>Allow</em>.
-            </li>
-            <li>
-              <strong>Installed app on Android:</strong> long-press the Selah icon, choose <em>App info</em> → <em>Notifications</em>.
-            </li>
-            <li>
-              <strong>iPhone or iPad:</strong> Settings → Notifications → Selah → Allow Notifications.
-            </li>
-          </ol>
+          <p>
+            Selah cannot show notifications until you allow them again. Only you can change this, in
+            your device settings:
+          </p>
+          {native ? (
+            <ol className="settings-steps">
+              <li>
+                Long-press the Selah icon and choose <em>App info</em> (or open Settings → Apps →
+                Selah).
+              </li>
+              <li>
+                Open <em>Notifications</em> and turn them on.
+              </li>
+            </ol>
+          ) : (
+            <ol className="settings-steps">
+              <li>
+                <strong>In a browser:</strong> tap the icon to the left of the address, open{' '}
+                <em>Site settings</em> (or <em>Permissions</em>) and set Notifications to{' '}
+                <em>Allow</em>.
+              </li>
+              <li>
+                <strong>Installed app on Android:</strong> long-press the Selah icon, choose{' '}
+                <em>App info</em> → <em>Notifications</em>.
+              </li>
+              <li>
+                <strong>iPhone or iPad:</strong> Settings → Notifications → Selah → Allow
+                Notifications.
+              </li>
+            </ol>
+          )}
           <p className="muted">Then come back here — Selah notices the change by itself.</p>
         </div>
       </Sheet>
 
-      <Sheet open={sheet === 'ios'} onClose={() => setSheet(null)} title="Add Selah to your Home Screen">
+      <Sheet
+        open={sheet === 'ios'}
+        onClose={() => setSheet(null)}
+        title="Add Selah to your Home Screen"
+      >
         <div className="stack settings-sheet">
           <p>On iPhone and iPad, notifications work once Selah lives on your Home Screen.</p>
           <ol className="settings-steps">
             <li>
-              Tap <Share size={16} strokeWidth={1.8} aria-label="Share" className="settings-inline-icon" /> <strong>Share</strong> in
-              Safari’s toolbar.
+              Tap{' '}
+              <Share
+                size={16}
+                strokeWidth={1.8}
+                aria-label="Share"
+                className="settings-inline-icon"
+              />{' '}
+              <strong>Share</strong> in Safari’s toolbar.
             </li>
             <li>
               Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong>.
@@ -292,8 +379,8 @@ export function RemindersSection() {
             <li>Open Selah from the new icon and turn the reminder on here.</li>
           </ol>
           <p className="muted">
-            The Home Screen app keeps its own storage. If you have history here, export a backup first (Your data, below) and
-            import it there.
+            The Home Screen app keeps its own storage. If you have history here, export a backup
+            first (Your data, below) and import it there.
           </p>
         </div>
       </Sheet>

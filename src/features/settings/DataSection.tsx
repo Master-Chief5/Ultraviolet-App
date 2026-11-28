@@ -3,7 +3,15 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DatabaseZap, FileDown, FileUp, ShieldCheck, Trash2 } from 'lucide-react';
 import { requestPersistentStorage } from '@/store';
-import { downloadBackup, eraseAll, parseBackup, restoreBackup, summarizeBackup, type BackupFile, type BackupSummary } from '@/lib/backup';
+import {
+  downloadBackup,
+  eraseAll,
+  parseBackup,
+  restoreBackup,
+  summarizeBackup,
+  type BackupFile,
+  type BackupSummary,
+} from '@/lib/backup';
 import { formatLongDate } from '@/lib/dates';
 import { ROUTES } from '@/app/routes';
 import { clearNotify } from '@/notifications/db';
@@ -20,17 +28,27 @@ function formatBytes(n: number): string {
   return `${(n / (1024 * 1024)).toFixed(n < 10 * 1024 * 1024 ? 1 : 0)} MB`;
 }
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
+const plural = (n: number, one: string, many = `${one}s`) =>
+  `${n.toLocaleString()} ${n === 1 ? one : many}`;
 
 export function summaryLine(s: BackupSummary): string {
-  return [plural(s.chapters, 'chapter'), plural(s.entries, 'reflection'), plural(s.saved, 'saved verse'), plural(s.days, 'day')].join(' · ');
+  return [
+    plural(s.chapters, 'chapter'),
+    plural(s.entries, 'reflection'),
+    plural(s.saved, 'saved verse'),
+    plural(s.days, 'day'),
+  ].join(' · ');
 }
 
 export function DataSection() {
   const navigate = useNavigate();
   const fileRef = useRef<HTMLInputElement>(null);
   const [storage, setStorage] = useState<StorageInfo>({ persisted: null });
-  const [pending, setPending] = useState<{ file: BackupFile; summary: BackupSummary; name: string } | null>(null);
+  const [pending, setPending] = useState<{
+    file: BackupFile;
+    summary: BackupSummary;
+    name: string;
+  } | null>(null);
   const [eraseOpen, setEraseOpen] = useState(false);
   const [confirm, setConfirm] = useState('');
 
@@ -64,7 +82,9 @@ export function DataSection() {
       const parsed = parseBackup(text);
       setPending({ file: parsed, summary: summarizeBackup(parsed), name: file.name });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'That file could not be read as a Selah backup.');
+      toast.error(
+        err instanceof Error ? err.message : 'That file could not be read as a Selah backup.',
+      );
     } finally {
       if (fileRef.current) fileRef.current.value = '';
     }
@@ -75,7 +95,9 @@ export function DataSection() {
     try {
       const result = restoreBackup(pending.file, mode);
       setPending(null);
-      toast.success(mode === 'merge' ? `Merged · ${summaryLine(result)}` : `Restored · ${summaryLine(result)}`);
+      toast.success(
+        mode === 'merge' ? `Merged · ${summaryLine(result)}` : `Restored · ${summaryLine(result)}`,
+      );
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'The backup could not be restored.');
     }
@@ -118,15 +140,20 @@ export function DataSection() {
         title="Export backup"
         description="Progress, reflections, saved verses and settings"
         onClick={() => {
-          try {
-            downloadBackup();
-            toast.success('Backup saved to your downloads.');
-          } catch {
-            toast.error('The backup could not be created.');
-          }
+          downloadBackup().then(
+            (how) => {
+              if (how === 'saved') toast.success('Backup saved to your downloads.');
+            },
+            () => toast.error('The backup could not be created.'),
+          );
         }}
       />
-      <RowItem icon={<FileUp {...ICON} />} title="Import backup" description="Merge or replace from a file" onClick={() => fileRef.current?.click()} />
+      <RowItem
+        icon={<FileUp {...ICON} />}
+        title="Import backup"
+        description="Merge or replace from a file"
+        onClick={() => fileRef.current?.click()}
+      />
       <input
         ref={fileRef}
         type="file"
@@ -169,13 +196,15 @@ export function DataSection() {
           <div className="stack settings-sheet">
             <p className="settings-backup-summary">
               <span className="eyebrow">
-                {pending.summary.exportedAt ? `Exported ${formatLongDate(new Date(pending.summary.exportedAt))}` : pending.name}
+                {pending.summary.exportedAt
+                  ? `Exported ${formatLongDate(new Date(pending.summary.exportedAt))}`
+                  : pending.name}
               </span>
               <span className="settings-backup-summary__line">{summaryLine(pending.summary)}</span>
             </p>
             <p className="muted">
-              <strong>Merge</strong> keeps everything on this device and adds what the backup holds. <strong>Replace</strong> makes this
-              device exactly like the backup.
+              <strong>Merge</strong> keeps everything on this device and adds what the backup holds.{' '}
+              <strong>Replace</strong> makes this device exactly like the backup.
             </p>
           </div>
         )}
@@ -204,8 +233,8 @@ export function DataSection() {
           }}
         >
           <p>
-            Your reading history, reflections, saved verses and settings will be removed from this device. This cannot be undone —
-            export a backup first if you might want them back.
+            Your reading history, reflections, saved verses and settings will be removed from this
+            device. This cannot be undone — export a backup first if you might want them back.
           </p>
           <label className="settings-erase-label" htmlFor="settings-erase">
             Type <strong>ERASE</strong> to confirm

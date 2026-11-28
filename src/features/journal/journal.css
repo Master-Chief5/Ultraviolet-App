@@ -443,6 +443,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.journal-dock__sub--wrap {
+  white-space: normal;
+  line-height: 1.3;
+}
 .journal-dock__words {
   flex: none;
   text-align: right;

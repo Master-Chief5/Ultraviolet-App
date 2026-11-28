@@ -21,7 +21,8 @@ function db(): UseStore | null {
   return store;
 }
 
-const isRecord = (v: unknown): v is NotifyRecord => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isRecord = (v: unknown): v is NotifyRecord =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /** The shared reminder record ({} before anything has been written). */
 export async function readNotify(): Promise<NotifyRecord> {
@@ -36,7 +37,9 @@ export async function readNotify(): Promise<NotifyRecord> {
 }
 
 /** Atomically change the shared record. Returns the stored result. */
-export async function writeNotify(change: (prev: NotifyRecord) => NotifyRecord): Promise<NotifyRecord> {
+export async function writeNotify(
+  change: (prev: NotifyRecord) => NotifyRecord,
+): Promise<NotifyRecord> {
   const s = db();
   let next: NotifyRecord = change(memory);
   if (!s) {
