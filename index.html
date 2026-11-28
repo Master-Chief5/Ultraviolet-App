@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Selah</title>
+    <meta
+      name="description"
+      content="Selah — a cinematic Bible companion. A reading drawn for you each day, a journal for what you heard, and your journey through all of Scripture."
+    />
+    <meta name="theme-color" content="#120c08" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Selah" />
+    <meta name="application-name" content="Selah" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <style>
+      /* First paint before the bundle loads: warm dark, never a white flash. */
+      html,
+      body {
+        margin: 0;
+        background: #0a0705;
+        color: #fbf0df;
+      }
+      #root:empty {
+        min-height: 100vh;
+        background:
+          radial-gradient(90% 60% at 50% 28%, rgba(248, 170, 80, 0.22), transparent 70%),
+          linear-gradient(180deg, #1b110a 0%, #0a0705 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Selah needs JavaScript to open the Scriptures for you.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

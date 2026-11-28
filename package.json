@@ -1,33 +1,49 @@
 {
-	"name": "uv-app",
-	"version": "1.0.0",
-	"description": "Ultraviolet instance",
-	"type": "module",
-	"engines": {
-		"node": ">=24.0.0"
-	},
-	"scripts": {
-		"start": "node src/index.js",
-		"format": "prettier --write .",
-		"lint": "eslint ./src/",
-		"lint:fix": "eslint ./src/ --fix"
-	},
-	"keywords": [
-		"proxy"
-	],
-	"packageManager": "pnpm@10.28.0",
-	"author": "",
-	"license": "GPL-3.0-or-later",
-	"devDependencies": {
-		"eslint": "^9.39.2",
-		"prettier": "^3.8.1"
-	},
-	"dependencies": {
-		"@mercuryworkshop/bare-mux": "^2.1.8",
-		"@mercuryworkshop/epoxy-transport": "2.1.28",
-		"@titaniumnetwork-dev/ultraviolet": "^3.2.10",
-		"express": "^5.2.1",
-		"wisp-server-node": "1.1.7",
-		"ws": "^8.19.0"
-	}
+  "name": "selah",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Selah — a cinematic Bible companion: a daily reading, a reflection journal, progress across all of Scripture and deep topical search.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant": "^5.3.0",
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@vercel/blob": "^2.9.0",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.82.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "web-push": "^4.0.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
+    "@vercel/node": "^34.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "fake-indexeddb": "^6.2.8",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-cacheable-response": "^7.4.1",
+    "workbox-core": "^7.4.1",
+    "workbox-expiration": "^7.4.1",
+    "workbox-precaching": "^7.4.1",
+    "workbox-routing": "^7.4.1",
+    "workbox-strategies": "^7.4.1"
+  }
 }
