@@ -361,7 +361,7 @@ async function reconcilePush(forceSync = false): Promise<void> {
       }
     }
   }
-  const outcome = await ensurePushSubscription(prefs, state);
+  const outcome = await ensurePushSubscription(prefs, state, forceSync);
   setPushFlag(outcome === 'active');
   setStatus({ push: outcome });
 }
@@ -456,6 +456,8 @@ export function initNotifications(): void {
   useDaily.subscribe(onDaily);
   try {
     navigator.serviceWorker?.addEventListener('message', onWorkerMessage);
+    // On a first visit the worker registers after we start: set up sync and push once it is ready.
+    if (!navigator.serviceWorker?.controller) void navigator.serviceWorker?.ready.then(() => reconcile());
   } catch {
     /* no service worker */
   }

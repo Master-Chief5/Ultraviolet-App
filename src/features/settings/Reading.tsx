@@ -66,7 +66,6 @@ export function ReadingSection() {
   // Make sure the chosen translation is (or becomes) available offline.
   useEffect(() => {
     load(translation);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [translation]);
 
   const data = availability[translation] === 'ready' ? getLoadedTranslation(translation) : undefined;

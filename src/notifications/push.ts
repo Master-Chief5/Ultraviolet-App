@@ -56,14 +56,22 @@ async function requestJson(path: string, init?: { method?: string; body?: unknow
 }
 
 let configCache: { at: number; value: PushConfig } | undefined;
+let configInFlight: Promise<PushConfig> | undefined;
 
-export async function fetchPushConfig(fresh = false): Promise<PushConfig> {
-  if (!fresh && configCache && Date.now() - configCache.at < 30 * 60_000) return configCache.value;
-  const r = await requestJson('/api/push/config');
-  const value = r.status === 200 ? parsePushConfig(r.body) : PUSH_UNAVAILABLE;
-  configCache = { at: Date.now(), value };
-  setStatus({ serverReady: value.enabled });
-  return value;
+/** The reminder service's config: cached for 30 minutes, one request at a time. */
+export function fetchPushConfig(fresh = false): Promise<PushConfig> {
+  if (!fresh && configCache && Date.now() - configCache.at < 30 * 60_000) return Promise.resolve(configCache.value);
+  configInFlight ??= requestJson('/api/push/config')
+    .then((r) => {
+      const value = r.status === 200 ? parsePushConfig(r.body) : PUSH_UNAVAILABLE;
+      configCache = { at: Date.now(), value };
+      setStatus({ serverReady: value.enabled });
+      return value;
+    })
+    .finally(() => {
+      configInFlight = undefined;
+    });
+  return configInFlight;
 }
 
 export function pushCapable(): boolean {
@@ -94,10 +102,10 @@ const fingerprint = (prefs: PushPrefs, state: PushState) => JSON.stringify([pref
  * Make sure this device has a push subscription the server knows about.
  * Reuses an existing subscription; replaces it when the server's key changed.
  */
-export async function ensurePushSubscription(prefs: PushPrefs, state: PushState): Promise<PushOutcome> {
+export async function ensurePushSubscription(prefs: PushPrefs, state: PushState, freshConfig = false): Promise<PushOutcome> {
   if (!pushCapable()) return 'unavailable';
   if (Notification.permission !== 'granted') return Notification.permission === 'denied' ? 'denied' : 'unavailable';
-  const config = await fetchPushConfig(true);
+  const config = await fetchPushConfig(freshConfig);
   if (!config.enabled || !config.publicKey) return 'unavailable';
   const reg = await registration();
   if (!reg?.pushManager) return 'unavailable';
