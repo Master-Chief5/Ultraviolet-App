@@ -1,34 +1,34 @@
 import { memo } from 'react';
-import type { Book } from '@/lib/canon';
+import { Check } from 'lucide-react';
+import { chapterKey, type Book } from '@/lib/canon';
 import { cx } from '@/ui';
 
-export interface ChapterGridProps {
+interface Props {
   book: Book;
-  /** Read flag per chapter (index 0 = chapter 1) */
-  readFlags: readonly boolean[];
-  /** The chapter currently open, if any */
+  read: Record<string, unknown>;
   current?: number;
   onPick: (chapter: number) => void;
 }
 
-/** A grid of chapter numbers; read chapters carry a warm fill, the open one a gold ring. */
-export const ChapterGrid = memo(function ChapterGrid({ book, readFlags, current, onPick }: ChapterGridProps) {
+/** A grid of chapter numbers; read chapters carry a quiet gold mark. Plain buttons (Psalms has 150). */
+export const ChapterGrid = memo(function ChapterGrid({ book, read, current, onPick }: Props) {
+  const nums = Array.from({ length: book.chapterCount }, (_, i) => i + 1);
   return (
-    <ol className="reader-chgrid" aria-label={`Chapters of ${book.name}`}>
-      {book.verses.map((_, i) => {
-        const n = i + 1;
-        const read = Boolean(readFlags[i]);
-        const here = current === n;
+    <ol className="reader-chgrid" aria-label={`${book.name} chapters`}>
+      {nums.map((n) => {
+        const done = Object.prototype.hasOwnProperty.call(read, chapterKey(book.id, n));
+        const here = n === current;
         return (
           <li key={n}>
             <button
               type="button"
-              className={cx('reader-chcell', read && 'reader-chcell--read', here && 'reader-chcell--current')}
-              aria-current={here ? 'true' : undefined}
-              aria-label={`Chapter ${n}${read ? ', read' : ''}${here ? ', open now' : ''}`}
+              className={cx('reader-chgrid__btn', done && 'is-read', here && 'is-current')}
+              aria-current={here ? 'page' : undefined}
+              aria-label={`Chapter ${n}${done ? ', read' : ''}${here ? ', current' : ''}`}
               onClick={() => onPick(n)}
             >
-              {n}
+              <span className="tabular">{n}</span>
+              {done && <Check className="reader-chgrid__tick" aria-hidden strokeWidth={2.2} />}
             </button>
           </li>
         );
