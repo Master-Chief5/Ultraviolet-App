@@ -1,0 +1,175 @@
+/* ───────────────────────── Treasured verses (/saved) ───────────────────────── */
+
+.reader-saved-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--reader-saved-c, var(--gold-300));
+  box-shadow: 0 0 8px var(--reader-saved-c, var(--gold-300));
+}
+.reader-saved-dot--gold,
+.reader-saved-card--gold {
+  --reader-saved-c: var(--gold-300);
+}
+.reader-saved-dot--rose,
+.reader-saved-card--rose {
+  --reader-saved-c: var(--rose-400);
+}
+.reader-saved-dot--sage,
+.reader-saved-card--sage {
+  --reader-saved-c: var(--sage-400);
+}
+.reader-saved-dot--sky,
+.reader-saved-card--sky {
+  --reader-saved-c: var(--sky-400);
+}
+
+.reader-saved-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.reader-saved-card {
+  position: relative;
+  padding: var(--s-5) var(--s-5) var(--s-3) calc(var(--s-5) + 6px);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  overflow: hidden;
+}
+.reader-saved-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--reader-saved-c);
+  box-shadow: 0 0 14px var(--reader-saved-c);
+  transition: background-color var(--dur-3);
+}
+.reader-saved-card--enter {
+  animation: reader-rise var(--dur-4) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 50ms + 150ms);
+}
+@keyframes reader-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+:root[data-motion='reduced'] .reader-saved-card--enter {
+  animation: none;
+}
+.reader-saved-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.reader-saved-card__ref {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.reader-saved-card__open {
+  color: var(--text);
+  text-align: left;
+  min-height: 44px;
+}
+.reader-saved-card__open:hover {
+  color: var(--accent-strong);
+}
+.reader-saved-card__open:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+.reader-saved-card__text {
+  margin: 0;
+}
+.reader-saved-card__note {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: rgba(255, 228, 194, 0.05);
+  border-left: 2px solid var(--hairline);
+  font-family: var(--font-read);
+  font-style: italic;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+}
+.reader-saved-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--s-2);
+}
+.reader-saved-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+.reader-saved-swatches {
+  display: flex;
+  gap: 0;
+}
+.reader-saved-swatch {
+  width: 36px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-xs);
+}
+.reader-saved-swatch .reader-saved-dot {
+  width: 12px;
+  height: 12px;
+  box-shadow: none;
+  opacity: 0.55;
+  transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2);
+}
+.reader-saved-swatch.is-on .reader-saved-dot {
+  opacity: 1;
+  transform: scale(1.35);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4), 0 0 0 3.5px var(--reader-saved-c);
+}
+.reader-saved-swatch:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.reader-saved-none {
+  padding: var(--s-8) 0;
+  text-align: center;
+}
+.reader-saved-err {
+  margin-bottom: var(--s-4);
+  gap: var(--s-3);
+}
+.reader-saved-notefield {
+  min-height: 120px;
+  font-family: var(--font-read);
+}
+
+@media (min-width: 900px) {
+  .reader-saved-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

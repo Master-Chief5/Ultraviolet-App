@@ -1,0 +1,2823 @@
+{
+  "reference": "tokenizers.Tokenizer(minishlab/potion-base-8M).encode(text, add_special_tokens=False), [UNK] dropped",
+  "groups": {
+    "edge": [
+      ["", []],
+      [" ", []],
+      ["   ", []],
+      ["\t", []],
+      ["\n", []],
+      ["\r\n", []],
+      [" \t\n ", []],
+      ["\u00a0", []],
+      ["  leading and trailing  ", [1883, 1004, 11548]],
+      ["a\tb\nc\r\nd", [43, 44, 45, 46]],
+      ["a\u00a0b", [43, 44]],
+      ["a\u2003b", [43, 44]],
+      ["a\u3000b", [43, 44]],
+      ["a\u2028b\u2029c", [43, 44, 45]],
+      ["a\u202fb\u205fc", [43, 44, 45]],
+      ["a\u1680b", [43, 44]],
+      ["one  two   three", [1034, 1054, 1099]],
+      ["a\u0000b", [10119]],
+      ["a\u0001b\u0002c", [4931]],
+      ["a\u000bb", [10119]],
+      ["a\fb", [10119]],
+      ["a\u007fb", [10119]],
+      ["a\u0085b", [10119]],
+      ["a\u200bb", [10119]],
+      ["a\u200cb\u200dc", [4931]],
+      ["a\u00adb", [10119]],
+      ["soft\u00adhyphen", [2736, 9542, 7464, 1374]],
+      ["\ufeffBOM at start", [7951, 1219, 1018, 1713]],
+      ["a\ufeffb", [10119]],
+      ["a\ufffdb", [10119]],
+      ["\ufffd", []],
+      ["a\u200eb\u200fc", [4931]],
+      ["a\u2060b", [10119]],
+      ["a\ue000b", [10119]],
+      ["a\uf8ffb", [10119]],
+      ["x\udb80\udc00y", [66, 1106]],
+      ["a\u061cb", [10119]],
+      ["\u0000", []],
+      ["\u0001\u0002", []],
+      ["tab\tle", [20634, 2399]],
+      [
+        "\u201cLet there be light,\u201d and there was light.",
+        [529, 1298, 1051, 1028, 1428, 16, 530, 1004, 1051, 1007, 1428, 18]
+      ],
+      ["\u2018single\u2019", [526, 1315, 527]],
+      ["don\u2019t", [1129, 527, 62]],
+      ["can't won't", [1070, 11, 62, 1186, 11, 62]],
+      ["word\u2014word", [1779, 523, 1779]],
+      ["en\u2013dash", [3378, 522, 10460]],
+      ["double--hyphen", [2319, 17, 17, 50, 21577, 9228]],
+      ["wait\u2026 what", [2530, 535, 1060]],
+      [
+        "\u201eGerman\u201c \u00abFrench\u00bb \u2039x\u203a",
+        [531, 1452, 529, 83, 1419, 96, 66, 539]
+      ],
+      ["\u2014", [523]],
+      ["\u2014\u2014", [523, 523]],
+      ["\u2010hyphen\u2011nb\u2012fig", [519, 50, 21577, 9228, 520, 56, 1503, 521, 19971]],
+      ["minus\u2212sign", [14724, 21549, 4338, 15212]],
+      ["prime\u2032 double\u2033", [2545, 537, 2319, 538]],
+      [
+        "He said, \u201cI AM WHO I AM.\u201d",
+        [1008, 1062, 16, 529, 51, 1578, 1046, 51, 1578, 18, 530]
+      ],
+      [
+        "\u201cAbba, Father,\u201d He said, \u201call things are possible for You.\u201d",
+        [
+          529, 10119, 2682, 16, 1275, 16, 530, 1008, 1062, 16, 529, 1041, 1483, 1030, 1831, 1011,
+          1023, 18, 530
+        ]
+      ],
+      ["God's", [1649, 11, 61]],
+      ["Jesus'", [3447, 11]],
+      ["Moses\u2019 law", [8958, 527, 1381]],
+      ["the LORD\u2019s anointed", [1002, 1941, 527, 61, 1025, 24791, 1104]],
+      ["children's children", [1342, 11, 61, 1342]],
+      ["o'clock", [57, 11, 4125]],
+      ["'tis", [11, 21326]],
+      ["'", [11]],
+      ["it's its", [1015, 11, 61, 1055]],
+      ["James\u2019s", [1514, 527, 61]],
+      ["y'all'd've", [67, 11, 1041, 11, 46, 11, 1316]],
+      ["1,000", [21, 16, 1205]],
+      ["3:16", [23, 30, 1391]],
+      ["John 3:16", [1204, 23, 30, 1391]],
+      ["144,000", [13754, 16, 1205]],
+      ["1 Corinthians 13:4-7", [21, 1528, 5663, 14228, 5968, 1416, 30, 24, 17, 27]],
+      ["2nd", [2422]],
+      ["40 days and 40 nights", [1877, 1426, 1004, 1877, 5391]],
+      ["0.5", [20, 18, 25]],
+      ["1/2", [21, 19, 22]],
+      ["666", [4770, 1581]],
+      ["70 x 7", [2969, 66, 27]],
+      ["1611", [27775]],
+      ["2 Tim. 3:16\u201317", [22, 4205, 18, 23, 30, 1391, 522, 1465]],
+      ["Ps 119:105", [7833, 12291, 30, 7752]],
+      ["Gen.1.1", [7997, 18, 21, 18, 21]],
+      ["1Cor.13.4-1Cor.13.7", [21, 26114, 18, 1416, 18, 24, 17, 21, 26114, 18, 1416, 18, 27]],
+      ["Rom 8:28\u201330", [16089, 28, 30, 1660, 522, 1388]],
+      ["3,000", [23, 16, 1205]],
+      ["100%", [1537, 9]],
+      ["$5.00", [8, 25, 18, 3008]],
+      ["5\u20ac", [25, 29108]],
+      ["20\u00b0C", [1328, 6743, 1284]],
+      ["a\u00d7b", [43, 25312, 1503]],
+      ["1\u00bd", [21, 12720]],
+      ["x\u00b2", [66, 9707]],
+      ["\u2167", []],
+      ["\u2460", []],
+      ["007", [3008, 1587]],
+      ["1234567890", [12144, 18967, 1581, 1587, 1626, 20063]],
+      [
+        "12345678901234567890123456789012345678901234567890",
+        [
+          12144, 18967, 1581, 1587, 1626, 20063, 11527, 21028, 25982, 1587, 1626, 20063, 11527,
+          21028, 25982, 1587, 1626, 20063, 11527, 21028, 25982, 1587, 1626, 20063, 11527, 21028,
+          25982, 1587, 1626, 20063
+        ]
+      ],
+      ["Beth-shemesh", [6020, 17, 1022, 6840, 1238]],
+      ["Baal-zebub", [7676, 1395, 17, 26844, 7575, 1503]],
+      ["son-in-law", [1371, 17, 1005, 17, 1381]],
+      ["Maher-shalal-hash-baz", [4009, 4892, 17, 20152, 12843, 17, 22331, 17, 7676, 1486]],
+      ["Zaphenath-paneah", [22570, 7464, 7195, 1711, 17, 5096, 4249, 1238]],
+      ["Kiriath-jearim", [10388, 3366, 1711, 17, 14339, 7492, 1219]],
+      ["self-control", [1975, 17, 1497]],
+      ["Mahershalalhashbaz", [4009, 21334, 18537, 1146, 13955, 1238, 2682, 1486]],
+      ["Nebuchadnezzar", [10271, 24993, 3221, 1644, 19721, 1105]],
+      ["Melchizedek", [10469, 4434, 4428, 4943]],
+      ["hallelujah", [18775, 6636, 17884]],
+      ["shibboleth", [10901, 9328, 8896, 1711]],
+      ["Selah", [6373, 13437]],
+      ["LORD", [1941]],
+      ["Yahweh", [7044, 1238, 7551, 1238]],
+      ["Tirshatha", [13847, 1875, 11713, 2276]],
+      ["Chedorlaomer", [17184, 6989, 1727, 7468, 1105]],
+      ["Tiglath-pileser", [13847, 22302, 7994, 17, 17532, 1127]],
+      ["Habakkuk", [4298, 2682, 18664, 5974]],
+      ["Zerubbabel", [26844, 5826, 21420, 7677]],
+      ["Ecclesiastes", [13931, 17960, 6957, 3576]],
+      ["Thessalonians", [1002, 10494, 6817, 6072]],
+      ["lovingkindness", [7301, 17830, 1797]],
+      ["longsuffering", [1152, 5348, 11500, 1081]],
+      ["propitiation", [16684, 28056, 2514]],
+      ["unrighteousness", [3901, 14956, 13775, 1797]],
+      ["JeSuS", [3447]],
+      ["McDonald", [8389]],
+      ["iPhone", [17065]],
+      ["LORD of Hosts", [1941, 1003, 5190]],
+      ["THE WORD BECAME FLESH", [1002, 1779, 1156, 4777]],
+      ["eBay", [47, 14913]],
+      ["ALLCAPS lower MiXeD", [1041, 16701, 1021, 1902, 2822]],
+      ["caf\u00e9", [6674]],
+      ["na\u00efve", [14749]],
+      ["r\u00e9sum\u00e9", [12752]],
+      ["\u00c5ngstr\u00f6m", [16082, 14693]],
+      ["S\u00e3o Paulo", [6515, 8100]],
+      ["\u00fcber", [18175]],
+      ["stra\u00dfe", [1364, 26813]],
+      ["STRASSE \u1e9e", [1364, 7186, 2372, 102]],
+      ["e\u0301", [47]],
+      ["a\u0308\u0301", [43]],
+      ["n\u0303", [56]],
+      ["\u1e69", [61]],
+      ["s\u0323\u0307", [61]],
+      ["s\u0307\u0323", [61]],
+      ["\u01c5", []],
+      ["\u0130stanbul", [8966]],
+      ["\u0131\u015f\u0131k", [110, 1021, 10728, 1249]],
+      ["\u00c6on \u00e6ther \u0153uvre", [103, 1245, 103, 11405, 113, 1232, 11235]],
+      ["\u00d8re \u00f8re", [106, 1896, 106, 1896]],
+      ["\u0141\u00f3d\u017a", [16820]],
+      ["\u0110\u00e0 N\u1eb5ng", [108, 1056, 15666, 1296]],
+      ["Vi\u1ec7t Nam", [18716, 14131]],
+      ["\u00de\u00f3r \u00f0", [107, 1959, 104]],
+      [
+        "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+        [165, 28733, 28733, 23830, 15183, 17205, 28732, 13614]
+      ],
+      [
+        "\u1f18\u03bd \u1f00\u03c1\u03c7\u1fc7 \u1f26\u03bd \u1f41 \u03bb\u03cc\u03b3\u03bf\u03c2",
+        [165, 15183, 161, 28738, 28743, 23830, 167, 15183, 175, 171, 28736, 28727, 14303]
+      ],
+      ["\u038c\u03a3\u039f\u03a3", [175, 28739, 28736, 28739]],
+      [
+        "\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3",
+        [179, 17205, 28739, 28741, 28742, 28736, 28739]
+      ],
+      ["\u03a3", [179]],
+      ["\u03b1\u03c2 \u03b1\u03c3", [161, 18585, 161, 28739]],
+      [
+        "\u05d1\u05b0\u05bc\u05e8\u05b5\u05d0\u05e9\u05b4\u05c1\u05d9\u05ea \u05d1\u05b8\u05bc\u05e8\u05b8\u05d0 \u05d0\u05b1\u05dc\u05b9\u05d4\u05b4\u05d9\u05dd",
+        [248, 28817, 28794, 28818, 28802, 28819, 248, 28817, 28794, 247, 28805, 28134, 28802, 28806]
+      ],
+      ["\u05e9\u05dc\u05d5\u05dd", [272, 28805, 28798, 28806]],
+      ["\u05d9\u05b0\u05d4\u05d5\u05b8\u05d4", [256, 28134, 28798, 28134]],
+      [
+        "\u05d1\u05b5\u05bc\u05d9\u05ea\u05be\u05d0\u05b5\u05dc",
+        [248, 28802, 28819, 246, 247, 28805]
+      ],
+      [
+        "\u041f\u0440\u0438\u0432\u0435\u0442 \u043c\u0438\u0440",
+        [200, 15862, 9331, 24535, 14296, 21925, 197, 9331, 15862]
+      ],
+      ["\u0401\u043b\u043a\u0430 \u0439\u043e\u0434", [191, 28442, 27604, 194, 13156, 28748]],
+      [
+        "\u0418\u0438\u0441\u0443\u0441 \u0425\u0440\u0438\u0441\u0442\u043e\u0441",
+        [194, 9331, 28753, 28754, 28753, 206, 15862, 9331, 28753, 21925, 13156, 28753]
+      ],
+      [
+        "\u0627\u0644\u0633\u064e\u0651\u0644\u064e\u0627\u0645\u064f \u0639\u064e\u0644\u064e\u064a\u0652\u0643\u064f\u0645\u0652",
+        [276, 22679, 28830, 22679, 24579, 21198, 294, 22679, 13504, 28841, 21198]
+      ],
+      ["\u0633\u0644\u0627\u0645\u061f", [288, 22679, 24579, 21198]],
+      ["\u0928\u092e\u0938\u094d\u0924\u0947", [333, 28873, 28880, 28865]],
+      ["\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35", []],
+      ["\u0b85\u0ba9\u0bcd\u0baa\u0bc1", []],
+      ["\ufb01nance \ufb02ow", [990, 6235, 2407, 991, 4010]],
+      ["\uff46\uff55\uff4c\uff4c\uff57\uff49\uff44\uff54\uff48", []],
+      ["\uff28\uff45\uff4c\uff4c\uff4f\uff01", [992]],
+      ["\u2122 \u00a9 \u00ae", [586, 81, 85]],
+      ["\u2116 5", [584, 25]],
+      ["\u212b \u2126 \u212a", [43, 185, 53]],
+      ["\u1fef \u037e \u0387", [42, 31, 93]],
+      ["\u2329x\u232a", [643, 66, 644]],
+      ["\u00b5m \u03bcm", [91, 1219, 172, 1219]],
+      ["I \u2764\ufe0f Jesus \ud83d\ude4f", [51, 3447]],
+      ["\ud83d\ude00\ud83d\ude03", []],
+      ["\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66 family", [1161]],
+      ["\ud83c\uddfa\ud83c\uddf8", []],
+      ["pray\ud83d\ude4fhard", []],
+      ["\ud835\udc9c\ud835\udcc1\ud835\udcc5\ud835\udcbd\ud835\udcb6", []],
+      ["\ud800\udf48", []],
+      ["love\ud83d\udc95", []],
+      ["\u2728 hope \u2728", [2252]],
+      ["\u271d\ufe0f cross", [1898]],
+      ["\ud83d\udd4a peace", [2527]],
+      ["thumbs \ud83d\udc4d\ud83c\udffd up", [15790, 1045]],
+      ["\u795e\u611b\u4e16\u4eba", [931, 859, 751, 762]],
+      ["\u592a\u521d\u6709\u9053 John 1:1", [818, 879, 963, 1204, 21, 30, 21]],
+      [
+        "\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8",
+        [870, 882, 956, 677, 29245, 29233, 29239, 29246]
+      ],
+      [
+        "\ud55c\uad6d\uc5b4 \uc131\uacbd",
+        [
+          475, 29012, 29027, 28997, 29020, 29026, 29005, 29014, 467, 29014, 29031, 28997, 29016,
+          29031
+        ]
+      ],
+      ["\u611blove\u611b", [859, 1299, 859]],
+      ["\u3001\u3002\u300c\u5f15\u7528\u300d", [641, 642, 647, 648]],
+      ["\u8c48\uf900", []],
+      ["\ud840\udc00\ud87e\udc00", []],
+      ["\u8036\u7a23\u57fa\u7763", []],
+      ["abc\u4e2d\u6587def", [4931, 752, 867, 12372]],
+      ["\u30a2\u30fc\u30e1\u30f3", [699, 29271, 29258, 29269]],
+      ["\u3042\u308a\u304c\u3068\u3046", [652, 29218, 29183, 29198, 29180]],
+      ["\uac00\ub098\ub2e4", [461, 29012, 28998, 29012, 28999, 29012]],
+      ["!!!", [5, 5, 5]],
+      ["...", [18, 18, 18]],
+      ["a.b,c;d:e", [43, 18, 44, 16, 45, 31, 46, 30, 47]],
+      ["(parentheses)", [12, 26399, 13]],
+      ["[brackets]", [37, 18725, 39]],
+      ["{braces}", [69, 16186, 1021, 71]],
+      ["a+b=c", [43, 15, 44, 33, 45]],
+      ["x^2", [66, 40, 22]],
+      ["`code`", [42, 2648, 42]],
+      ["~tilde~", [72, 17687, 2213, 72]],
+      ["<tag>", [32, 5421, 34]],
+      ["a|b", [43, 70, 44]],
+      ["a\\b", [43, 38, 44]],
+      ["#hashtag", [7, 22331, 14906]],
+      ["@mention", [36, 4260]],
+      ["user@example.com", [4316, 36, 1748, 18, 3018]],
+      [
+        "https://example.com/path?x=1&y=2",
+        [15776, 30, 19, 19, 1748, 18, 3018, 19, 3136, 35, 66, 33, 21, 10, 67, 33, 22]
+      ],
+      ["\u00bfQu\u00e9? \u00a1Hola!", [100, 9867, 35, 73, 6576, 1727, 5]],
+      ["\u00a75 \u00b6 \u2020 \u2021 \u2022 \u2030", [79, 25, 92, 532, 533, 534, 536]],
+      ["a_b_c", [43, 41, 44, 41, 45]],
+      ["snake_case __init__", [6494, 41, 1559, 41, 41, 1005, 3189, 41, 41]],
+      ["a*b", [43, 14, 44]],
+      ["50% off!", [1759, 9, 1131, 5]],
+      ["Q&A", [59, 10, 43]],
+      ["rock'n'roll", [1606, 11, 56, 11, 3903]],
+      ["and/or", [1004, 19, 1036]],
+      ["\"quoted\"", [6, 8345, 6]],
+      ["e.g., i.e.", [47, 18, 49, 18, 16, 51, 18, 47, 18]],
+      ["Mr. Mrs. Dr.", [1726, 18, 2686, 18, 1858, 18]],
+      ["wait...what?!", [2530, 18, 18, 18, 1060, 35, 5]],
+      ["\u2190 \u2192 \u221e \u2260 \u00b1 \u00f7", [589, 591, 607, 33, 87, 105]],
+      ["\u00a3 \u00a5 \u20ac \u00a2", [75, 77, 580, 74]],
+      ["a\u00b7b", [43, 93, 44]],
+      ["\u2e3a", []],
+      ["\u05be", [246]],
+      ["\u0964", [350]],
+      ["\u3008\u3009", [643, 644]],
+      ["\uff01\uff1f", [992, 1000]],
+      ["^_^", [40, 41, 40]],
+      [":-)", [30, 17, 13]],
+      ["<3", [32, 23]],
+      ["[CLS] hello [SEP]", [2, 6598, 3]],
+      ["[MASK]", [4]],
+      ["[UNK]", []],
+      ["[PAD]", [0]],
+      ["[cls]", [37, 17862, 1021, 39]],
+      ["[ CLS ]", [37, 17862, 1021, 39]],
+      ["x[SEP]y", [66, 3, 67]],
+      ["[UNK][UNK] grace", [3525]],
+      ["[[MASK]]", [37, 4, 39]],
+      ["[CLS", [37, 17862, 1021]],
+      ["CLS]", [17862, 1021, 39]],
+      ["[MASK] is [PAD] and [UNK]", [4, 1009, 0, 1004]],
+      ["\u00e9[SEP]\u00c9", [47, 3, 47]],
+      ["##ing", [7, 7, 12755]],
+      ["un##believable", [3901, 7, 7, 18343, 1672, 11429]],
+      ["#", [7]],
+      ["##", [7, 7]],
+      ["###", [7, 7, 7]],
+      ["a##b", [43, 7, 7, 44]],
+      [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        [
+          12366, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063,
+          10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063,
+          10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063,
+          10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063
+        ]
+      ],
+      [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        [
+          12366, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063,
+          10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063,
+          10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063,
+          10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 1056
+        ]
+      ],
+      [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        []
+      ],
+      [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        []
+      ],
+      [
+        "supercalifragilisticexpialidocious",
+        [2571, 8295, 9134, 28187, 23417, 3594, 9294, 18318, 20279, 9091, 5319]
+      ],
+      [
+        "pneumonoultramicroscopicsilicovolcanoconiosis",
+        [
+          58, 1644, 1825, 16181, 10320, 5450, 1600, 6358, 25467, 26578, 10267, 5773, 14478, 5767,
+          7669, 9741, 1489
+        ]
+      ],
+      [
+        "abababababababababababababababababababababababababababababababababababababababababababababababababab",
+        [
+          18563, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682,
+          2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682,
+          2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682, 2682,
+          2682, 2682, 2682, 2682, 1503
+        ]
+      ],
+      [
+        "ababababababababababababababababababababababababababababababababababababababababababababababababababab",
+        []
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx grace",
+        [
+          21044, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354,
+          19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354,
+          19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354,
+          19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 19354, 3525
+        ]
+      ],
+      [
+        "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+        [
+          24218, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408,
+          3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408,
+          3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408,
+          3408, 3408, 3408, 3408, 3408
+        ]
+      ],
+      [
+        "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+        []
+      ],
+      [
+        "e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301",
+        [
+          24218, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408,
+          3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408,
+          3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408, 3408,
+          3408, 3408, 3408, 3408, 3408
+        ]
+      ],
+      [
+        "e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301",
+        []
+      ],
+      [
+        "\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e\u795e",
+        [
+          931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931,
+          931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931,
+          931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931,
+          931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931,
+          931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931,
+          931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931,
+          931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931, 931
+        ]
+      ],
+      [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        [
+          12366, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063,
+          10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063, 10063,
+          10063, 10063, 10063, 1056, 17, 21867, 9328, 9328, 9328, 9328, 9328, 9328, 9328, 9328,
+          9328, 9328, 9328, 9328, 9328, 9328, 9328, 9328, 9328, 9328, 9328, 9328, 9328, 9328, 9328,
+          9328, 9328, 9328, 9328, 9328, 9328
+        ]
+      ],
+      [
+        "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+        [
+          1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779,
+          1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779,
+          1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779, 1779
+        ]
+      ],
+      [
+        "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+        []
+      ],
+      [
+        "Lopadotemachoselachogaleokranioleipsanodrimhypotrimmatosilphioparaomelitokatakechymenokichlepikossyphophattoperisteralektryonoptekephalliokigklopeleiolagoiosiraiobaphetraganopterygon",
+        []
+      ],
+      [
+        "For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.",
+        [
+          1011, 1649, 1067, 2872, 1002, 1094, 1014, 1008, 1441, 1016, 1034, 1004, 1075, 1371, 16,
+          1014, 2077, 1046, 6170, 1005, 1038, 3624, 1031, 1572, 3515, 1027, 1037, 9727, 1172, 18
+        ]
+      ],
+      [
+        "The LORD is my shepherd; I shall not want.",
+        [1002, 1941, 1009, 1032, 10139, 31, 51, 3624, 1031, 1221, 18]
+      ],
+      [
+        "In the beginning God created the heavens and the earth.",
+        [1005, 1002, 1933, 1649, 1586, 1002, 16229, 1004, 1002, 2017, 18]
+      ],
+      [
+        "\u201cTeacher,\u201d said John, \u201cwe saw someone else driving out demons in Your name\u2014and we tried to stop him.\u201d",
+        [
+          529, 2842, 16, 530, 1062, 1204, 16, 529, 1063, 1393, 1625, 1848, 3445, 1047, 6948, 1005,
+          1121, 1177, 523, 1004, 1063, 1705, 1006, 1650, 1038, 18, 530
+        ]
+      ],
+      ["Jesus wept.", [3447, 23972, 18]],
+      [
+        "Rejoice in the Lord always. I will say it again: Rejoice!",
+        [
+          1134, 4564, 5616, 1005, 1002, 1941, 1473, 18, 51, 1103, 1366, 1015, 1159, 30, 1134, 4564,
+          5616, 5
+        ]
+      ],
+      [
+        "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God.",
+        [
+          1028, 10486, 1011, 1504, 16, 1027, 1005, 1679, 16, 1017, 6089, 1004, 8970, 16, 1013,
+          14066, 16, 1562, 1121, 10192, 1006, 1649, 18
+        ]
+      ],
+      [
+        "Selah\u2014Higgaion. (Psalm 9:16)",
+        [6373, 13437, 523, 6638, 22039, 2264, 18, 12, 21734, 29, 30, 1391, 13]
+      ],
+      [
+        "WHO is like You, O LORD\u2014majestic in holiness?",
+        [1046, 1009, 1072, 1023, 16, 57, 1941, 523, 21343, 1005, 26698, 35]
+      ]
+    ],
+    "queries": [
+      ["anxiety and worry", [9095, 1004, 3743]],
+      ["forgive someone who hurt me", [8647, 1625, 1046, 2486, 1039]],
+      ["dealing with anxiety and worry", [6155, 1013, 9095, 1004, 3743]],
+      ["feeling like a failure", [2116, 1072, 43, 3951]],
+      ["how to forgive someone who hurt me", [1135, 1006, 8647, 1625, 1046, 2486, 1039]],
+      ["loneliness", [19340]],
+      ["money and greed", [1775, 1004, 21046]],
+      ["God's love for me", [1649, 11, 61, 1299, 1011, 1039]],
+      ["what happens after we die", [1060, 5439, 1050, 1063, 2286]],
+      ["being a good husband", [1114, 43, 1210, 2135]],
+      ["depression and despair", [5251, 1004, 12911]],
+      ["purpose of my life", [2806, 1003, 1032, 1172]],
+      ["overcoming temptation", [26369, 16238]],
+      ["dealing with a difficult boss", [6155, 1013, 43, 2703, 4801]],
+      ["courage", [7430]],
+      ["gratitude", [14537]],
+      ["addiction", [12455]],
+      ["social media", [1597, 1871]],
+      ["I can't sleep at night", [51, 1070, 11, 62, 2643, 1018, 1311]],
+      ["my friend betrayed me", [1032, 1773, 11062, 1039]],
+      ["starting a new job", [2231, 43, 1053, 2111]],
+      ["losing a loved one", [2980, 43, 2872, 1034]],
+      ["should christians drink alcohol", [1329, 7141, 3398, 5550]],
+      ["raising teenagers", [5280, 11914]],
+      ["burnout", [5408, 4839]],
+      ["why does God allow suffering", [1345, 1521, 1649, 2505, 5120]],
+      ["self worth", [1975, 3282]],
+      ["lust", [10522]],
+      ["how to pray", [1135, 1006, 10845]],
+      ["end times", [1209, 1341]],
+      ["doubt", [3803]],
+      ["hope when everything falls apart", [2252, 1049, 1679, 3218, 3243]],
+      ["comfort for the grieving", [6222, 1011, 1002, 23671, 24593]],
+      ["verses about peace", [10092, 1061, 2527]],
+      ["strength for today", [3003, 1011, 1657]],
+      ["fear of the future", [2577, 1003, 1002, 1931]],
+      ["trusting God with my finances", [18842, 1649, 1013, 1032, 15162]],
+      ["healing from a breakup", [7913, 1019, 43, 18016]],
+      ["how do I know God's will?", [1135, 1085, 51, 1119, 1649, 11, 61, 1103, 35]],
+      ["marriage problems", [2516, 2477]],
+      ["patience with my kids", [10758, 1013, 1032, 3274]],
+      ["anger management", [3969, 1974]],
+      ["jealousy and envy", [13231, 1004, 20109]],
+      ["pride comes before a fall", [5626, 2316, 1083, 43, 1997]],
+      ["the fruit of the Spirit", [1002, 4915, 1003, 1002, 3388]],
+      ["armor of God", [7183, 1003, 1649]],
+      ["love your enemies", [1299, 1121, 5722]],
+      ["what is faith", [1060, 1009, 3758]],
+      ["saved by grace", [4558, 1017, 3525]],
+      ["born again", [1147, 1159]],
+      ["the Lord's prayer", [1002, 1941, 11, 61, 6089]],
+      ["ten commandments", [1708, 2100, 7169]],
+      ["sermon on the mount", [17414, 1012, 1002, 3063]],
+      ["good samaritan", [1210, 2526, 7492, 4800]],
+      ["prodigal son", [3019, 3311, 8698, 1371]],
+      ["David and Goliath", [1591, 1004, 1181, 5638, 1711]],
+      ["creation of the world", [3331, 1003, 1002, 1094]],
+      ["Noah's ark", [6246, 11, 61, 14751]],
+      ["birth of Jesus", [3188, 1003, 3447]],
+      ["resurrection", [14224]],
+      ["second coming", [1123, 1752]],
+      ["heaven and hell", [5020, 1004, 2115]],
+      ["angels and demons", [6054, 1004, 6948]],
+      ["spiritual warfare", [5265, 7315]],
+      ["fasting and prayer", [2441, 1081, 1004, 6089]],
+      ["tithing", [13847, 19750]],
+      ["generosity", [25167]],
+      ["serving others", [2535, 1506]],
+      ["humility", [13916, 14154]],
+      ["wisdom for decisions", [8872, 1011, 5573]],
+      ["guidance", [7612]],
+      ["rest for the weary", [1723, 1011, 1002, 15046]],
+      ["joy in trials", [5575, 1005, 6018]],
+      ["contentment", [3186, 2678]],
+      ["work ethic", [1153, 2808, 15072]],
+      ["laziness", [1480, 20260, 3763]],
+      ["gossip", [12767]],
+      ["taming the tongue", [16220, 1081, 1002, 3422]],
+      ["honesty and integrity", [15724, 1004, 10115]],
+      ["lying", [3694]],
+      ["stealing", [10071]],
+      ["sexual purity", [3430, 17439]],
+      ["pornography", [18384]],
+      ["divorce and remarriage", [7185, 1004, 1134, 6855, 3366, 2357]],
+      ["singleness", [1315, 1797]],
+      ["dating", [4312]],
+      ["friendship", [5866]],
+      ["community", [1457]],
+      ["church unity", [1283, 7505]],
+      ["baptism", [17342]],
+      ["communion", [14667]],
+      ["the Holy Spirit", [1002, 3157, 3388]],
+      ["spiritual gifts", [5265, 8610]],
+      ["speaking in tongues", [3098, 1005, 18683]],
+      ["prophecy", [13957]],
+      ["worship", [6431]],
+      ["praise", [7495]],
+      ["thanksgiving", [14066]],
+      ["Christmas", [3240]],
+      ["Easter", [9963]],
+      ["mother's day", [1394, 11, 61, 1160]],
+      ["father's day", [1275, 11, 61, 1160]],
+      ["graduation", [6671]],
+      ["wedding verses", [4036, 10092]],
+      ["funeral verses", [5721, 10092]],
+      ["new baby", [1053, 2342]],
+      ["new year", [1053, 1101]],
+      ["moving to a new city", [2054, 1006, 43, 1053, 1109]],
+      ["exam stress", [10366, 5917]],
+      ["job loss", [2111, 2285]],
+      ["debt", [6022]],
+      ["poverty", [4641]],
+      ["caring for the poor", [10928, 1011, 1002, 2538]],
+      ["justice", [2431]],
+      ["racism", [13404]],
+      ["immigration and strangers", [6527, 1004, 11364]],
+      ["war and peace", [1168, 1004, 2527]],
+      ["government and authority", [1237, 1004, 2697]],
+      ["persecution", [13528]],
+      ["martyrdom", [16222, 8533]],
+      ["evangelism", [8346, 11445, 1970]],
+      ["missions", [5422]],
+      ["sharing my faith at work", [5637, 1032, 3758, 1018, 1153]],
+      ["identity in Christ", [3773, 1005, 3834]],
+      ["body image", [1309, 2752]],
+      ["eating disorders", [4989, 9846]],
+      ["self-harm", [1975, 17, 6392]],
+      ["suicidal thoughts", [25100, 3307]],
+      ["PTSD", [18643, 1100]],
+      ["panic attacks", [5640, 3497]],
+      ["OCD and intrusive thoughts", [57, 18803, 1004, 19020, 6952, 2518, 3307]],
+      ["chronic illness", [10894, 6361]],
+      ["cancer diagnosis", [3462, 10622]],
+      ["infertility", [1005, 6518, 17730]],
+      ["miscarriage", [27622, 20545]],
+      ["adoption", [8892]],
+      ["aging parents", [11526, 2014]],
+      ["dementia", [27773]],
+      ["retirement", [4081]],
+      ["death of a child", [1337, 1003, 43, 1781]],
+      ["God feels far away", [1649, 4689, 1527, 1191]],
+      ["unanswered prayer", [13483, 2625, 12783, 1104, 6089]],
+      ["is God real?", [1009, 1649, 1619, 35]],
+      ["why am I here", [1345, 1578, 51, 1188]],
+      ["does God still speak today?", [1521, 1649, 1151, 2719, 1657, 35]],
+      ["how can I be saved", [1135, 1070, 51, 1028, 4558]],
+      ["assurance of salvation", [15381, 1003, 11617]],
+      ["repentance", [15366, 3771, 5657]],
+      ["confession of sin", [11639, 1003, 7260]],
+      ["guilt and shame", [7062, 1004, 8473]],
+      ["forgiving myself", [1011, 22801, 1876]],
+      ["second chances", [1123, 8598]],
+      ["starting over", [2231, 1064]],
+      ["perseverance", [1572, 2372, 21004]],
+      ["don't give up", [1129, 11, 62, 1513, 1045]],
+      ["finishing the race", [4137, 1002, 1685]],
+      ["light in the darkness", [1428, 1005, 1002, 3774]],
+      ["living water", [1548, 1306]],
+      ["bread of life", [6858, 1003, 1172]],
+      ["I am the vine", [51, 1578, 1002, 14357]],
+      ["the good shepherd", [1002, 1210, 10139]],
+      ["COVID-19 lockdown loneliness", [1528, 16264, 17, 1545, 4849, 6704, 19340]],
+      ["bitcoin & gambling", [1984, 2603, 1384, 10, 11225]],
+      ["am i enough??", [1578, 51, 1444, 35, 35]],
+      ["pls help im so tired", [19234, 1021, 1399, 9053, 1067, 4464]],
+      ["JESUS LOVES ME!!!", [3447, 6465, 1039, 5, 5, 5]],
+      ["what does the bible say about tattoos", [1060, 1521, 1002, 5337, 1366, 1061, 17401]],
+      ["vegetarianism", [22572, 1970]],
+      ["climate / creation care", [3791, 19, 3331, 1735]],
+      ["AI and technology", [8938, 1004, 1980]],
+      ["video game addiction", [1684, 1214, 12455]],
+      ["netflix binge", [19913, 16626, 1069]],
+      ["phone addiction", [2048, 12455]],
+      ["working mom guilt", [1557, 2572, 7062]],
+      ["toxic relationships", [10710, 5556]]
+    ],
+    "verses": [
+      [
+        "\u201cAgreed,\u201d said Laban. \u201cLet it be as you have said.\u201d",
+        [
+          529, 2536, 16, 530, 1062, 5851, 1325, 18, 529, 1298, 1015, 1028, 1010, 1023, 1037, 1062,
+          18, 530
+        ]
+      ],
+      [
+        "So if the Son sets you free, you will be free indeed.",
+        [1067, 1071, 1002, 1371, 3526, 1023, 1495, 16, 1023, 1103, 1028, 1495, 4268, 18]
+      ],
+      [
+        "Then I saw heaven standing open, and there before me was a white horse. And its rider is called Faithful and True. With righteousness He judges and wages war.",
+        [
+          1065, 51, 1393, 5020, 2067, 1336, 16, 1004, 1051, 1083, 1039, 1007, 43, 1323, 2592, 18,
+          1004, 1055, 6951, 1009, 1176, 10639, 1004, 2001, 18, 1013, 18562, 1797, 1008, 5800, 1004,
+          11684, 1168, 18
+        ]
+      ],
+      [
+        "Now if some branches have been broken off, and you, a wild olive shoot, have been grafted in among the others to share in the nourishment of the olive root,",
+        [
+          1091, 1071, 1076, 4634, 1037, 1048, 2720, 1131, 16, 1004, 1023, 16, 43, 2754, 8730, 4613,
+          16, 1037, 1048, 21166, 2070, 1005, 1432, 1002, 1506, 1006, 2751, 1005, 1002, 1059, 8502,
+          3101, 2678, 1003, 1002, 8730, 6123, 16
+        ]
+      ],
+      [
+        "Then the LORD said, \u201cI will surely return to you at this time next year, and your wife Sarah will have a son!\u201d Now Sarah was behind him, listening at the entrance to the tent.",
+        [
+          1065, 1002, 1941, 1062, 16, 529, 51, 1103, 6549, 1715, 1006, 1023, 1018, 1029, 1057, 1285,
+          1101, 16, 1004, 1121, 1570, 3538, 1103, 1037, 43, 1371, 5, 530, 1091, 3538, 1007, 1375,
+          1038, 16, 4968, 1018, 1002, 3217, 1006, 1002, 8317, 18
+        ]
+      ],
+      [
+        "Then Mary took about a pint of expensive perfume, made of pure nard, and she anointed Jesus\u2019 feet and wiped them with her hair. And the house was filled with the fragrance of the perfume.",
+        [
+          1065, 1990, 1171, 1061, 43, 8237, 1108, 1003, 5456, 16019, 16, 1087, 1003, 4766, 5589,
+          3109, 16, 1004, 1022, 1025, 24791, 1104, 3447, 527, 1525, 1004, 7348, 1074, 1013, 1020,
+          1612, 18, 1004, 1002, 1166, 1007, 2567, 1013, 1002, 23986, 1003, 1002, 16019, 18
+        ]
+      ],
+      [
+        "Micah his son, Reaiah his son, Baal his son,",
+        [16671, 1016, 1371, 16, 1134, 26137, 1238, 1016, 1371, 16, 7676, 1395, 1016, 1371, 16]
+      ],
+      [
+        "In what way were you inferior to the other churches, except that I was not a burden to you? Forgive me this wrong!",
+        [
+          1005, 1060, 1132, 1026, 1023, 13098, 1006, 1002, 1066, 4237, 16, 2278, 1014, 51, 1007,
+          1031, 43, 9865, 1006, 1023, 35, 8647, 1039, 1029, 2314, 5
+        ]
+      ],
+      [
+        "You judge according to the flesh; I judge no one.",
+        [1023, 2654, 1435, 1006, 1002, 4777, 31, 51, 2654, 1059, 1034, 18]
+      ],
+      [
+        "I will accept nothing but what my men have eaten and the share for the men who went with me\u2014Aner, Eshcol, and Mamre. They may take their portion.\u201d",
+        [
+          51, 1103, 4144, 1504, 1027, 1060, 1032, 1279, 1037, 7834, 1004, 1002, 2751, 1011, 1002,
+          1279, 1046, 1259, 1013, 1039, 523, 1025, 1127, 16, 8692, 15263, 3753, 16, 1004, 4009,
+          1219, 1896, 18, 1033, 1095, 1208, 1043, 3670, 18, 530
+        ]
+      ],
+      [
+        "Truly, truly, I tell you, whoever believes in Me will also do the works that I am doing. He will do even greater things than these, because I am going to the Father.",
+        [
+          4627, 16, 4627, 16, 51, 1431, 1023, 16, 8450, 6170, 1005, 1039, 1103, 1042, 1085, 1002,
+          1579, 1014, 51, 1578, 1731, 18, 1008, 1103, 1085, 1136, 2624, 1483, 1090, 1128, 16, 1144,
+          51, 1578, 1189, 1006, 1002, 1275, 18
+        ]
+      ],
+      [
+        "This man was seized by the Jews, and they were about to kill him when I came with my troops to rescue him. For I had learned that he is a Roman citizen,",
+        [
+          1029, 1164, 1007, 7249, 1017, 1002, 4187, 16, 1004, 1033, 1026, 1061, 1006, 2108, 1038,
+          1049, 51, 1240, 1013, 1032, 2635, 1006, 4349, 1038, 18, 1011, 51, 1024, 3348, 1014, 1008,
+          1009, 43, 2148, 5932, 16
+        ]
+      ],
+      [
+        "\u201cListen to their voice,\u201d the LORD said to Samuel. \u201cAppoint a king for them.\u201d Then Samuel told the men of Israel, \u201cEveryone must go back to his city.\u201d",
+        [
+          529, 3958, 1006, 1043, 1382, 16, 530, 1002, 1941, 1062, 1006, 4218, 18, 529, 15829, 43,
+          1338, 1011, 1074, 18, 530, 1065, 4218, 1415, 1002, 1279, 1003, 2962, 16, 529, 2077, 1448,
+          1181, 1073, 1006, 1016, 1109, 18, 530
+        ]
+      ],
+      [
+        "I have been with you wherever you have gone, and I have cut off all your enemies from before you. Now I will make for you a name like that of the greatest in the land.",
+        [
+          51, 1037, 1048, 1013, 1023, 10216, 1023, 1037, 1914, 16, 1004, 51, 1037, 2019, 1131, 1041,
+          1121, 5722, 1019, 1083, 1023, 18, 1091, 51, 1103, 1197, 1011, 1023, 43, 1177, 1072, 1014,
+          1003, 1002, 3608, 1005, 1002, 1461, 18
+        ]
+      ],
+      [
+        "They do no iniquity; they walk in His ways.",
+        [1033, 1085, 1059, 1005, 17521, 17524, 31, 1033, 2334, 1005, 1016, 2977, 18]
+      ],
+      [
+        "His winnowing fork is in His hand to clear His threshing floor and to gather the wheat into His barn; but He will burn up the chaff with unquenchable fire.\u201d",
+        [
+          1016, 1669, 18785, 1081, 8298, 1009, 1005, 1016, 1198, 1006, 2160, 1016, 15221, 20904,
+          1081, 1729, 1004, 1006, 7593, 1002, 9506, 1052, 1016, 7665, 31, 1027, 1008, 1103, 5408,
+          1045, 1002, 14781, 3252, 1013, 3901, 3232, 11686, 2091, 1549, 18, 530
+        ]
+      ],
+      [
+        "During the night, Abram divided his forces and routed Chedorlaomer\u2019s army, pursuing them as far as Hobah, north of Damascus.",
+        [
+          1082, 1002, 1311, 16, 10119, 5450, 3061, 1016, 1755, 1004, 18584, 17184, 6989, 1727, 7468,
+          1105, 527, 61, 1396, 16, 10834, 1074, 1010, 1527, 1010, 6576, 23212, 16, 1173, 1003,
+          15100, 18
+        ]
+      ],
+      [
+        "Those who sit at the gate mock me, and I am the song of drunkards.",
+        [
+          1222, 1046, 3139, 1018, 1002, 3802, 11940, 1039, 16, 1004, 51, 1578, 1002, 1305, 1003,
+          6150, 17123, 18
+        ]
+      ],
+      [
+        "What exists has already been, and what will be has already been, for God will call to account what has passed.",
+        [
+          1060, 5532, 1044, 1531, 1048, 16, 1004, 1060, 1103, 1028, 1044, 1531, 1048, 16, 1011,
+          1649, 1103, 1661, 1006, 3076, 1060, 1044, 1985, 18
+        ]
+      ],
+      [
+        "If, however, he does not provide her with these three things, she is free to go without monetary payment.",
+        [
+          1071, 16, 1180, 16, 1008, 1521, 1031, 2079, 1020, 1013, 1128, 1099, 1483, 16, 1022, 1009,
+          1495, 1006, 1181, 1308, 11200, 6915, 18
+        ]
+      ],
+      [
+        "Fools, in their rebellious ways, and through their iniquities, suffered affliction.",
+        [
+          17662, 16, 1005, 1043, 21620, 2977, 16, 1004, 1089, 1043, 1005, 17521, 13669, 2117, 16,
+          3271, 20364, 28307, 2264, 18
+        ]
+      ],
+      [
+        "They had hair like that of women, and teeth like those of lions.",
+        [1033, 1024, 1612, 1072, 1014, 1003, 1314, 16, 1004, 3097, 1072, 1222, 1003, 6218, 18]
+      ],
+      [
+        "Praise Him with clashing cymbals; praise Him with resounding cymbals.",
+        [
+          7495, 1038, 1013, 12255, 1081, 21336, 10207, 3883, 31, 7495, 1038, 1013, 23507, 27825,
+          1081, 21336, 10207, 3883, 18
+        ]
+      ],
+      [
+        "On the day of your birth your cord was not cut, nor were you washed with water for cleansing. You were not rubbed with salt or wrapped in cloths.",
+        [
+          1012, 1002, 1160, 1003, 1121, 3188, 1121, 10607, 1007, 1031, 2019, 16, 3502, 1026, 1023,
+          7877, 1013, 1306, 1011, 25805, 18, 1023, 1026, 1031, 6509, 1013, 4480, 1036, 4064, 1005,
+          7422, 1021, 18
+        ]
+      ],
+      [
+        "I now dedicate the boy to the LORD. For as long as he lives, he is dedicated to the LORD.\u201d So they worshiped the LORD there.",
+        [
+          51, 1091, 1145, 15473, 1002, 1885, 1006, 1002, 1941, 18, 1011, 1010, 1152, 1010, 1008,
+          2274, 16, 1008, 1009, 3062, 1006, 1002, 1941, 18, 530, 1067, 1033, 6431, 1104, 1002, 1941,
+          1051, 18
+        ]
+      ],
+      [
+        "Saul\u2019s father Kish and Abner\u2019s father Ner were sons of Abiel.",
+        [
+          15903, 527, 61, 1275, 10388, 3101, 1004, 10119, 2684, 527, 61, 1275, 10271, 1105, 1026,
+          3130, 1003, 10119, 8263, 18
+        ]
+      ],
+      [
+        "\u201cWe both had dreams,\u201d they replied, \u201cbut there is no one to interpret them.\u201d Then Joseph said to them, \u201cDon\u2019t interpretations belong to God? Tell me your dreams.\u201d",
+        [
+          529, 1063, 1125, 1024, 4550, 16, 530, 1033, 2886, 16, 529, 1027, 1051, 1009, 1059, 1034,
+          1006, 16847, 1074, 18, 530, 1065, 2318, 1062, 1006, 1074, 16, 529, 1129, 527, 62, 14937,
+          6147, 1006, 1649, 35, 1431, 1039, 1121, 4550, 18, 530
+        ]
+      ],
+      [
+        "But now I urge you to keep up your courage, because you will not experience any loss of life, but only of the ship.",
+        [
+          1027, 1091, 51, 8081, 1023, 1006, 1568, 1045, 1121, 7430, 16, 1144, 1023, 1103, 1031,
+          2331, 1157, 2285, 1003, 1172, 16, 1027, 1075, 1003, 1002, 1917, 18
+        ]
+      ],
+      [
+        "No one takes this honor upon himself; he must be called by God, just as Aaron was.",
+        [
+          1059, 1034, 2144, 1029, 2938, 1594, 1376, 31, 1008, 1448, 1028, 1176, 1017, 1649, 16,
+          1080, 1010, 6164, 1007, 18
+        ]
+      ],
+      [
+        "They left and went up into the hill country, and came to the Valley of Eshcol and spied out the land.",
+        [
+          1033, 1193, 1004, 1259, 1045, 1052, 1002, 1946, 1412, 16, 1004, 1240, 1006, 1002, 2034,
+          1003, 8692, 15263, 3753, 1004, 10873, 5346, 1047, 1002, 1461, 18
+        ]
+      ],
+      [
+        "These are the ones who crossed the Jordan in the first month when it was overflowing all its banks, and they put to flight all those in the valleys, both to the east and to the west.",
+        [
+          1128, 1030, 1002, 2930, 1046, 3631, 1002, 4213, 1005, 1002, 1040, 2210, 1049, 1015, 1007,
+          1064, 11320, 1081, 1041, 1055, 4091, 16, 1004, 1033, 1410, 1006, 2468, 1041, 1222, 1005,
+          1002, 11473, 16, 1125, 1006, 1002, 1270, 1004, 1006, 1002, 1231, 18
+        ]
+      ],
+      [
+        "where they continued to preach the gospel.",
+        [1079, 1033, 1512, 1006, 24256, 1002, 7042, 18]
+      ],
+      [
+        "trying to determine the time and setting to which the Spirit of Christ in them was pointing when He predicted the sufferings of Christ and the glories to follow.",
+        [
+          1673, 1006, 4652, 1002, 1057, 1004, 3298, 1006, 1035, 1002, 3388, 1003, 3834, 1005, 1074,
+          1007, 6308, 1049, 1008, 9179, 1002, 5120, 1021, 1003, 3834, 1004, 1002, 49, 9632, 2117,
+          1006, 2588, 18
+        ]
+      ],
+      [
+        "the voices of the singers at the watering places. There they shall recount the righteous acts of the LORD, the righteous deeds of His villagers in Israel. Then the people of the LORD went down to the gates:",
+        [
+          1002, 4761, 1003, 1002, 7459, 1018, 1002, 24819, 2188, 18, 1051, 1033, 3624, 27673, 20729,
+          1002, 18562, 3496, 1003, 1002, 1941, 16, 1002, 18562, 14622, 1003, 1016, 10910, 1005,
+          2962, 18, 1065, 1002, 1117, 1003, 1002, 1941, 1259, 1097, 1006, 1002, 5739, 30
+        ]
+      ],
+      [
+        "Their land is full of silver and gold, with no limit to their treasures; their land is full of horses, with no limit to their chariots.",
+        [
+          1043, 1461, 1009, 1446, 1003, 2171, 1004, 1757, 16, 1013, 1059, 4793, 1006, 1043, 16611,
+          31, 1043, 1461, 1009, 1446, 1003, 4200, 16, 1013, 1059, 4793, 1006, 1043, 22513, 1021, 18
+        ]
+      ],
+      [
+        "All the kings of the earth will give You thanks, O LORD, when they hear the words of Your mouth.",
+        [
+          1041, 1002, 4471, 1003, 1002, 2017, 1103, 1513, 1023, 3289, 16, 57, 1941, 16, 1049, 1033,
+          1969, 1002, 1622, 1003, 1121, 1683, 18
+        ]
+      ],
+      [
+        "Then the house of Jacob will be a blazing fire, and the house of Joseph a burning flame; but the house of Esau will be stubble\u2014Jacob will set it ablaze and consume it. Therefore no survivor will remain from the house of Esau.\u201d For the LORD has spoken.",
+        [
+          1065, 1002, 1166, 1003, 5219, 1103, 1028, 43, 16168, 1549, 16, 1004, 1002, 1166, 1003,
+          2318, 43, 4261, 7463, 31, 1027, 1002, 1166, 1003, 27782, 1232, 1103, 1028, 25822, 523,
+          5219, 1103, 1281, 1015, 10119, 23478, 1004, 15684, 1015, 18, 2574, 1059, 11090, 1103,
+          2967, 1019, 1002, 1166, 1003, 27782, 1232, 18, 530, 1011, 1002, 1941, 1044, 4293, 18
+        ]
+      ],
+      [
+        "She is loud and defiant; her feet do not remain at home.",
+        [1022, 1009, 4195, 1004, 26842, 31, 1020, 1525, 1085, 1031, 2967, 1018, 1194, 18]
+      ],
+      [
+        "The best of all the firstfruits and of every contribution from all your offerings will belong to the priests. You are to give your first batch of dough to the priest, so that a blessing may rest upon your homes.",
+        [
+          1002, 1196, 1003, 1041, 1002, 1040, 18705, 13669, 1021, 1004, 1003, 1302, 5697, 1019,
+          1041, 1121, 13933, 1103, 6147, 1006, 1002, 7662, 18, 1023, 1030, 1006, 1513, 1121, 1040,
+          13114, 1003, 22132, 1006, 1002, 4017, 16, 1067, 1014, 43, 12307, 1095, 1723, 1594, 1121,
+          4020, 18
+        ]
+      ],
+      [
+        "They tie up heavy, burdensome loads and lay them on men\u2019s shoulders, but they themselves are not willing to lift a finger to move them.",
+        [
+          1033, 4501, 1045, 2088, 16, 9865, 13051, 14671, 1004, 2919, 1074, 1012, 1279, 527, 61,
+          3071, 16, 1027, 1033, 2215, 1030, 1031, 4633, 1006, 5342, 43, 3350, 1006, 1699, 1074, 18
+        ]
+      ],
+      [
+        "For as high as the heavens are above the earth, so great is His loving devotion for those who fear Him.",
+        [
+          1011, 1010, 1158, 1010, 1002, 16229, 1030, 1688, 1002, 2017, 16, 1067, 1313, 1009, 1016,
+          7301, 12353, 1011, 1222, 1046, 2577, 1038, 18
+        ]
+      ],
+      [
+        "So Ezra got up and made the leading priests, Levites, and all Israel take an oath to do what had been said. And they took the oath.",
+        [
+          1067, 15251, 1294, 1045, 1004, 1087, 1002, 1883, 7662, 16, 10908, 3576, 16, 1004, 1041,
+          2962, 1208, 1025, 10298, 1006, 1085, 1060, 1024, 1048, 1062, 18, 1004, 1033, 1171, 1002,
+          10298, 18
+        ]
+      ],
+      [
+        "For Your loving devotion is before my eyes, and I have walked in Your truth.",
+        [
+          1011, 1121, 7301, 12353, 1009, 1083, 1032, 1165, 16, 1004, 51, 1037, 1945, 1005, 1121,
+          2612, 18
+        ]
+      ],
+      [
+        "A river of fire was flowing, coming out from His presence. Thousands upon thousands attended Him, and myriads upon myriads stood before Him. The court was convened, and the books were opened.",
+        [
+          43, 1320, 1003, 1549, 1007, 7583, 16, 1752, 1047, 1019, 1016, 2745, 18, 4196, 1594, 4196,
+          2236, 1038, 16, 1004, 24034, 1021, 1594, 24034, 1021, 1774, 1083, 1038, 18, 1002, 1463,
+          1007, 18602, 16, 1004, 1002, 1814, 1026, 1447, 18
+        ]
+      ],
+      [
+        "Therefore, son of man, say to your people: \u2018The righteousness of the righteous man will not deliver him in the day of his transgression; neither will the wickedness of the wicked man cause him to stumble on the day he turns from his wickedness. Nor will the righteous man be able to survive by his righteousness on the day he sins.\u2019",
+        [
+          2574, 16, 1371, 1003, 1164, 16, 1366, 1006, 1121, 1117, 30, 526, 1002, 18562, 1797, 1003,
+          1002, 18562, 1164, 1103, 1031, 7122, 1038, 1005, 1002, 1160, 1003, 1016, 8105, 16609,
+          27237, 31, 3451, 1103, 1002, 9439, 1797, 1003, 1002, 9439, 1164, 2432, 1038, 1006, 20817,
+          1012, 1002, 1160, 1008, 3338, 1019, 1016, 9439, 1797, 18, 3502, 1103, 1002, 18562, 1164,
+          1028, 1589, 1006, 4794, 1017, 1016, 18562, 1797, 1012, 1002, 1160, 1008, 14522, 18, 527
+        ]
+      ],
+      [
+        "Meanwhile the assembly was in turmoil. Some were shouting one thing and some another, and most of them did not even know why they were there.",
+        [
+          4570, 1002, 2326, 1007, 1005, 16936, 18, 1076, 1026, 10279, 1034, 1524, 1004, 1076, 1184,
+          16, 1004, 1093, 1003, 1074, 1112, 1031, 1136, 1119, 1345, 1033, 1026, 1051, 18
+        ]
+      ],
+      [
+        "When the portions were served to them from Joseph\u2019s table, Benjamin\u2019s portion was five times larger than any of the others. So they feasted and drank freely with Joseph.",
+        [
+          1049, 1002, 7816, 1026, 1372, 1006, 1074, 1019, 2318, 527, 61, 1801, 16, 5431, 527, 61,
+          3670, 1007, 1280, 1341, 2475, 1090, 1157, 1003, 1002, 1506, 18, 1067, 1033, 8837, 1104,
+          1004, 9755, 9356, 1013, 2318, 18
+        ]
+      ],
+      [
+        "I pursued my enemies and destroyed them; I did not turn back until they were consumed.",
+        [
+          51, 8511, 1032, 5722, 1004, 2914, 1074, 31, 51, 1112, 1031, 1741, 1073, 1133, 1033, 1026,
+          9208, 18
+        ]
+      ],
+      [
+        "So from the Wilderness of Kedemoth I sent messengers with an offer of peace to Sihon king of Heshbon, saying,",
+        [
+          1067, 1019, 1002, 8923, 1003, 15141, 5639, 13579, 51, 1747, 27944, 1013, 1025, 2755, 1003,
+          2527, 1006, 8039, 7753, 1338, 1003, 1008, 3101, 10741, 16, 2044, 16
+        ]
+      ],
+      [
+        "And Peter stayed for several days in Joppa with a tanner named Simon.",
+        [1004, 1854, 3376, 1011, 1201, 1426, 1005, 7189, 12950, 1013, 43, 11786, 1321, 3085, 18]
+      ],
+      [
+        "Arise, shine, for your light has come, and the glory of the LORD rises upon you.",
+        [
+          12374, 16, 11348, 16, 1011, 1121, 1428, 1044, 1278, 16, 1004, 1002, 7300, 1003, 1002,
+          1941, 8472, 1594, 1023, 18
+        ]
+      ],
+      [
+        "I will strengthen the house of Judah and save the house of Joseph. I will restore them because I have compassion on them, and they will be as though I had not rejected them. For I am the LORD their God, and I will answer them.",
+        [
+          51, 1103, 11925, 1002, 1166, 1003, 22028, 1004, 2834, 1002, 1166, 1003, 2318, 18, 51,
+          1103, 8245, 1074, 1144, 51, 1037, 14404, 1012, 1074, 16, 1004, 1033, 1103, 1028, 1010,
+          1301, 51, 1024, 1031, 4843, 1074, 18, 1011, 51, 1578, 1002, 1941, 1043, 1649, 16, 1004,
+          51, 1103, 2443, 1074, 18
+        ]
+      ],
+      [
+        "You in Your great compassion did not forsake them in the wilderness. By day the pillar of cloud never turned away from guiding them on their path; and by the night the pillar of fire illuminated the way they should go.",
+        [
+          1023, 1005, 1121, 1313, 14404, 1112, 1031, 1011, 2742, 2495, 1074, 1005, 1002, 8923, 18,
+          1017, 1160, 1002, 13815, 1003, 5118, 1202, 1363, 1191, 1019, 13675, 1074, 1012, 1043,
+          3136, 31, 1004, 1017, 1002, 1311, 1002, 13815, 1003, 1549, 13646, 1002, 1132, 1033, 1329,
+          1181, 18
+        ]
+      ],
+      [
+        "So God created the great sea creatures and every living thing that moves, with which the waters teemed according to their kinds, and every winged bird after its kind. And God saw that it was good.",
+        [
+          1067, 1649, 1586, 1002, 1313, 1718, 6335, 1004, 1302, 1548, 1524, 1014, 4835, 16, 1013,
+          1035, 1002, 4386, 16176, 6589, 1435, 1006, 1043, 6963, 16, 1004, 1302, 13468, 3749, 1050,
+          1055, 1791, 18, 1004, 1649, 1393, 1014, 1015, 1007, 1210, 18
+        ]
+      ],
+      [
+        "And Obed-edom also had sons: Shemaiah the firstborn, Jehozabad the second, Joah the third, Sachar the fourth, Nethanel the fifth,",
+        [
+          1004, 14584, 1100, 17, 17320, 1219, 1042, 1024, 3130, 30, 1022, 1869, 11221, 1002, 1040,
+          9286, 16, 14339, 5812, 3149, 8030, 1002, 1123, 16, 7189, 3436, 1002, 1359, 16, 16272,
+          7173, 1002, 1965, 16, 4664, 27012, 1146, 1002, 2593, 16
+        ]
+      ],
+      [
+        "Abigail was the mother of Amasa, whose father was Jether the Ishmaelite.",
+        [
+          14989, 1007, 1002, 1394, 1003, 24939, 2742, 16, 2011, 1275, 1007, 5898, 4892, 1002, 1009,
+          21450, 19812, 1624, 18
+        ]
+      ],
+      [
+        "If you find honey, eat just what you need, lest you have too much and vomit it up.",
+        [
+          1071, 1023, 1430, 5867, 16, 3527, 1080, 1060, 1023, 1348, 16, 25699, 1023, 1037, 1211,
+          1178, 1004, 22257, 1015, 1045, 18
+        ]
+      ],
+      [
+        "Enoch, Methuselah, Lamech, Noah.",
+        [27184, 16, 1783, 8831, 9587, 1238, 16, 19348, 1824, 16, 6246, 18]
+      ],
+      [
+        "Just as Jannes and Jambres opposed Moses, so also these men oppose the truth. They are depraved in mind and disqualified from the faith.",
+        [
+          1080, 1010, 4559, 4273, 1004, 8395, 12584, 1021, 3947, 8958, 16, 1067, 1042, 1128, 1279,
+          14397, 1002, 2612, 18, 1033, 1030, 1145, 17104, 9702, 1100, 1005, 1574, 1004, 13215, 1019,
+          1002, 3758, 18
+        ]
+      ],
+      [
+        "How is your beloved better than others, O most beautiful among women? How is your beloved better than another, that you charge us so?",
+        [
+          1135, 1009, 1121, 10425, 1494, 1090, 1506, 16, 57, 1093, 2382, 1432, 1314, 35, 1135, 1009,
+          1121, 10425, 1494, 1090, 1184, 16, 1014, 1023, 2721, 1155, 1067, 35
+        ]
+      ],
+      [
+        "Many are the sorrows of the wicked, but loving devotion surrounds him who trusts in the LORD.",
+        [
+          1122, 1030, 1002, 13044, 1021, 1003, 1002, 9439, 16, 1027, 7301, 12353, 19632, 1038, 1046,
+          19284, 1005, 1002, 1941, 18
+        ]
+      ],
+      [
+        "the descendants of Bakbuk, the descendants of Hakupha, the descendants of Harhur,",
+        [
+          1002, 7487, 1003, 7676, 1249, 7575, 1249, 16, 1002, 7487, 1003, 4298, 4289, 20896, 16,
+          1002, 7487, 1003, 4298, 24038, 2132, 16
+        ]
+      ],
+      [
+        "the slander and murmuring of my assailants against me all day long.",
+        [
+          1002, 21895, 11249, 1004, 19233, 1081, 1003, 1032, 3638, 11508, 10396, 1120, 1039, 1041,
+          1160, 1152, 18
+        ]
+      ],
+      [
+        "They deliberated among themselves what they should answer: \u201cIf we say, \u2018From heaven,\u2019 He will ask, \u2018Why then did you not believe him?\u2019",
+        [
+          1033, 14069, 1100, 1432, 2215, 1060, 1033, 1329, 2443, 30, 529, 1071, 1063, 1366, 16, 526,
+          1019, 5020, 16, 527, 1008, 1103, 2204, 16, 526, 1345, 1065, 1112, 1023, 1031, 1909, 1038,
+          35, 527
+        ]
+      ],
+      [
+        "And corresponding to the doors of the chambers that were facing south, there was a door in front of the walkway that was parallel to the wall extending eastward.",
+        [
+          1004, 6984, 1006, 1002, 3309, 1003, 1002, 7483, 1014, 1026, 4313, 1154, 16, 1051, 1007,
+          43, 1347, 1005, 1398, 1003, 1002, 18473, 1014, 1007, 4909, 1006, 1002, 1819, 7408, 16324,
+          18
+        ]
+      ],
+      [
+        "If the mildew reappears in the house after the stones have been torn out and the house has been scraped and replastered,",
+        [
+          1071, 1002, 9262, 6980, 1134, 28104, 25498, 1005, 1002, 1166, 1050, 1002, 5392, 1037,
+          1048, 6956, 1047, 1004, 1002, 1166, 1044, 1048, 19384, 1004, 15366, 7529, 13056, 16
+        ]
+      ],
+      [
+        "The grace of the Lord Jesus Christ be with your spirit.",
+        [1002, 3525, 1003, 1002, 1941, 3447, 3834, 1028, 1013, 1121, 3388, 18]
+      ],
+      [
+        "On the second day you are to present twelve young bulls, two rams, and fourteen male lambs a year old, all unblemished,",
+        [
+          1012, 1002, 1123, 1160, 1023, 1030, 1006, 1562, 3382, 1408, 11071, 16, 1054, 12462, 16,
+          1004, 6432, 2293, 11565, 1021, 43, 1101, 1220, 16, 1041, 3901, 2474, 14636, 8078, 16
+        ]
+      ],
+      [
+        "\u201cWhy are you sleeping?\u201d He asked. \u201cGet up and pray so that you will not enter into temptation.\u201d",
+        [
+          529, 1345, 1030, 1023, 4783, 35, 530, 1008, 1362, 18, 529, 1137, 1045, 1004, 10845, 1067,
+          1014, 1023, 1103, 1031, 3613, 1052, 16238, 18, 530
+        ]
+      ],
+      [
+        "You need to persevere, so that after you have done the will of God, you will receive what He has promised.",
+        [
+          1023, 1348, 1006, 1572, 2372, 27949, 16, 1067, 1014, 1050, 1023, 1037, 1595, 1002, 1103,
+          1003, 1649, 16, 1023, 1103, 3380, 1060, 1008, 1044, 4769, 18
+        ]
+      ],
+      [
+        "But You have crushed us in the lair of jackals; You have covered us with deepest darkness.",
+        [
+          1027, 1023, 1037, 9566, 1155, 1005, 1002, 20045, 1003, 1996, 8783, 31, 1023, 1037, 2145,
+          1155, 1013, 16584, 3774, 18
+        ]
+      ],
+      [
+        "Therefore, beloved, since you already know these things, be on your guard so that you will not be carried away by the error of the lawless and fall from your secure standing.",
+        [
+          2574, 16, 10425, 16, 1150, 1023, 1531, 1119, 1128, 1483, 16, 1028, 1012, 1121, 2463, 1067,
+          1014, 1023, 1103, 1031, 1028, 2350, 1191, 1017, 1002, 6567, 1003, 1002, 1381, 2244, 1004,
+          1997, 1019, 1121, 4857, 2067, 18
+        ]
+      ],
+      [
+        "And you must always be careful to observe the statutes, ordinances, laws, and commandments He wrote for you. Do not worship other gods.",
+        [
+          1004, 1023, 1448, 1473, 1028, 5182, 1006, 10955, 1002, 17580, 16, 15698, 1021, 16, 3283,
+          16, 1004, 2100, 7169, 1008, 1632, 1011, 1023, 18, 1085, 1031, 6431, 1066, 4938, 18
+        ]
+      ],
+      [
+        "\u201cTo you, O men, I call out, and my cry is to the sons of men.",
+        [
+          529, 1006, 1023, 16, 57, 1279, 16, 51, 1661, 1047, 16, 1004, 1032, 4396, 1009, 1006, 1002,
+          3130, 1003, 1279, 18
+        ]
+      ],
+      [
+        "when the Lord has washed away the filth of the daughters of Zion and cleansed the bloodstains from the heart of Jerusalem by a spirit of judgment and a spirit of fire.",
+        [
+          1049, 1002, 1941, 1044, 7877, 1191, 1002, 9888, 23664, 1003, 1002, 4733, 1003, 19005,
+          1004, 3556, 5930, 1002, 1674, 8159, 6082, 1019, 1002, 1546, 1003, 5750, 1017, 43, 3388,
+          1003, 7695, 1004, 43, 3388, 1003, 1549, 18
+        ]
+      ],
+      [
+        "For if God did not spare the natural branches, He will certainly not spare you either.",
+        [
+          1011, 1071, 1649, 1112, 1031, 7628, 1002, 2025, 4634, 16, 1008, 1103, 4127, 1031, 7628,
+          1023, 1599, 18
+        ]
+      ],
+      [
+        "He put a new song in my mouth, a hymn of praise to our God. Many will see and fear and put their trust in the LORD.",
+        [
+          1008, 1410, 43, 1053, 1305, 1005, 1032, 1683, 16, 43, 13831, 1003, 7495, 1006, 1262, 1649,
+          18, 1122, 1103, 1162, 1004, 2577, 1004, 1410, 1043, 2410, 1005, 1002, 1941, 18
+        ]
+      ],
+      [
+        "Caravans of camels will cover your land, young camels of Midian and Ephah, and all from Sheba will come, bearing gold and frankincense and proclaiming the praises of the LORD.",
+        [
+          16190, 1021, 1003, 18136, 1021, 1103, 2110, 1121, 1461, 16, 1408, 18136, 1021, 1003,
+          21271, 1325, 1004, 3964, 2276, 1238, 16, 1004, 1041, 1019, 1022, 2682, 1103, 1278, 16,
+          6688, 1757, 1004, 2587, 1384, 18029, 1069, 1004, 3019, 26646, 1002, 26134, 1003, 1002,
+          1941, 18
+        ]
+      ],
+      [
+        "Now when I went to Troas to preach the gospel of Christ and a door stood open for me in the Lord,",
+        [
+          1091, 1049, 51, 1259, 1006, 18823, 9447, 1021, 1006, 24256, 1002, 7042, 1003, 3834, 1004,
+          43, 1347, 1774, 1336, 1011, 1039, 1005, 1002, 1941, 16
+        ]
+      ],
+      [
+        "\u201cAs for what you see here, the time will come when not one stone will be left on another; every one will be thrown down.\u201d",
+        [
+          529, 1010, 1011, 1060, 1023, 1162, 1188, 16, 1002, 1057, 1103, 1278, 1049, 1031, 1034,
+          1968, 1103, 1028, 1193, 1012, 1184, 31, 1302, 1034, 1103, 1028, 5914, 1097, 18, 530
+        ]
+      ],
+      [
+        "The singers, the descendants of Asaph, were at their stations according to the command of David, Asaph, Heman, and Jeduthun the king\u2019s seer. And the gatekeepers at each gate did not need to leave their posts, because their fellow Levites made preparations for them.",
+        [
+          1002, 7459, 16, 1002, 7487, 1003, 16312, 7464, 16, 1026, 1018, 1043, 2709, 1435, 1006,
+          1002, 2100, 1003, 1591, 16, 16312, 7464, 16, 18616, 1325, 16, 1004, 23407, 13323, 3615,
+          1002, 1338, 527, 61, 1162, 1105, 18, 1004, 1002, 3802, 23770, 1018, 1175, 3802, 1112,
+          1031, 1348, 1006, 1687, 1043, 7472, 16, 1144, 1043, 2513, 10908, 3576, 1087, 11935, 1011,
+          1074, 18
+        ]
+      ],
+      [
+        "So the anger of the LORD burned against His people, and He abhorred His own inheritance.",
+        [
+          1067, 1002, 3969, 1003, 1002, 1941, 4302, 1120, 1016, 1117, 16, 1004, 1008, 10119, 15374,
+          4602, 1016, 1225, 11845, 18
+        ]
+      ],
+      [
+        "And this is My covenant with them when I take away their sins.\u201d",
+        [1004, 1029, 1009, 1032, 15083, 1013, 1074, 1049, 51, 1208, 1191, 1043, 14522, 18, 530]
+      ],
+      [
+        "The crowd replied, \u201cWe have heard from the Law that the Christ will remain forever. So how can You say that the Son of Man must be lifted up? Who is this Son of Man?\u201d",
+        [
+          1002, 3312, 2886, 16, 529, 1063, 1037, 1663, 1019, 1002, 1381, 1014, 1002, 3834, 1103,
+          2967, 4097, 18, 1067, 1135, 1070, 1023, 1366, 1014, 1002, 1371, 1003, 1164, 1448, 1028,
+          3202, 1045, 35, 1046, 1009, 1029, 1371, 1003, 1164, 35, 530
+        ]
+      ],
+      [
+        "But King Zedekiah said to Jeremiah, \u201cI am afraid of the Jews who have deserted to the Chaldeans, for the Chaldeans may deliver me into their hands to abuse me.\u201d",
+        [
+          1027, 1338, 26844, 23469, 11221, 1062, 1006, 16532, 16, 529, 51, 1578, 3458, 1003, 1002,
+          4187, 1046, 1037, 11774, 1006, 1002, 14781, 16926, 5968, 16, 1011, 1002, 14781, 16926,
+          5968, 1095, 7122, 1039, 1052, 1043, 1404, 1006, 5911, 1039, 18, 530
+        ]
+      ],
+      [
+        "But the Levites were not counted among the other Israelites, as the LORD had commanded Moses.",
+        [
+          1027, 1002, 10908, 3576, 1026, 1031, 7903, 1432, 1002, 1066, 4617, 3576, 16, 1010, 1002,
+          1941, 1024, 5317, 8958, 18
+        ]
+      ],
+      [
+        "In the house of Israel I have seen a horrible thing: Ephraim practices prostitution there, and Israel is defiled.",
+        [
+          1005, 1002, 1166, 1003, 2962, 51, 1037, 1470, 43, 8208, 1524, 30, 3964, 12498, 4720, 5084,
+          14022, 1051, 16, 1004, 2962, 1009, 12372, 17456, 18
+        ]
+      ],
+      [
+        "Now I commend you for remembering me in everything and for maintaining the traditions, just as I passed them on to you.",
+        [
+          1091, 51, 3018, 2555, 1100, 1023, 1011, 9403, 1039, 1005, 1679, 1004, 1011, 7504, 1002,
+          6449, 16, 1080, 1010, 51, 1985, 1074, 1012, 1006, 1023, 18
+        ]
+      ],
+      [
+        "The waters flowed back and covered the chariots and horsemen\u2014the entire army of Pharaoh that had chased the Israelites into the sea. Not one of them survived.",
+        [
+          1002, 4386, 12236, 1073, 1004, 2145, 1002, 22513, 1021, 1004, 24437, 523, 1002, 1978,
+          1396, 1003, 21095, 1014, 1024, 12309, 1002, 4617, 3576, 1052, 1002, 1718, 18, 1031, 1034,
+          1003, 1074, 4181, 18
+        ]
+      ],
+      [
+        "Behold, I Myself have selected your fellow Levites from the Israelites as a gift to you, dedicated to the LORD to perform the service for the Tent of Meeting.",
+        [
+          26547, 16, 51, 1876, 1037, 2485, 1121, 2513, 10908, 3576, 1019, 1002, 4617, 3576, 1010,
+          43, 4598, 1006, 1023, 16, 3062, 1006, 1002, 1941, 1006, 3691, 1002, 1332, 1011, 1002,
+          8317, 1003, 2122, 18
+        ]
+      ],
+      [
+        "On the sixth day Eliasaph son of Deuel, the leader of the Gadites, drew near.",
+        [
+          1012, 1002, 3375, 1160, 13585, 8337, 1238, 1371, 1003, 1145, 15290, 16, 1002, 2009, 1003,
+          1002, 10727, 22200, 1235, 16, 2887, 1385, 18
+        ]
+      ],
+      [
+        "And the warden put all the prisoners under Joseph\u2019s care, so that he was responsible for all that was done in the prison.",
+        [
+          1004, 1002, 12751, 1410, 1041, 1002, 4901, 1110, 2318, 527, 61, 1735, 16, 1067, 1014,
+          1008, 1007, 2631, 1011, 1041, 1014, 1007, 1595, 1005, 1002, 2833, 18
+        ]
+      ],
+      [
+        "Then Joseph sent for his father Jacob and all his relatives, seventy-five in all.",
+        [
+          1065, 2318, 1747, 1011, 1016, 1275, 5219, 1004, 1041, 1016, 8070, 16, 9926, 17, 1280,
+          1005, 1041, 18
+        ]
+      ],
+      [
+        "He beat back His foes; He put them to everlasting shame.",
+        [
+          1008, 2792, 1073, 1016, 21283, 1021, 31, 1008, 1410, 1074, 1006, 1418, 7529, 2442, 8473,
+          18
+        ]
+      ],
+      [
+        "You are also to keep the Feast of Harvest with the firstfruits of the produce from what you sow in the field. And keep the Feast of Ingathering at the end of the year, when you gather your produce from the field.",
+        [
+          1023, 1030, 1042, 1006, 1568, 1002, 8837, 1003, 10209, 1013, 1002, 1040, 18705, 13669,
+          1021, 1003, 1002, 2971, 1019, 1060, 1023, 1067, 1866, 1005, 1002, 1498, 18, 1004, 1568,
+          1002, 8837, 1003, 12755, 7994, 7005, 1018, 1002, 1209, 1003, 1002, 1101, 16, 1049, 1023,
+          7593, 1121, 2971, 1019, 1002, 1498, 18
+        ]
+      ],
+      [
+        "\u201cI have not troubled Israel,\u201d Elijah replied, \u201cbut you and your father\u2019s house have, for you have forsaken the commandments of the LORD and have followed the Baals.",
+        [
+          529, 51, 1037, 1031, 10593, 2962, 16, 530, 13069, 2886, 16, 529, 1027, 1023, 1004, 1121,
+          1275, 527, 61, 1166, 1037, 16, 1011, 1023, 1037, 1011, 2742, 6526, 1002, 2100, 7169, 1003,
+          1002, 1941, 1004, 1037, 1634, 1002, 7676, 8783, 18
+        ]
+      ],
+      [
+        "So Amnon lay down and feigned illness. When the king came to see him, Amnon said, \u201cPlease let my sister Tamar come and make a couple of cakes in my sight, so that I may eat from her hand.\u201d",
+        [
+          1067, 1578, 7546, 2919, 1097, 1004, 23670, 18231, 6361, 18, 1049, 1002, 1338, 1240, 1006,
+          1162, 1038, 16, 1578, 7546, 1062, 16, 529, 2537, 1298, 1032, 1911, 16220, 1912, 1278,
+          1004, 1197, 43, 2238, 1003, 21625, 1005, 1032, 3362, 16, 1067, 1014, 51, 1095, 3527, 1019,
+          1020, 1198, 18, 530
+        ]
+      ],
+      [
+        "What then shall we say? Shall we continue in sin so that grace may increase?",
+        [
+          1060, 1065, 3624, 1063, 1366, 35, 3624, 1063, 2619, 1005, 7260, 1067, 1014, 3525, 1095,
+          2629, 35
+        ]
+      ],
+      [
+        "You do not even know what will happen tomorrow! What is your life? You are a mist that appears for a little while and then vanishes.",
+        [
+          1023, 1085, 1031, 1136, 1119, 1060, 1103, 3154, 3832, 5, 1060, 1009, 1121, 1172, 35, 1023,
+          1030, 43, 10100, 1014, 2550, 1011, 43, 1216, 1102, 1004, 1065, 24893, 1235, 18
+        ]
+      ],
+      [
+        "The clean and unclean animals, the birds, and everything that crawls along the ground",
+        [
+          1002, 3556, 1004, 3476, 1325, 3182, 16, 1002, 4061, 16, 1004, 1679, 1014, 12535, 1021,
+          1253, 1002, 1604
+        ]
+      ],
+      [
+        "So Joshua did this and delivered them from the hands of the Israelites, and they did not kill the Gibeonites.",
+        [
+          1067, 8128, 1112, 1029, 1004, 4365, 1074, 1019, 1002, 1404, 1003, 1002, 4617, 3576, 16,
+          1004, 1033, 1112, 1031, 2108, 1002, 20031, 3789, 9704, 3576, 18
+        ]
+      ],
+      [
+        "For Christ did not send me to baptize, but to preach the gospel, not with words of wisdom, lest the cross of Christ be emptied of its power.",
+        [
+          1011, 3834, 1112, 1031, 3610, 1039, 1006, 7676, 12882, 3703, 16, 1027, 1006, 24256, 1002,
+          7042, 16, 1031, 1013, 1622, 1003, 8872, 16, 25699, 1002, 1898, 1003, 3834, 1028, 20770,
+          1003, 1055, 1379, 18
+        ]
+      ],
+      [
+        "so that my heart was secretly enticed and my hand threw a kiss from my mouth,",
+        [
+          1067, 1014, 1032, 1546, 1007, 9088, 3378, 3594, 1104, 1004, 1032, 1198, 3717, 43, 2616,
+          1019, 1032, 1683, 16
+        ]
+      ],
+      [
+        "and saw the Lord saying to me, \u2018Hurry! Leave Jerusalem quickly, because the people here will not accept your testimony about Me.\u2019",
+        [
+          1004, 1393, 1002, 1941, 2044, 1006, 1039, 16, 526, 8247, 5, 1687, 5750, 1861, 16, 1144,
+          1002, 1117, 1188, 1103, 1031, 4144, 1121, 9902, 1061, 1039, 18, 527
+        ]
+      ],
+      [
+        "But bring with you also your brothers from the tribe of Levi, the tribe of your father, that they may join you and assist you and your sons before the Tent of the Testimony.",
+        [
+          1027, 2294, 1013, 1023, 1042, 1121, 2434, 1019, 1002, 4923, 1003, 10908, 16, 1002, 4923,
+          1003, 1121, 1275, 16, 1014, 1033, 1095, 2699, 1023, 1004, 5515, 1023, 1004, 1121, 3130,
+          1083, 1002, 8317, 1003, 1002, 9902, 18
+        ]
+      ],
+      [
+        "Now Joseph and all his brothers and all that generation died,",
+        [1091, 2318, 1004, 1041, 1016, 2434, 1004, 1041, 1014, 3251, 1357, 16]
+      ],
+      [
+        "So the king was told, \u201cNathan the prophet is here.\u201d And Nathan went in and bowed facedown before the king.",
+        [
+          1067, 1002, 1338, 1007, 1415, 16, 529, 6156, 1002, 11174, 1009, 1188, 18, 530, 1004, 6156,
+          1259, 1005, 1004, 10495, 3326, 11390, 1083, 1002, 1338, 18
+        ]
+      ],
+      [
+        "the eighteenth to Hanani, his sons, and his brothers\u201412 in all;",
+        [
+          1002, 11971, 1006, 25054, 2496, 16, 1016, 3130, 16, 1004, 1016, 2434, 523, 1266, 1005,
+          1041, 31
+        ]
+      ],
+      [
+        "Each of us should please his neighbor for his good, to build him up.",
+        [
+          1175, 1003, 1155, 1329, 2537, 1016, 10435, 1011, 1016, 1210, 16, 1006, 2863, 1038, 1045,
+          18
+        ]
+      ],
+      [
+        "Therefore this is what the Lord GOD says: The slain you have laid within this city are the meat, and the city is the pot; but I will remove you from it.",
+        [
+          2574, 1029, 1009, 1060, 1002, 1941, 1649, 1764, 30, 1002, 18674, 1023, 1037, 3207, 1312,
+          1029, 1109, 1030, 1002, 5246, 16, 1004, 1002, 1109, 1009, 1002, 7968, 31, 1027, 51, 1103,
+          5372, 1023, 1019, 1015, 18
+        ]
+      ],
+      [
+        "After three months we set sail in an Alexandrian ship that had wintered in the island. It had the Twin Brothers as a figurehead.",
+        [
+          1050, 1099, 1712, 1063, 1281, 8504, 1005, 1025, 9303, 1084, 1917, 1014, 1024, 2473, 1104,
+          1005, 1002, 1485, 18, 1015, 1024, 1002, 4525, 2434, 1010, 43, 2281, 3980, 18
+        ]
+      ],
+      [
+        "because the manslayer must remain in his city of refuge until the death of the high priest. Only after the death of the high priest may he return to the land he owns.",
+        [
+          1144, 1002, 15048, 23320, 1448, 2967, 1005, 1016, 1109, 1003, 8283, 1133, 1002, 1337,
+          1003, 1002, 1158, 4017, 18, 1075, 1050, 1002, 1337, 1003, 1002, 1158, 4017, 1095, 1008,
+          1715, 1006, 1002, 1461, 1008, 7623, 18
+        ]
+      ],
+      [
+        "His daughter was Sheerah, who built Lower and Upper Beth-horon, as well as Uzzen-sheerah.",
+        [
+          1016, 1690, 1007, 10597, 3436, 16, 1046, 1334, 1902, 1004, 2362, 6020, 17, 6576, 3954, 16,
+          1010, 1098, 1010, 63, 12219, 1374, 17, 10597, 3436, 18
+        ]
+      ],
+      [
+        "We have sinned like our fathers; we have done wrong and acted wickedly.",
+        [
+          1063, 1037, 25409, 1104, 1072, 1262, 10403, 31, 1063, 1037, 1595, 2314, 1004, 5057, 9439,
+          1141, 18
+        ]
+      ],
+      [
+        "Tell him that this is what the LORD says: \u2018Have you not murdered a man and seized his land?\u2019 Then tell him that this is also what the LORD says: \u2018In the place where the dogs licked up the blood of Naboth, there also the dogs will lick up your blood\u2014yes, yours!\u2019\u201d",
+        [
+          1431, 1038, 1014, 1029, 1009, 1060, 1002, 1941, 1764, 30, 526, 1037, 1023, 1031, 6135, 43,
+          1164, 1004, 7249, 1016, 1461, 35, 527, 1065, 1431, 1038, 1014, 1029, 1009, 1042, 1060,
+          1002, 1941, 1764, 30, 526, 1005, 1002, 1179, 1079, 1002, 5083, 10187, 1045, 1002, 1674,
+          1003, 5589, 17390, 1238, 16, 1051, 1042, 1002, 5083, 1103, 14391, 1045, 1121, 1674, 523,
+          1754, 16, 5743, 5, 527, 530
+        ]
+      ],
+      [
+        "Pray in the Spirit at all times, with every kind of prayer and petition. To this end, stay alert with all perseverance in your prayers for all the saints.",
+        [
+          10845, 1005, 1002, 3388, 1018, 1041, 1341, 16, 1013, 1302, 1791, 1003, 6089, 1004, 8970,
+          18, 1006, 1029, 1209, 16, 2000, 8505, 1013, 1041, 1572, 2372, 21004, 1005, 1121, 11589,
+          1011, 1041, 1002, 5592, 18
+        ]
+      ],
+      [
+        "always giving thanks to God the Father for everything in the name of our Lord Jesus Christ.",
+        [
+          1473, 2234, 3289, 1006, 1649, 1002, 1275, 1011, 1679, 1005, 1002, 1177, 1003, 1262, 1941,
+          3447, 3834, 18
+        ]
+      ],
+      [
+        "Go! I am sending you out like lambs among wolves.",
+        [1181, 5, 51, 1578, 5022, 1023, 1047, 1072, 11565, 1021, 1432, 7594, 18]
+      ],
+      [
+        "And he said to Gehazi his servant, \u201cCall the Shunammite woman.\u201d And when he had called her, she stood before him,",
+        [
+          1004, 1008, 1062, 1006, 15222, 2276, 4837, 1016, 6953, 16, 529, 1661, 1002, 17460, 12135,
+          22425, 1456, 18, 530, 1004, 1049, 1008, 1024, 1176, 1020, 16, 1022, 1774, 1083, 1038, 16
+        ]
+      ],
+      [
+        "And when many troubles and afflictions have come upon them, this song will testify against them, because it will not be forgotten from the lips of their descendants. For I know their inclination, even before I bring them into the land that I swore to give them.\u201d",
+        [
+          1004, 1049, 1122, 12466, 1004, 20364, 28307, 7502, 1037, 1278, 1594, 1074, 16, 1029, 1305,
+          1103, 18925, 1120, 1074, 16, 1144, 1015, 1103, 1031, 1028, 5410, 1019, 1002, 1976, 1003,
+          1043, 7487, 18, 1011, 51, 1119, 1043, 20976, 16, 1136, 1083, 51, 2294, 1074, 1052, 1002,
+          1461, 1014, 51, 11866, 1006, 1513, 1074, 18, 530
+        ]
+      ],
+      [
+        "Because of this, some of the Pharisees said, \u201cThis man is not from God, for He does not keep the Sabbath.\u201d But others said, \u201cHow can a sinful man perform such signs?\u201d And there was division among them.",
+        [
+          1144, 1003, 1029, 16, 1076, 1003, 1002, 5893, 22067, 9291, 1062, 16, 529, 1029, 1164,
+          1009, 1031, 1019, 1649, 16, 1011, 1008, 1521, 1031, 1568, 1002, 18552, 18, 530, 1027,
+          1506, 1062, 16, 529, 1135, 1070, 43, 7260, 2999, 1164, 3691, 1113, 4757, 35, 530, 1004,
+          1051, 1007, 1413, 1432, 1074, 18
+        ]
+      ],
+      [
+        "The Levites: the descendants of Jeshua (through Kadmiel, through the line of Hodevah), 74.",
+        [
+          1002, 10908, 3576, 30, 1002, 7487, 1003, 14339, 13241, 1056, 12, 1089, 9562, 21123, 8263,
+          16, 1089, 1002, 1246, 1003, 6576, 23850, 3436, 13, 16, 5362, 18
+        ]
+      ],
+      [
+        "And we will bring the firstborn of our sons and our livestock, as it is written in the Law, and will bring the firstborn of our herds and flocks to the house of our God, to the priests who minister in the house of our God.",
+        [
+          1004, 1063, 1103, 2294, 1002, 1040, 9286, 1003, 1262, 3130, 1004, 1262, 10474, 16, 1010,
+          1015, 1009, 1523, 1005, 1002, 1381, 16, 1004, 1103, 2294, 1002, 1040, 9286, 1003, 1262,
+          27828, 1004, 18317, 1021, 1006, 1002, 1166, 1003, 1262, 1649, 16, 1006, 1002, 7662, 1046,
+          1710, 1005, 1002, 1166, 1003, 1262, 1649, 18
+        ]
+      ],
+      [
+        "But I tell you the truth, it is for your benefit that I am going away. Unless I go away, the Advocate will not come to you; but if I go, I will send Him to you.",
+        [
+          1027, 51, 1431, 1023, 1002, 2612, 16, 1015, 1009, 1011, 1121, 4776, 1014, 51, 1578, 1189,
+          1191, 18, 3989, 51, 1181, 1191, 16, 1002, 7181, 1103, 1031, 1278, 1006, 1023, 31, 1027,
+          1071, 51, 1181, 16, 51, 1103, 3610, 1038, 1006, 1023, 18
+        ]
+      ],
+      [
+        "Then the Lord awoke as from sleep, like a mighty warrior overcome by wine.",
+        [1065, 1002, 1941, 18185, 1010, 1019, 2643, 16, 1072, 43, 9484, 5756, 8468, 1017, 3517, 18]
+      ],
+      [
+        "I pursued my enemies and overtook them; I did not turn back until they were consumed.",
+        [
+          51, 8511, 1032, 5722, 1004, 27926, 1074, 31, 51, 1112, 1031, 1741, 1073, 1133, 1033, 1026,
+          9208, 18
+        ]
+      ],
+      [
+        "And he will answer, \u2018I tell you, I do not know where you are from. Depart from me, all you evildoers.\u2019",
+        [
+          1004, 1008, 1103, 2443, 16, 526, 51, 1431, 1023, 16, 51, 1085, 1031, 1119, 1079, 1023,
+          1030, 1019, 18, 17286, 1019, 1039, 16, 1041, 1023, 3769, 2533, 1551, 18, 527
+        ]
+      ],
+      [
+        "Solomon\u2019s provisions for a single day were thirty cors of fine flour, sixty cors of meal,",
+        [
+          8174, 527, 61, 7916, 1011, 43, 1315, 1160, 1026, 3234, 1528, 1875, 1003, 1992, 12730, 16,
+          7448, 1528, 1875, 1003, 6960, 16
+        ]
+      ],
+      [
+        "By the sins of their mouths and the words of their lips, let them be trapped in their pride, in the curses and lies they utter.",
+        [
+          1017, 1002, 14522, 1003, 1043, 14082, 1004, 1002, 1622, 1003, 1043, 1976, 16, 1298, 1074,
+          1028, 6573, 1005, 1043, 5626, 16, 1005, 1002, 22903, 1004, 2664, 1033, 13401, 18
+        ]
+      ],
+      [
+        "But he answered his father, \u2018Look, all these years I have served you and never disobeyed a commandment of yours. Yet you never gave me even a young goat so I could celebrate with my friends.",
+        [
+          1027, 1008, 3666, 1016, 1275, 16, 526, 1304, 16, 1041, 1128, 1092, 51, 1037, 1372, 1023,
+          1004, 1202, 3493, 5505, 18188, 1104, 43, 2100, 2678, 1003, 5743, 18, 1670, 1023, 1202,
+          1441, 1039, 1136, 43, 1408, 12561, 1067, 51, 1077, 7445, 1013, 1032, 1820, 18
+        ]
+      ],
+      [
+        "But Stephen, full of the Holy Spirit, looked intently into heaven and saw the glory of God and Jesus standing at the right hand of God.",
+        [
+          1027, 3465, 16, 1446, 1003, 1002, 3157, 3388, 16, 1252, 15176, 1052, 5020, 1004, 1393,
+          1002, 7300, 1003, 1649, 1004, 3447, 2067, 1018, 1002, 1163, 1198, 1003, 1649, 18
+        ]
+      ],
+      [
+        "And as people journeyed eastward, they found a plain in the land of Shinar and settled there.",
+        [
+          1004, 1010, 1117, 3996, 1104, 16324, 16, 1033, 1185, 43, 4816, 1005, 1002, 1461, 1003,
+          11283, 1912, 1004, 2882, 1051, 18
+        ]
+      ],
+      [
+        "Then Saul said to his servants, \u201cFind me a woman who is a medium, so I can go and consult her.\u201d \u201cThere is a medium at Endor,\u201d his servants replied.",
+        [
+          1065, 15903, 1062, 1006, 1016, 7864, 16, 529, 1430, 1039, 43, 1456, 1046, 1009, 43, 4402,
+          16, 1067, 51, 1070, 1181, 1004, 22369, 1020, 18, 530, 529, 1051, 1009, 43, 4402, 1018,
+          1209, 1959, 16, 530, 1016, 7864, 2886, 18
+        ]
+      ],
+      [
+        "Come now, let us make a covenant, you and I, and let it serve as a witness between you and me.\u201d",
+        [
+          1278, 1091, 16, 1298, 1155, 1197, 43, 15083, 16, 1023, 1004, 51, 16, 1004, 1298, 1015,
+          2716, 1010, 43, 6415, 1096, 1023, 1004, 1039, 18, 530
+        ]
+      ],
+      [
+        "Then I Myself will gather the remnant of My flock from all the lands to which I have banished them, and I will return them to their pasture, where they will be fruitful and multiply.",
+        [
+          1065, 51, 1876, 1103, 7593, 1002, 18620, 1003, 1032, 18317, 1019, 1041, 1002, 3921, 1006,
+          1035, 51, 1037, 20325, 1074, 16, 1004, 51, 1103, 1715, 1074, 1006, 1043, 19793, 16, 1079,
+          1033, 1103, 1028, 4915, 2999, 1004, 3806, 21092, 18
+        ]
+      ],
+      [
+        "The singers: the descendants of Asaph, 148.",
+        [1002, 7459, 30, 1002, 7487, 1003, 16312, 7464, 16, 15465, 18]
+      ],
+      [
+        "Certainly not! In that case, how could God judge the world?",
+        [4127, 1031, 5, 1005, 1014, 1559, 16, 1135, 1077, 1649, 2654, 1002, 1094, 35]
+      ],
+      [
+        "the Jashubite clan from Jashub, and the Shimronite clan from Shimron.",
+        [
+          1002, 13861, 13241, 15319, 1069, 5344, 1019, 13861, 13241, 1503, 16, 1004, 1002, 10901,
+          1219, 3954, 3227, 5344, 1019, 10901, 1219, 3954, 18
+        ]
+      ],
+      [
+        "Now the law commands the sons of Levi who become priests to collect a tenth from the people\u2014that is, from their brothers\u2014though they too are descended from Abraham.",
+        [
+          1091, 1002, 1381, 9960, 1002, 3130, 1003, 10908, 1046, 1474, 7662, 1006, 7151, 43, 6897,
+          1019, 1002, 1117, 523, 1014, 1009, 16, 1019, 1043, 2434, 523, 1301, 1033, 1211, 1030,
+          8293, 1019, 7187, 18
+        ]
+      ],
+      [
+        "As for the rest of the acts of Jehoiakim, the abominations he committed, and all that was found against him, they are indeed written in the Book of the Kings of Israel and Judah. And his son Jehoiachin reigned in his place.",
+        [
+          1010, 1011, 1002, 1723, 1003, 1002, 3496, 1003, 14339, 5812, 1407, 20144, 16, 1002, 10119,
+          19942, 8329, 1021, 1008, 4468, 16, 1004, 1041, 1014, 1007, 1185, 1120, 1038, 16, 1033,
+          1030, 4268, 1523, 1005, 1002, 1344, 1003, 1002, 4471, 1003, 2962, 1004, 22028, 18, 1004,
+          1016, 1371, 14339, 5812, 19475, 9612, 20242, 1005, 1016, 1179, 18
+        ]
+      ],
+      [
+        "How is it then that each of us hears them in his own native language?",
+        [
+          1135, 1009, 1015, 1065, 1014, 1175, 1003, 1155, 14000, 1074, 1005, 1016, 1225, 2134, 1659,
+          35
+        ]
+      ],
+      [
+        "When you cry out, let your companies of idols deliver you! Yet the wind will carry off all of them, a breath will take them away. But he who seeks refuge in Me will inherit the land and possess My holy mountain.\u201d",
+        [
+          1049, 1023, 4396, 1047, 16, 1298, 1121, 2322, 1003, 23444, 7122, 1023, 5, 1670, 1002,
+          2618, 1103, 3293, 1131, 1041, 1003, 1074, 16, 43, 2058, 1103, 1208, 1074, 1191, 18, 1027,
+          1008, 1046, 10020, 8283, 1005, 1039, 1103, 21496, 1002, 1461, 1004, 9301, 1032, 3157,
+          2143, 18, 530
+        ]
+      ],
+      [
+        "His sons are far from safety, crushed in court without a defender.",
+        [1016, 3130, 1030, 1527, 1019, 2814, 16, 9566, 1005, 1463, 1308, 43, 7297, 18]
+      ],
+      ["But God raised Him from the dead,", [1027, 1649, 1998, 1038, 1019, 1002, 1763, 16]],
+      [
+        "Wait patiently for the LORD; be strong and courageous. Wait patiently for the LORD!",
+        [
+          2530, 18086, 1011, 1002, 1941, 31, 1028, 1850, 1004, 25109, 18, 2530, 18086, 1011, 1002,
+          1941, 5
+        ]
+      ],
+      [
+        "You must carefully follow every commandment I am giving you today, so that you may live and multiply, and enter and possess the land that the LORD swore to give your fathers.",
+        [
+          1023, 1448, 4368, 2588, 1302, 2100, 2678, 51, 1578, 2234, 1023, 1657, 16, 1067, 1014,
+          1023, 1095, 1450, 1004, 3806, 21092, 16, 1004, 3613, 1004, 9301, 1002, 1461, 1014, 1002,
+          1941, 11866, 1006, 1513, 1121, 10403, 18
+        ]
+      ],
+      [
+        "But the officer on whose arm the king leaned answered the man of God, \u201cLook, even if the LORD were to make windows in heaven, could this really happen?\u201d \u201cYou will see it with your own eyes,\u201d replied Elisha, \u201cbut you will not eat any of it.\u201d",
+        [
+          1027, 1002, 1967, 1012, 2011, 1855, 1002, 1338, 3022, 3666, 1002, 1164, 1003, 1649, 16,
+          529, 1304, 16, 1136, 1071, 1002, 1941, 1026, 1006, 1197, 2651, 1005, 5020, 16, 1077, 1029,
+          1434, 3154, 35, 530, 529, 1023, 1103, 1162, 1015, 1013, 1121, 1225, 1165, 16, 530, 2886,
+          11011, 6383, 16, 529, 1027, 1023, 1103, 1031, 3527, 1157, 1003, 1015, 18, 530
+        ]
+      ],
+      [
+        "So He replied, \u201cGo back and report to John what you have seen and heard: The blind receive sight, the lame walk, the lepers are cleansed, the deaf hear, the dead are raised, and the good news is preached to the poor.",
+        [
+          1067, 1008, 2886, 16, 529, 1181, 1073, 1004, 2195, 1006, 1204, 1060, 1023, 1037, 1470,
+          1004, 1663, 30, 1002, 5403, 3380, 3362, 16, 1002, 19348, 2334, 16, 1002, 2399, 6353, 1030,
+          3556, 5930, 16, 1002, 11425, 1969, 16, 1002, 1763, 1030, 1998, 16, 1004, 1002, 1210, 1745,
+          1009, 20497, 1006, 1002, 2538, 18
+        ]
+      ],
+      [
+        "Then all the Midianites, Amalekites, and other people of the east gathered together, crossed over the Jordan, and camped in the Valley of Jezreel.",
+        [
+          1065, 1041, 1002, 21271, 6094, 3576, 16, 24939, 1577, 22621, 1235, 16, 1004, 1066, 1117,
+          1003, 1002, 1270, 4941, 1368, 16, 3631, 1064, 1002, 4213, 16, 1004, 26083, 1005, 1002,
+          2034, 1003, 14339, 1486, 8916, 1146, 18
+        ]
+      ],
+      [
+        "You have tried my heart; You have visited me in the night. You have tested me and found no evil; I have resolved not to sin with my mouth.",
+        [
+          1023, 1037, 1705, 1032, 1546, 31, 1023, 1037, 3722, 1039, 1005, 1002, 1311, 18, 1023,
+          1037, 6724, 1039, 1004, 1185, 1059, 3769, 31, 51, 1037, 9401, 1031, 1006, 7260, 1013,
+          1032, 1683, 18
+        ]
+      ],
+      [
+        "But Jesus, knowing the thoughts of their hearts, had a little child stand beside Him.",
+        [
+          1027, 3447, 16, 3215, 1002, 3307, 1003, 1043, 7078, 16, 1024, 43, 1216, 1781, 2239, 2881,
+          1038, 18
+        ]
+      ],
+      [
+        "You will drink it and drain it; you will dash it to pieces, and tear your breasts. For I have spoken,\u2019 declares the Lord GOD.",
+        [
+          1023, 1103, 3398, 1015, 1004, 11481, 1015, 31, 1023, 1103, 10460, 1015, 1006, 3115, 16,
+          1004, 6703, 1121, 11688, 18, 1011, 51, 1037, 4293, 16, 527, 17812, 1002, 1941, 1649, 18
+        ]
+      ],
+      [
+        "Everyone who crosses over to those counted must pay a half shekel, according to the sanctuary shekel, which weighs twenty gerahs. This half shekel is an offering to the LORD.",
+        [
+          2077, 1046, 6827, 1064, 1006, 1222, 7903, 1448, 2483, 43, 1437, 1022, 10711, 16, 1435,
+          1006, 1002, 7499, 1022, 10711, 16, 1035, 20100, 2180, 15222, 9410, 1021, 18, 1029, 1437,
+          1022, 10711, 1009, 1025, 4384, 1006, 1002, 1941, 18
+        ]
+      ],
+      [
+        "A song of ascents. Blessed are all who fear the LORD, who walk in His ways!",
+        [
+          43, 1305, 1003, 15360, 1021, 18, 9196, 1030, 1041, 1046, 2577, 1002, 1941, 16, 1046, 2334,
+          1005, 1016, 2977, 5
+        ]
+      ],
+      [
+        "And the disciples were filled with joy and with the Holy Spirit.",
+        [1004, 1002, 16108, 1026, 2567, 1013, 5575, 1004, 1013, 1002, 3157, 3388, 18]
+      ],
+      [
+        "that he should live on forever and not see decay.",
+        [1014, 1008, 1329, 1450, 1012, 4097, 1004, 1031, 1162, 12127, 18]
+      ],
+      [
+        "This is what the LORD says: \u201cA voice is heard in Ramah, mourning and great weeping, Rachel weeping for her children and refusing to be comforted, because they are no more.\u201d",
+        [
+          1029, 1009, 1060, 1002, 1941, 1764, 30, 529, 43, 1382, 1009, 1663, 1005, 13121, 1238, 16,
+          15242, 1004, 1313, 18756, 16, 4592, 18756, 1011, 1020, 1342, 1004, 10199, 1006, 1028,
+          6222, 1104, 16, 1144, 1033, 1030, 1059, 1068, 18, 530
+        ]
+      ],
+      [
+        "Dibon goes up to its temple to weep at its high places. Moab wails over Nebo, as well as over Medeba. Every head is shaved, every beard is cut off.",
+        [
+          3493, 10741, 2638, 1045, 1006, 1055, 2385, 1006, 26880, 1018, 1055, 1158, 2188, 18, 8593,
+          6881, 22707, 3883, 1064, 10271, 4098, 16, 1010, 1098, 1010, 1064, 18966, 14884, 1056, 18,
+          1302, 1138, 1009, 19671, 16, 1302, 9160, 1009, 2019, 1131, 18
+        ]
+      ],
+      [
+        "and the LORD said to him, \u201cGo down and warn the people not to break through to see the LORD, lest many of them perish.",
+        [
+          1004, 1002, 1941, 1062, 1006, 1038, 16, 529, 1181, 1097, 1004, 10588, 1002, 1117, 1031,
+          1006, 2344, 1089, 1006, 1162, 1002, 1941, 16, 25699, 1122, 1003, 1074, 1572, 3515, 18
+        ]
+      ],
+      [
+        "It shall not be this way among you. Instead, whoever wants to become great among you must be your servant,",
+        [
+          1015, 3624, 1031, 1028, 1029, 1132, 1432, 1023, 18, 1618, 16, 8450, 3128, 1006, 1474,
+          1313, 1432, 1023, 1448, 1028, 1121, 6953, 16
+        ]
+      ],
+      [
+        "For your husband is your Maker\u2014the LORD of Hosts is His name\u2014the Holy One of Israel is your Redeemer; He is called the God of all the earth.",
+        [
+          1011, 1121, 2135, 1009, 1121, 8344, 523, 1002, 1941, 1003, 5190, 1009, 1016, 1177, 523,
+          1002, 3157, 1034, 1003, 2962, 1009, 1121, 1423, 20570, 1127, 31, 1008, 1009, 1176, 1002,
+          1649, 1003, 1041, 1002, 2017, 18
+        ]
+      ],
+      [
+        "to Abraham\u2019s possession in the presence of all the Hittites who had come to the gate of his city.",
+        [
+          1006, 7187, 527, 61, 5670, 1005, 1002, 2745, 1003, 1041, 1002, 1724, 22102, 1021, 1046,
+          1024, 1278, 1006, 1002, 3802, 1003, 1016, 1109, 18
+        ]
+      ],
+      [
+        "But now, behold, Adonijah has become king, and you, my lord the king, do not know it.",
+        [
+          1027, 1091, 16, 26547, 16, 3754, 9704, 17884, 1044, 1474, 1338, 16, 1004, 1023, 16, 1032,
+          1941, 1002, 1338, 16, 1085, 1031, 1119, 1015, 18
+        ]
+      ],
+      [
+        "They carried out what Your hand and will had decided beforehand would happen.",
+        [1033, 2350, 1047, 1060, 1121, 1198, 1004, 1103, 1024, 1793, 24834, 1058, 3154, 18]
+      ],
+      [
+        "And let them deliver it into the hands of the supervisors of those doing the work on the house of the LORD, who in turn are to give it to the workmen repairing the damages to the house of the LORD\u2014",
+        [
+          1004, 1298, 1074, 7122, 1015, 1052, 1002, 1404, 1003, 1002, 21571, 1003, 1222, 1731, 1002,
+          1153, 1012, 1002, 1166, 1003, 1002, 1941, 16, 1046, 1005, 1741, 1030, 1006, 1513, 1015,
+          1006, 1002, 1153, 2555, 25302, 1002, 11400, 1006, 1002, 1166, 1003, 1002, 1941, 523
+        ]
+      ],
+      [
+        "They are crushed and beaten down; the helpless fall prey to his strength.",
+        [1033, 1030, 9566, 1004, 6860, 1097, 31, 1002, 12352, 1997, 7342, 1006, 1016, 3003, 18]
+      ],
+      [
+        "No Anakim were left in the land of the Israelites; only in Gaza, Gath, and Ashdod did any survive.",
+        [
+          1059, 8623, 20144, 1026, 1193, 1005, 1002, 1461, 1003, 1002, 4617, 3576, 31, 1075, 1005,
+          13480, 16, 10727, 1711, 16, 1004, 5689, 2533, 1100, 1112, 1157, 4794, 18
+        ]
+      ],
+      [
+        "And Jehoiakim rested with his fathers, and his son Jehoiachin reigned in his place.",
+        [
+          1004, 14339, 5812, 1407, 20144, 7620, 1013, 1016, 10403, 16, 1004, 1016, 1371, 14339,
+          5812, 19475, 9612, 20242, 1005, 1016, 1179, 18
+        ]
+      ],
+      [
+        "and also Maaseiah, Shemaiah, Eleazar, Uzzi, Jehohanan, Malchijah, Elam, and Ezer. Then the choirs sang out under the direction of Jezrahiah.",
+        [
+          1004, 1042, 4009, 10028, 11221, 16, 1022, 1869, 11221, 16, 2455, 4249, 8063, 16, 63,
+          12799, 16, 14339, 5812, 14794, 1084, 16, 14457, 4434, 17884, 16, 2455, 2292, 16, 1004, 47,
+          5296, 18, 1065, 1002, 23749, 5375, 1047, 1110, 1002, 2263, 1003, 14339, 1486, 9410, 11221,
+          18
+        ]
+      ],
+      [
+        "along with all the cities and villages set apart for the descendants of Ephraim within the inheritance of Manasseh.",
+        [
+          1253, 1013, 1041, 1002, 2661, 1004, 3737, 1281, 3243, 1011, 1002, 7487, 1003, 3964, 12498,
+          4720, 1312, 1002, 11845, 1003, 23957, 10399, 1238, 18
+        ]
+      ],
+      [
+        "Though my father and mother forsake me, the LORD will receive me.",
+        [1301, 1032, 1275, 1004, 1394, 1011, 2742, 2495, 1039, 16, 1002, 1941, 1103, 3380, 1039, 18]
+      ],
+      [
+        "And the gospel must first be proclaimed to all the nations.",
+        [1004, 1002, 7042, 1448, 1040, 1028, 9122, 1006, 1041, 1002, 2747, 18]
+      ],
+      [
+        "Like ravenous dogs, they are never satisfied. They are shepherds with no discernment; they all turn to their own way, each one seeking his own gain:",
+        [
+          1072, 9006, 2566, 5083, 16, 1033, 1030, 1202, 7516, 18, 1033, 1030, 10139, 1021, 1013,
+          1059, 4866, 10801, 2678, 31, 1033, 1041, 1741, 1006, 1043, 1225, 1132, 16, 1175, 1034,
+          5230, 1016, 1225, 4120, 30
+        ]
+      ],
+      [
+        "The son of Jediael: Bilhan. The sons of Bilhan: Jeush, Benjamin, Ehud, Chenaanah, Zethan, Tarshish, and Ahishahar.",
+        [
+          1002, 1371, 1003, 26279, 20153, 30, 11176, 1146, 3825, 18, 1002, 3130, 1003, 11176, 1146,
+          3825, 30, 14339, 19674, 16, 5431, 16, 14507, 5790, 16, 7808, 13640, 3436, 16, 26844,
+          20610, 16, 15991, 5188, 3101, 16, 1004, 5295, 23038, 7173, 18
+        ]
+      ],
+      [
+        "Paul looked directly at the Sanhedrin and said, \u201cBrothers, I have conducted myself before God in all good conscience to this day.\u201d",
+        [
+          1709, 1252, 2501, 1018, 1002, 1630, 8078, 5663, 1004, 1062, 16, 529, 2434, 16, 51, 1037,
+          3152, 1876, 1083, 1649, 1005, 1041, 1210, 12460, 1006, 1029, 1160, 18, 530
+        ]
+      ],
+      [
+        "I will root out the Asherah poles from your midst and demolish your cities.",
+        [
+          51, 1103, 6123, 1047, 1002, 16249, 3436, 9573, 1019, 1121, 11936, 1004, 8709, 12608, 1121,
+          2661, 18
+        ]
+      ],
+      [
+        "Yet on the seventh day some of the people went out to gather, but they did not find anything.",
+        [
+          1670, 1012, 1002, 4072, 1160, 1076, 1003, 1002, 1117, 1259, 1047, 1006, 7593, 16, 1027,
+          1033, 1112, 1031, 1430, 1511, 18
+        ]
+      ],
+      [
+        "His winnowing fork is in His hand to clear His threshing floor and to gather His wheat into the barn; but He will burn up the chaff with unquenchable fire.\u201d",
+        [
+          1016, 1669, 18785, 1081, 8298, 1009, 1005, 1016, 1198, 1006, 2160, 1016, 15221, 20904,
+          1081, 1729, 1004, 1006, 7593, 1016, 9506, 1052, 1002, 7665, 31, 1027, 1008, 1103, 5408,
+          1045, 1002, 14781, 3252, 1013, 3901, 3232, 11686, 2091, 1549, 18, 530
+        ]
+      ],
+      [
+        "And after he had become the father of Lamech, Methuselah lived 782 years and had other sons and daughters.",
+        [
+          1004, 1050, 1008, 1024, 1474, 1002, 1275, 1003, 19348, 1824, 16, 1783, 8831, 9587, 1238,
+          1979, 5281, 1481, 1092, 1004, 1024, 1066, 3130, 1004, 4733, 18
+        ]
+      ],
+      [
+        "Judas (not Iscariot) asked Him, \u201cLord, why are You going to reveal Yourself to us and not to the world?\u201d",
+        [
+          24332, 12, 1031, 1009, 9016, 24191, 13, 1362, 1038, 16, 529, 1941, 16, 1345, 1030, 1023,
+          1189, 1006, 6493, 3432, 1006, 1155, 1004, 1031, 1006, 1002, 1094, 35, 530
+        ]
+      ],
+      [
+        "There are those who turn justice into wormwood and cast righteousness to the ground.",
+        [
+          1051, 1030, 1222, 1046, 1741, 2431, 1052, 14491, 2708, 1004, 2465, 18562, 1797, 1006,
+          1002, 1604, 18
+        ]
+      ],
+      [
+        "Will the workers of iniquity never learn? They devour my people like bread; they refuse to call upon God.",
+        [
+          1103, 1002, 2673, 1003, 1005, 17521, 17524, 1202, 3559, 35, 1033, 15481, 7168, 1032, 1117,
+          1072, 6858, 31, 1033, 9220, 1006, 1661, 1594, 1649, 18
+        ]
+      ],
+      [
+        "When Jehu went out to the servants of his master, they asked, \u201cIs everything all right? Why did this madman come to you?\u201d \u201cYou know his kind and their babble,\u201d he replied.",
+        [
+          1049, 14339, 5985, 1259, 1047, 1006, 1002, 7864, 1003, 1016, 2046, 16, 1033, 1362, 16,
+          529, 1009, 1679, 1041, 1163, 35, 1345, 1112, 1029, 27447, 1278, 1006, 1023, 35, 530, 529,
+          1023, 1119, 1016, 1791, 1004, 1043, 7676, 10368, 16, 530, 1008, 2886, 18
+        ]
+      ],
+      [
+        "Can both fresh water and salt water flow from the same spring?",
+        [1070, 1125, 3846, 1306, 1004, 4480, 1306, 3840, 1019, 1002, 1174, 2506, 35]
+      ],
+      [
+        "He took his life in his hands when he struck down the Philistine, and the LORD worked a great salvation for all Israel. You saw it and rejoiced, so why would you sin against innocent blood by killing David for no reason?\u201d",
+        [
+          1008, 1171, 1016, 1172, 1005, 1016, 1404, 1049, 1008, 3936, 1097, 1002, 5322, 1929, 2176,
+          16, 1004, 1002, 1941, 1505, 43, 1313, 11617, 1011, 1041, 2962, 18, 1023, 1393, 1015, 1004,
+          1134, 4564, 5616, 1100, 16, 1067, 1345, 1058, 1023, 7260, 1120, 6042, 1674, 1017, 3294,
+          1591, 1011, 1059, 2120, 35, 530
+        ]
+      ],
+      [
+        "To You, O LORD, I call, for fire has consumed the open pastures and flames have scorched all the trees of the field.",
+        [
+          1006, 1023, 16, 57, 1941, 16, 51, 1661, 16, 1011, 1549, 1044, 9208, 1002, 1336, 23819,
+          1004, 6317, 1037, 7046, 1959, 6696, 1041, 1002, 2634, 1003, 1002, 1498, 18
+        ]
+      ],
+      [
+        "The next day the people got up early, built an altar there, and presented burnt offerings and peace offerings.",
+        [
+          1002, 1285, 1160, 1002, 1117, 1294, 1045, 1226, 16, 1334, 1025, 8222, 1051, 16, 1004,
+          2597, 10066, 13933, 1004, 2527, 13933, 18
+        ]
+      ],
+      [
+        "At first His disciples did not understand these things, but after Jesus was glorified they remembered what had been done to Him, and they realized that these very things had also been written about Him.",
+        [
+          1018, 1040, 1016, 16108, 1112, 1031, 2311, 1128, 1483, 16, 1027, 1050, 3447, 1007, 49,
+          9632, 6816, 1033, 3628, 1060, 1024, 1048, 1595, 1006, 1038, 16, 1004, 1033, 2657, 1014,
+          1128, 1206, 1483, 1024, 1042, 1048, 1523, 1061, 1038, 18
+        ]
+      ],
+      [
+        "because of all the evil the children of Israel and of Judah have done to provoke Me to anger\u2014they, their kings, their officials, their priests and prophets, the men of Judah, and the residents of Jerusalem.",
+        [
+          1144, 1003, 1041, 1002, 3769, 1002, 1342, 1003, 2962, 1004, 1003, 22028, 1037, 1595, 1006,
+          26901, 1039, 1006, 3969, 523, 1033, 16, 1043, 4471, 16, 1043, 3590, 16, 1043, 7662, 1004,
+          22178, 16, 1002, 1279, 1003, 22028, 16, 1004, 1002, 2907, 1003, 5750, 18
+        ]
+      ],
+      [
+        "Do not forget the covenant I have made with you. Do not worship other gods,",
+        [
+          1085, 1031, 4299, 1002, 15083, 51, 1037, 1087, 1013, 1023, 18, 1085, 1031, 6431, 1066,
+          4938, 16
+        ]
+      ],
+      [
+        "You are also to make a table of acacia wood two cubits long, a cubit wide, and a cubit and a half high.",
+        [
+          1023, 1030, 1042, 1006, 1197, 43, 1801, 1003, 23772, 2542, 1054, 20993, 11768, 1152, 16,
+          43, 20993, 3189, 1904, 16, 1004, 43, 20993, 3189, 1004, 43, 1437, 1158, 18
+        ]
+      ],
+      [
+        "And they began to shout, \u201cThis is the voice of a god, not a man!\u201d",
+        [
+          1004, 1033, 1217, 1006, 10251, 16, 529, 1029, 1009, 1002, 1382, 1003, 43, 1649, 16, 1031,
+          43, 1164, 5, 530
+        ]
+      ],
+      [
+        "This happened because of all the sins Baasha and his son Elah had committed and had caused Israel to commit, provoking the LORD, the God of Israel, to anger with their worthless idols.",
+        [
+          1029, 2053, 1144, 1003, 1041, 1002, 14522, 7676, 10829, 1056, 1004, 1016, 1371, 2455,
+          3436, 1024, 4468, 1004, 1024, 2309, 2962, 1006, 9803, 16, 3019, 21782, 1002, 1941, 16,
+          1002, 1649, 1003, 2962, 16, 1006, 3969, 1013, 1043, 21698, 23444, 18
+        ]
+      ],
+      [
+        "Surely no fear of me should terrify you; nor will my hand be heavy upon you.",
+        [
+          6549, 1059, 2577, 1003, 1039, 1329, 25574, 11037, 1023, 31, 3502, 1103, 1032, 1198, 1028,
+          2088, 1594, 1023, 18
+        ]
+      ],
+      [
+        "Wounds and dishonor will befall him, and his reproach will never be wiped away.",
+        [
+          7716, 1004, 8847, 16181, 1105, 1103, 1028, 12982, 1038, 16, 1004, 1016, 15366, 2223, 5782,
+          1103, 1202, 1028, 7348, 1191, 18
+        ]
+      ],
+      [
+        "In the fifteenth year of the reign of Amaziah son of Joash over Judah, Jeroboam son of Jehoash became king of Israel, and he reigned in Samaria forty-one years.",
+        [
+          1005, 1002, 15255, 1101, 1003, 1002, 4859, 1003, 24939, 11877, 1238, 1371, 1003, 7189,
+          10829, 1064, 22028, 16, 14339, 2223, 4098, 2292, 1371, 1003, 14339, 5812, 10829, 1156,
+          1338, 1003, 2962, 16, 1004, 1008, 20242, 1005, 2526, 9986, 4665, 17, 1034, 1092, 18
+        ]
+      ],
+      [
+        "Jesus replied, \u201cIt is also written: \u2018Do not put the Lord your God to the test.\u2019\u201d",
+        [
+          3447, 2886, 16, 529, 1015, 1009, 1042, 1523, 30, 526, 1085, 1031, 1410, 1002, 1941, 1121,
+          1649, 1006, 1002, 2237, 18, 527, 530
+        ]
+      ],
+      [
+        "Our holy and beautiful temple, where our fathers praised You, has been burned with fire, and all that was dear to us lies in ruins.",
+        [
+          1262, 3157, 1004, 2382, 2385, 16, 1079, 1262, 10403, 4874, 1023, 16, 1044, 1048, 4302,
+          1013, 1549, 16, 1004, 1041, 1014, 1007, 5209, 1006, 1155, 2664, 1005, 7441, 18
+        ]
+      ],
+      [
+        "Any bed on which the man with the discharge lies will be unclean, and any furniture on which he sits will be unclean.",
+        [
+          1157, 1799, 1012, 1035, 1002, 1164, 1013, 1002, 10895, 2664, 1103, 1028, 3476, 1325, 16,
+          1004, 1157, 6396, 1012, 1035, 1008, 6725, 1103, 1028, 3476, 1325, 18
+        ]
+      ],
+      [
+        "when He performed His signs in Egypt and His wonders in the fields of Zoan.",
+        [
+          1049, 1008, 1870, 1016, 4757, 1005, 4285, 1004, 1016, 15284, 1005, 1002, 3255, 1003, 68,
+          9447, 1084, 18
+        ]
+      ],
+      [
+        "They set out from Rissah and camped at Kehelathah.",
+        [
+          1033, 1281, 1047, 1019, 14550, 10494, 1238, 1004, 26083, 1018, 16716, 15007, 7994, 3436,
+          18
+        ]
+      ],
+      [
+        "at the voice of the scorner and reviler, because of the enemy, bent on revenge.",
+        [
+          1018, 1002, 1382, 1003, 1002, 7046, 22852, 1105, 1004, 6071, 8469, 1105, 16, 1144, 1003,
+          1002, 3105, 16, 5266, 1012, 6201, 18
+        ]
+      ],
+      [
+        "The poles are to remain in the rings of the ark; they must not be removed.",
+        [
+          1002, 9573, 1030, 1006, 2967, 1005, 1002, 6641, 1003, 1002, 14751, 31, 1033, 1448, 1031,
+          1028, 2724, 18
+        ]
+      ],
+      [
+        "So Gad went and said to David, \u201cDo you choose to endure three years of famine in your land, three months of fleeing the pursuit of your enemies, or three days of plague upon your land? Now then, think it over and decide how I should reply to Him who sent me.\u201d",
+        [
+          1067, 10727, 1100, 1259, 1004, 1062, 1006, 1591, 16, 529, 1085, 1023, 4460, 1006, 17100,
+          1099, 1092, 1003, 14631, 1005, 1121, 1461, 16, 1099, 1712, 1003, 13076, 1002, 7469, 1003,
+          1121, 5722, 16, 1036, 1099, 1426, 1003, 10635, 1594, 1121, 1461, 35, 1091, 1065, 16, 1234,
+          1015, 1064, 1004, 4636, 1135, 51, 1329, 6520, 1006, 1038, 1046, 1747, 1039, 18, 530
+        ]
+      ],
+      [
+        "So please come now and put a curse on this people, because they are too mighty for me. Perhaps I may be able to defeat them and drive them out of the land; for I know that those you bless are blessed, and those you curse are cursed.\u201d",
+        [
+          1067, 2537, 1278, 1091, 1004, 1410, 43, 7370, 1012, 1029, 1117, 16, 1144, 1033, 1030,
+          1211, 9484, 1011, 1039, 18, 2389, 51, 1095, 1028, 1589, 1006, 3160, 1074, 1004, 2304,
+          1074, 1047, 1003, 1002, 1461, 31, 1011, 51, 1119, 1014, 1222, 1023, 19000, 1030, 9196, 16,
+          1004, 1222, 1023, 7370, 1030, 9684, 18, 530
+        ]
+      ],
+      [
+        "And after the LORD brings you into the land of the Canaanites and gives it to you, as He swore to you and your fathers,",
+        [
+          1004, 1050, 1002, 1941, 6551, 1023, 1052, 1002, 1461, 1003, 1002, 1070, 13640, 6622, 1004,
+          2963, 1015, 1006, 1023, 16, 1010, 1008, 11866, 1006, 1023, 1004, 1121, 10403, 16
+        ]
+      ],
+      [
+        "Exalt the LORD our God and worship at His holy mountain, for the LORD our God is holy.",
+        [
+          3660, 1395, 1108, 1002, 1941, 1262, 1649, 1004, 6431, 1018, 1016, 3157, 2143, 16, 1011,
+          1002, 1941, 1262, 1649, 1009, 3157, 18
+        ]
+      ],
+      [
+        "Now when Solomon had finished praying this entire prayer and petition to the LORD, he got up before the altar of the LORD, where he had been kneeling with his hands spread out toward heaven.",
+        [
+          1091, 1049, 8174, 1024, 1742, 13494, 1029, 1978, 6089, 1004, 8970, 1006, 1002, 1941, 16,
+          1008, 1294, 1045, 1083, 1002, 8222, 1003, 1002, 1941, 16, 1079, 1008, 1024, 1048, 15922,
+          1013, 1016, 1404, 2665, 1047, 1652, 5020, 18
+        ]
+      ],
+      [
+        "so that they may fear You and walk in Your ways all the days they live in the land that You gave to our fathers.",
+        [
+          1067, 1014, 1033, 1095, 2577, 1023, 1004, 2334, 1005, 1121, 2977, 1041, 1002, 1426, 1033,
+          1450, 1005, 1002, 1461, 1014, 1023, 1441, 1006, 1262, 10403, 18
+        ]
+      ],
+      [
+        "When the prince makes a freewill offering to the LORD, whether a burnt offering or a peace offering, the gate facing east must be opened for him. He is to offer his burnt offering or peace offering just as he does on the Sabbath day. Then he shall go out, and the gate must be closed after he goes out.",
+        [
+          1049, 1002, 2165, 2090, 43, 1495, 28608, 1146, 4384, 1006, 1002, 1941, 16, 2257, 43,
+          10066, 4384, 1036, 43, 2527, 4384, 16, 1002, 3802, 4313, 1270, 1448, 1028, 1447, 1011,
+          1038, 18, 1008, 1009, 1006, 2755, 1016, 10066, 4384, 1036, 2527, 4384, 1080, 1010, 1008,
+          1521, 1012, 1002, 18552, 1160, 18, 1065, 1008, 3624, 1181, 1047, 16, 1004, 1002, 3802,
+          1448, 1028, 1707, 1050, 1008, 2638, 1047, 18
+        ]
+      ],
+      [
+        "He has worn away my flesh and skin; He has shattered my bones.",
+        [1008, 1044, 5253, 1191, 1032, 4777, 1004, 2102, 31, 1008, 1044, 9915, 1032, 4950, 18]
+      ],
+      [
+        "When the time came for Elizabeth to have her child, she gave birth to a son.",
+        [
+          1049, 1002, 1057, 1240, 1011, 2876, 1006, 1037, 1020, 1781, 16, 1022, 1441, 3188, 1006,
+          43, 1371, 18
+        ]
+      ],
+      [
+        "To whom will you liken Me or count Me equal? To whom will you compare Me, that we should be alike?",
+        [
+          1006, 2189, 1103, 1023, 1072, 1084, 1039, 1036, 3181, 1039, 4026, 35, 1006, 2189, 1103,
+          1023, 11832, 1039, 16, 1014, 1063, 1329, 1028, 10461, 35
+        ]
+      ],
+      [
+        "The prophets prophesy falsely, and the priests rule by their own authority. My people love it so, but what will you do in the end?",
+        [
+          1002, 22178, 16684, 14695, 1106, 22129, 16, 1004, 1002, 7662, 2633, 1017, 1043, 1225,
+          2697, 18, 1032, 1117, 1299, 1015, 1067, 16, 1027, 1060, 1103, 1023, 1085, 1005, 1002,
+          1209, 35
+        ]
+      ],
+      [
+        "Then the king of Israel marched out and attacked the horses and chariots, inflicting a great slaughter on the Arameans.",
+        [
+          1065, 1002, 1338, 1003, 2962, 8853, 1047, 1004, 3463, 1002, 4200, 1004, 22513, 1021, 16,
+          1005, 28307, 1081, 43, 1313, 13580, 1012, 1002, 18033, 3174, 5968, 18
+        ]
+      ],
+      [
+        "When Elisha returned to Gilgal, there was a famine in the land. As the sons of the prophets were sitting at his feet, he said to his attendant, \u201cPut on the large pot and boil some stew for the sons of the prophets.\u201d",
+        [
+          1049, 11011, 6383, 1519, 1006, 12103, 8698, 16, 1051, 1007, 43, 14631, 1005, 1002, 1461,
+          18, 1010, 1002, 3130, 1003, 1002, 22178, 1026, 2570, 1018, 1016, 1525, 16, 1008, 1062,
+          1006, 1016, 15748, 16, 529, 1410, 1012, 1002, 1318, 7968, 1004, 25083, 1076, 19723, 1011,
+          1002, 3130, 1003, 1002, 22178, 18, 530
+        ]
+      ],
+      [
+        "What use is an idol, that a craftsman should carve it\u2014or an image, a teacher of lies? For its maker trusts in his own creation; he makes idols that cannot speak.",
+        [
+          1060, 1230, 1009, 1025, 9288, 16, 1014, 43, 25292, 1329, 1488, 2732, 1015, 523, 1036,
+          1025, 2752, 16, 43, 2842, 1003, 2664, 35, 1011, 1055, 8344, 19284, 1005, 1016, 1225, 3331,
+          31, 1008, 2090, 23444, 1014, 2691, 2719, 18
+        ]
+      ],
+      [
+        "Moreover, Shaphan the scribe told the king, \u201cHilkiah the priest has given me a book.\u201d And Shaphan read it in the presence of the king.",
+        [
+          8314, 16, 20152, 20896, 1084, 1002, 26795, 1415, 1002, 1338, 16, 529, 6638, 12693, 11221,
+          1002, 4017, 1044, 1451, 1039, 43, 1344, 18, 530, 1004, 20152, 20896, 1084, 2197, 1015,
+          1005, 1002, 2745, 1003, 1002, 1338, 18
+        ]
+      ],
+      [
+        "Whoever eats it will bear his iniquity, for he has profaned what is holy to the LORD. That person must be cut off from his people.",
+        [
+          8450, 19329, 1015, 1103, 3568, 1016, 1005, 17521, 17524, 16, 1011, 1008, 1044, 10274,
+          6237, 1100, 1060, 1009, 3157, 1006, 1002, 1941, 18, 1014, 1717, 1448, 1028, 2019, 1131,
+          1019, 1016, 1117, 18
+        ]
+      ],
+      [
+        "The voice of the LORD strikes with flames of fire.",
+        [1002, 1382, 1003, 1002, 1941, 8332, 1013, 6317, 1003, 1549, 18]
+      ],
+      [
+        "And the LORD said to him, \u201cThis is the land that I swore to give Abraham, Isaac, and Jacob when I said, \u2018I will give it to your descendants.\u2019 I have let you see it with your own eyes, but you will not cross into it.\u201d",
+        [
+          1004, 1002, 1941, 1062, 1006, 1038, 16, 529, 1029, 1009, 1002, 1461, 1014, 51, 11866,
+          1006, 1513, 7187, 16, 6533, 16, 1004, 5219, 1049, 51, 1062, 16, 526, 51, 1103, 1513, 1015,
+          1006, 1121, 7487, 18, 527, 51, 1037, 1298, 1023, 1162, 1015, 1013, 1121, 1225, 1165, 16,
+          1027, 1023, 1103, 1031, 1898, 1052, 1015, 18, 530
+        ]
+      ],
+      [
+        "Only I, Daniel, saw the vision; the men with me did not see it, but a great terror fell upon them, and they ran and hid themselves.",
+        [
+          1075, 51, 16, 2823, 16, 1393, 1002, 3438, 31, 1002, 1279, 1013, 1039, 1112, 1031, 1162,
+          1015, 16, 1027, 43, 1313, 6410, 2068, 1594, 1074, 16, 1004, 1033, 1749, 1004, 10047, 2215,
+          18
+        ]
+      ],
+      [
+        "And one of the bystanders drew his sword and struck the servant of the high priest, cutting off his ear.",
+        [
+          1004, 1034, 1003, 1002, 1017, 20521, 1551, 2887, 1016, 3696, 1004, 3936, 1002, 6953, 1003,
+          1002, 1158, 4017, 16, 5282, 1131, 1016, 3546, 18
+        ]
+      ],
+      [
+        "Will God hear his cry when distress comes upon him?",
+        [1103, 1649, 1969, 1016, 4396, 1049, 11899, 2316, 1594, 1038, 35]
+      ],
+      [
+        "And they crucified Him. They also divided His garments by casting lots to decide what each of them would take.",
+        [
+          1004, 1033, 12681, 13200, 6816, 1038, 18, 1033, 1042, 3061, 1016, 20908, 1017, 8185, 6173,
+          1006, 4636, 1060, 1175, 1003, 1074, 1058, 1208, 18
+        ]
+      ],
+      [
+        "He led them safely, so they did not fear, but the sea engulfed their enemies.",
+        [
+          1008, 1425, 1074, 8695, 16, 1067, 1033, 1112, 1031, 2577, 16, 1027, 1002, 1718, 23698,
+          1043, 5722, 18
+        ]
+      ],
+      [
+        "And when they had climbed back into the boat, the wind died down.",
+        [1004, 1049, 1033, 1024, 5595, 1073, 1052, 1002, 3055, 16, 1002, 2618, 1357, 1097, 18]
+      ],
+      [
+        "therefore what I did to Shiloh I will now do to the house that bears My Name, the house in which you trust, the place that I gave to you and your fathers.",
+        [
+          2574, 1060, 51, 1112, 1006, 10901, 23735, 51, 1103, 1091, 1085, 1006, 1002, 1166, 1014,
+          5474, 1032, 1177, 16, 1002, 1166, 1005, 1035, 1023, 2410, 16, 1002, 1179, 1014, 51, 1441,
+          1006, 1023, 1004, 1121, 10403, 18
+        ]
+      ],
+      [
+        "Then Jesus left that place and went into the region of Judea, beyond the Jordan. Again the crowds came to Him and He taught them, as was His custom.",
+        [
+          1065, 3447, 1193, 1014, 1179, 1004, 1259, 1052, 1002, 1561, 1003, 11588, 1056, 16, 2464,
+          1002, 4213, 18, 1159, 1002, 11789, 1240, 1006, 1038, 1004, 1008, 3042, 1074, 16, 1010,
+          1007, 1016, 6667, 18
+        ]
+      ],
+      [
+        "\u201cEverything is permissible,\u201d but not everything is beneficial. \u201cEverything is permissible,\u201d but not everything is edifying.",
+        [
+          529, 1679, 1009, 1572, 25776, 16, 530, 1027, 1031, 1679, 1009, 14195, 18, 529, 1679, 1009,
+          1572, 25776, 16, 530, 1027, 1031, 1679, 1009, 2974, 10793, 18
+        ]
+      ],
+      [
+        "So the waters continued to surge and rise greatly on the earth, and the ark floated on the surface of the waters.",
+        [
+          1067, 1002, 4386, 1512, 1006, 11064, 1004, 3131, 5557, 1012, 1002, 2017, 16, 1004, 1002,
+          14751, 12721, 1012, 1002, 2308, 1003, 1002, 4386, 18
+        ]
+      ],
+      [
+        "When they could not find Him, they returned to Jerusalem to search for Him.",
+        [1049, 1033, 1077, 1031, 1430, 1038, 16, 1033, 1519, 1006, 5750, 1006, 2951, 1011, 1038, 18]
+      ],
+      [
+        "You will roll them up like a robe; like a garment they will be changed; but You remain the same, and Your years will never end.\u201d",
+        [
+          1023, 1103, 3903, 1074, 1045, 1072, 43, 10117, 31, 1072, 43, 18008, 1033, 1103, 1028,
+          1910, 31, 1027, 1023, 2967, 1002, 1174, 16, 1004, 1121, 1092, 1103, 1202, 1209, 18, 530
+        ]
+      ],
+      [
+        "For the choirmaster. A Psalm of David, the servant of the LORD. An oracle is in my heart regarding the transgression of the wicked man: There is no fear of God before his eyes.",
+        [
+          1011, 1002, 5602, 7712, 18, 43, 21734, 1003, 1591, 16, 1002, 6953, 1003, 1002, 1941, 18,
+          1025, 13727, 1009, 1005, 1032, 1546, 3959, 1002, 8105, 16609, 27237, 1003, 1002, 9439,
+          1164, 30, 1051, 1009, 1059, 2577, 1003, 1649, 1083, 1016, 1165, 18
+        ]
+      ],
+      [
+        "the stork, any kind of heron, the hoopoe, or the bat.",
+        [
+          1002, 1364, 1959, 1249, 16, 1157, 1791, 1003, 21920, 16, 1002, 26675, 7919, 16, 1036,
+          1002, 6157, 18
+        ]
+      ],
+      [
+        "The city of chaos is shattered; every house is closed to entry.",
+        [1002, 1109, 1003, 7494, 1009, 9915, 31, 1302, 1166, 1009, 1707, 1006, 3449, 18]
+      ],
+      [
+        "So I did as I was commanded. I brought out my bags for exile by day, and in the evening I dug through the wall by hand. I took my belongings out at dusk, carrying them on my shoulder as they watched.",
+        [
+          1067, 51, 1112, 1010, 51, 1007, 5317, 18, 51, 1722, 1047, 1032, 7647, 1011, 7346, 1017,
+          1160, 16, 1004, 1005, 1002, 2950, 51, 7661, 1089, 1002, 1819, 1017, 1198, 18, 51, 1171,
+          1032, 19039, 1047, 1018, 17412, 16, 3761, 1074, 1012, 1032, 2250, 1010, 1033, 2433, 18
+        ]
+      ],
+      [
+        "But I tell you that Elijah has already come, and they did not recognize him, but have done to him whatever they wished. In the same way, the Son of Man will suffer at their hands.\u201d",
+        [
+          1027, 51, 1431, 1023, 1014, 13069, 1044, 1531, 1278, 16, 1004, 1033, 1112, 1031, 5813,
+          1038, 16, 1027, 1037, 1595, 1006, 1038, 2655, 1033, 5263, 18, 1005, 1002, 1174, 1132, 16,
+          1002, 1371, 1003, 1164, 1103, 8021, 1018, 1043, 1404, 18, 530
+        ]
+      ],
+      [
+        "The bellows blow fiercely, blasting away the lead with fire. The refining proceeds in vain, for the wicked are not purged.",
+        [
+          1002, 3336, 14574, 5277, 15271, 16, 25245, 1191, 1002, 1605, 1013, 1549, 18, 1002, 27602,
+          9957, 1005, 14790, 16, 1011, 1002, 9439, 1030, 1031, 23700, 1100, 18
+        ]
+      ],
+      [
+        "And he brought into the house of God the silver and gold and the articles that he and his father had dedicated.",
+        [
+          1004, 1008, 1722, 1052, 1002, 1166, 1003, 1649, 1002, 2171, 1004, 1757, 1004, 1002, 3796,
+          1014, 1008, 1004, 1016, 1275, 1024, 3062, 18
+        ]
+      ],
+      [
+        "Thus all the work of Solomon was carried out, from the day the foundation was laid for the house of the LORD until it was finished. So the house of the LORD was completed.",
+        [
+          1953, 1041, 1002, 1153, 1003, 8174, 1007, 2350, 1047, 16, 1019, 1002, 1160, 1002, 2198,
+          1007, 3207, 1011, 1002, 1166, 1003, 1002, 1941, 1133, 1015, 1007, 1742, 18, 1067, 1002,
+          1166, 1003, 1002, 1941, 1007, 1955, 18
+        ]
+      ],
+      [
+        "Johanan was the father of Azariah, who served as priest in the temple that Solomon built in Jerusalem,",
+        [
+          12099, 1325, 1007, 1002, 1275, 1003, 16213, 9986, 1238, 16, 1046, 1372, 1010, 4017, 1005,
+          1002, 2385, 1014, 8174, 1334, 1005, 5750, 16
+        ]
+      ],
+      [
+        "Then the priests brought the ark of the covenant of the LORD to its place in the inner sanctuary of the temple, the Most Holy Place, beneath the wings of the cherubim.",
+        [
+          1065, 1002, 7662, 1722, 1002, 14751, 1003, 1002, 15083, 1003, 1002, 1941, 1006, 1055,
+          1179, 1005, 1002, 4116, 7499, 1003, 1002, 2385, 16, 1002, 1093, 3157, 1179, 16, 3224,
+          1002, 3783, 1003, 1002, 23194, 11089, 4720, 18
+        ]
+      ],
+      [
+        "Solomon therefore sought to kill Jeroboam. But Jeroboam arose and fled to Egypt, to Shishak king of Egypt, where he remained until the death of Solomon.",
+        [
+          8174, 2574, 3918, 1006, 2108, 14339, 2223, 4098, 2292, 18, 1027, 14339, 2223, 4098, 2292,
+          9381, 1004, 5789, 1006, 4285, 16, 1006, 10901, 6383, 1249, 1338, 1003, 4285, 16, 1079,
+          1008, 1821, 1133, 1002, 1337, 1003, 8174, 18
+        ]
+      ],
+      [
+        "The LORD will cause you to be defeated before your enemies. You will march out against them in one direction but flee from them in seven. You will be an object of horror to all the kingdoms of the earth.",
+        [
+          1002, 1941, 1103, 2432, 1023, 1006, 1028, 2255, 1083, 1121, 5722, 18, 1023, 1103, 1239,
+          1047, 1120, 1074, 1005, 1034, 2263, 1027, 9580, 1019, 1074, 1005, 1704, 18, 1023, 1103,
+          1028, 1025, 3880, 1003, 4475, 1006, 1041, 1002, 11034, 1003, 1002, 2017, 18
+        ]
+      ],
+      [
+        "If we deliberately go on sinning after we have received the knowledge of the truth, no further sacrifice for sins remains,",
+        [
+          1071, 1063, 8975, 1181, 1012, 25409, 1081, 1050, 1063, 1037, 1369, 1002, 2722, 1003, 1002,
+          2612, 16, 1059, 1588, 7694, 1011, 14522, 2470, 16
+        ]
+      ],
+      [
+        "If we have sown spiritual seed among you, is it too much for us to reap a material harvest from you?",
+        [
+          1071, 1063, 1037, 1067, 6968, 5265, 5540, 1432, 1023, 16, 1009, 1015, 1211, 1178, 1011,
+          1155, 1006, 1134, 8337, 43, 2436, 10209, 1019, 1023, 35
+        ]
+      ],
+      [
+        "and after some time his master\u2019s wife cast her eyes upon Joseph and said, \u201cSleep with me.\u201d",
+        [
+          1004, 1050, 1076, 1057, 1016, 2046, 527, 61, 1570, 2465, 1020, 1165, 1594, 2318, 1004,
+          1062, 16, 529, 2643, 1013, 1039, 18, 530
+        ]
+      ],
+      [
+        "Look down from heaven and see, from Your holy and glorious habitation. Where are Your zeal and might? Your yearning and compassion for me are restrained.",
+        [
+          1304, 1097, 1019, 5020, 1004, 1162, 16, 1019, 1121, 3157, 1004, 13019, 5558, 2264, 18,
+          1079, 1030, 1121, 26844, 1395, 1004, 1459, 35, 1121, 28485, 1004, 14404, 1011, 1039, 1030,
+          18874, 18
+        ]
+      ],
+      [
+        "\u201cHonor your father and mother\u201d (which is the first commandment with a promise),",
+        [
+          529, 2938, 1121, 1275, 1004, 1394, 530, 12, 1035, 1009, 1002, 1040, 2100, 2678, 1013, 43,
+          3878, 13, 16
+        ]
+      ],
+      [
+        "But they did not listen to Moses; some people left part of it until morning, and it became infested with maggots and began to smell. So Moses was angry with them.",
+        [
+          1027, 1033, 1112, 1031, 3958, 1006, 8958, 31, 1076, 1117, 1193, 1118, 1003, 1015, 1133,
+          1857, 16, 1004, 1015, 1156, 1005, 13087, 1104, 1013, 22854, 3001, 2221, 1004, 1217, 1006,
+          4443, 18, 1067, 8958, 1007, 3860, 1013, 1074, 18
+        ]
+      ],
+      [
+        "Whoever slaughters an ox is like one who slays a man; whoever sacrifices a lamb is like one who breaks a dog\u2019s neck; whoever presents a grain offering is like one who offers pig\u2019s blood; whoever offers frankincense is like one who blesses an idol. Indeed, they have chosen their own ways and delighted in their abominations.",
+        [
+          8450, 13580, 1021, 1025, 22066, 1009, 1072, 1034, 1046, 21895, 21922, 43, 1164, 31, 8450,
+          17508, 43, 11565, 1009, 1072, 1034, 1046, 6813, 43, 2905, 527, 61, 2306, 31, 8450, 6540,
+          43, 7988, 4384, 1009, 1072, 1034, 1046, 3113, 9375, 527, 61, 1674, 31, 8450, 3113, 2587,
+          1384, 18029, 1069, 1009, 1072, 1034, 1046, 19000, 1235, 1025, 9288, 18, 4268, 16, 1033,
+          1037, 3223, 1043, 1225, 2977, 1004, 14942, 1005, 1043, 10119, 19942, 8329, 1021, 18
+        ]
+      ],
+      [
+        "On the third day Laban was informed that Jacob had fled.",
+        [1012, 1002, 1359, 1160, 5851, 1325, 1007, 5733, 1014, 5219, 1024, 5789, 18]
+      ],
+      [
+        "Each of you must respect his mother and father, and you must keep My Sabbaths. I am the LORD your God.",
+        [
+          1175, 1003, 1023, 1448, 3853, 1016, 1394, 1004, 1275, 16, 1004, 1023, 1448, 1568, 1032,
+          18552, 1021, 18, 51, 1578, 1002, 1941, 1121, 1649, 18
+        ]
+      ],
+      [
+        "\u201cSo Bezalel, Oholiab, and every skilled person are to carry out everything commanded by the LORD, who has given them skill and ability to know how to perform all the work of constructing the sanctuary.\u201d",
+        [
+          529, 1067, 1028, 15745, 1890, 16, 1827, 9899, 6881, 16, 1004, 1302, 9577, 1717, 1030,
+          1006, 3293, 1047, 1679, 5317, 1017, 1002, 1941, 16, 1046, 1044, 1451, 1074, 7072, 1004,
+          2760, 1006, 1119, 1135, 1006, 3691, 1041, 1002, 1153, 1003, 14702, 1002, 7499, 18, 530
+        ]
+      ],
+      [
+        "Will the wild ox consent to serve you? Will he stay by your manger at night?",
+        [
+          1103, 1002, 2754, 22066, 8625, 1006, 2716, 1023, 35, 1103, 1008, 2000, 1017, 1121, 1164,
+          3596, 1018, 1311, 35
+        ]
+      ],
+      [
+        "Even from eternity I am He, and none can deliver out of My hand. When I act, who can reverse it?\u201d",
+        [
+          1136, 1019, 11721, 51, 1578, 1008, 16, 1004, 2910, 1070, 7122, 1047, 1003, 1032, 1198, 18,
+          1049, 51, 1558, 16, 1046, 1070, 6907, 1015, 35, 530
+        ]
+      ],
+      [
+        "Who among all the gods of these lands has delivered his land from my hand? How then can the LORD deliver Jerusalem from my hand?\u201d",
+        [
+          1046, 1432, 1041, 1002, 4938, 1003, 1128, 3921, 1044, 4365, 1016, 1461, 1019, 1032, 1198,
+          35, 1135, 1065, 1070, 1002, 1941, 7122, 5750, 1019, 1032, 1198, 35, 530
+        ]
+      ],
+      [
+        "And Goliath stood and shouted to the ranks of Israel, \u201cWhy do you come out and array yourselves for battle? Am I not a Philistine, and are you not servants of Saul? Choose one of your men and have him come down against me.",
+        [
+          1004, 1181, 5638, 1711, 1774, 1004, 5632, 1006, 1002, 5944, 1003, 2962, 16, 529, 1345,
+          1085, 1023, 1278, 1047, 1004, 8146, 24041, 1011, 1651, 35, 1578, 51, 1031, 43, 5322, 1929,
+          2176, 16, 1004, 1030, 1023, 1031, 7864, 1003, 15903, 35, 4460, 1034, 1003, 1121, 1279,
+          1004, 1037, 1038, 1278, 1097, 1120, 1039, 18
+        ]
+      ],
+      [
+        "but for a whole month\u2014until it comes out of your nostrils and makes you nauseous\u2014because you have rejected the LORD, who is among you, and have cried out before Him, saying, \u2018Why did we ever leave Egypt?\u2019\u201d",
+        [
+          1027, 1011, 43, 1884, 2210, 523, 1133, 1015, 2316, 1047, 1003, 1121, 14331, 1004, 2090,
+          1023, 5589, 7563, 2566, 523, 1144, 1023, 1037, 4843, 1002, 1941, 16, 1046, 1009, 1432,
+          1023, 16, 1004, 1037, 5645, 1047, 1083, 1038, 16, 2044, 16, 526, 1345, 1112, 1063, 1418,
+          1687, 4285, 35, 527, 530
+        ]
+      ],
+      [
+        "When the man saw that he could not overpower Jacob, he struck the socket of Jacob\u2019s hip and dislocated it as they wrestled.",
+        [
+          1049, 1002, 1164, 1393, 1014, 1008, 1077, 1031, 1064, 10458, 5219, 16, 1008, 3936, 1002,
+          21284, 1003, 5219, 527, 61, 4105, 1004, 3493, 13546, 23761, 2070, 1015, 1010, 1033, 19621,
+          18
+        ]
+      ],
+      [
+        "But when the Moabites came to the camp of Israel, the Israelites rose up and attacked them, and they fled before them. So the Israelites invaded their land and struck down the Moabites.",
+        [
+          1027, 1049, 1002, 8593, 27524, 3576, 1240, 1006, 1002, 2415, 1003, 2962, 16, 1002, 4617,
+          3576, 2129, 1045, 1004, 3463, 1074, 16, 1004, 1033, 5789, 1083, 1074, 18, 1067, 1002,
+          4617, 3576, 9842, 1043, 1461, 1004, 3936, 1097, 1002, 8593, 27524, 3576, 18
+        ]
+      ],
+      [
+        "Behold, the days are coming, declares the LORD, when I will fulfill the gracious promise that I have spoken to the house of Israel and the house of Judah.",
+        [
+          26547, 16, 1002, 1426, 1030, 1752, 16, 17812, 1002, 1941, 16, 1049, 51, 1103, 12889, 1002,
+          23671, 19119, 3878, 1014, 51, 1037, 4293, 1006, 1002, 1166, 1003, 2962, 1004, 1002, 1166,
+          1003, 22028, 18
+        ]
+      ],
+      [
+        "to say to the prisoners, \u2018Come out,\u2019 and to those in darkness, \u2018Show yourselves.\u2019 They will feed along the pathways, and find pasture on every barren hill.",
+        [
+          1006, 1366, 1006, 1002, 4901, 16, 526, 1278, 1047, 16, 527, 1004, 1006, 1222, 1005, 3774,
+          16, 526, 1271, 24041, 18, 527, 1033, 1103, 4444, 1253, 1002, 15916, 16, 1004, 1430, 19793,
+          1012, 1302, 19231, 1946, 18
+        ]
+      ],
+      [
+        "See how He scatters His lightning around Him and covers the depths of the sea.",
+        [
+          1162, 1135, 1008, 7046, 19103, 1021, 1016, 6413, 1111, 1038, 1004, 3478, 1002, 10149,
+          1003, 1002, 1718, 18
+        ]
+      ],
+      [
+        "Then Joseph said to the people, \u201cNow that I have acquired you and your land for Pharaoh this day, here is seed for you to sow in the land.",
+        [
+          1065, 2318, 1062, 1006, 1002, 1117, 16, 529, 1091, 1014, 51, 1037, 2740, 1023, 1004, 1121,
+          1461, 1011, 21095, 1029, 1160, 16, 1188, 1009, 5540, 1011, 1023, 1006, 1067, 1866, 1005,
+          1002, 1461, 18
+        ]
+      ],
+      [
+        "men who have risked their lives for the name of our Lord Jesus Christ.",
+        [1279, 1046, 1037, 21380, 1043, 2274, 1011, 1002, 1177, 1003, 1262, 1941, 3447, 3834, 18]
+      ],
+      [
+        "As Pharaoh approached, the Israelites looked up and saw the Egyptians marching after them, and they were terrified and cried out to the LORD.",
+        [
+          1010, 21095, 4417, 16, 1002, 4617, 3576, 1252, 1045, 1004, 1393, 1002, 22443, 10004, 1050,
+          1074, 16, 1004, 1033, 1026, 9221, 1004, 5645, 1047, 1006, 1002, 1941, 18
+        ]
+      ],
+      [
+        "Zichri, a mighty man of Ephraim, killed Maaseiah the son of the king, Azrikam the governor of the palace, and Elkanah the second to the king.",
+        [
+          68, 6039, 2095, 16, 43, 9484, 1164, 1003, 3964, 12498, 4720, 16, 1736, 4009, 10028, 11221,
+          1002, 1371, 1003, 1002, 1338, 16, 16213, 22784, 1219, 1002, 2105, 1003, 1002, 3192, 16,
+          1004, 18001, 4168, 1238, 1002, 1123, 1006, 1002, 1338, 18
+        ]
+      ],
+      [
+        "Then the LORD said to Moses and Aaron, \u201cTake handfuls of soot from the furnace; in the sight of Pharaoh, Moses is to toss it into the air.",
+        [
+          1065, 1002, 1941, 1062, 1006, 8958, 1004, 6164, 16, 529, 1208, 8216, 1021, 1003, 16117,
+          1108, 1019, 1002, 16539, 31, 1005, 1002, 3362, 1003, 21095, 16, 8958, 1009, 1006, 9061,
+          1015, 1052, 1002, 1256, 18
+        ]
+      ],
+      [
+        "Then Jehoiada brought out the king\u2019s son, put the crown on him, presented him with the Testimony, and proclaimed him king. They anointed him, and the people clapped their hands and declared, \u201cLong live the king!\u201d",
+        [
+          1065, 14339, 5812, 27671, 1056, 1722, 1047, 1002, 1338, 527, 61, 1371, 16, 1410, 1002,
+          3416, 1012, 1038, 16, 2597, 1038, 1013, 1002, 9902, 16, 1004, 9122, 1038, 1338, 18, 1033,
+          1025, 24791, 1104, 1038, 16, 1004, 1002, 1117, 17316, 1043, 1404, 1004, 3167, 16, 529,
+          1152, 1450, 1002, 1338, 5, 530
+        ]
+      ],
+      [
+        "\u201cVery well,\u201d said the LORD to Satan. \u201cHe is in your hands, but you must spare his life.\u201d",
+        [
+          529, 1206, 1098, 16, 530, 1062, 1002, 1941, 1006, 15801, 18, 529, 1008, 1009, 1005, 1121,
+          1404, 16, 1027, 1023, 1448, 7628, 1016, 1172, 18, 530
+        ]
+      ],
+      [
+        "Now Bethany was near Jerusalem, a little less than two miles away,",
+        [1091, 15565, 1007, 1385, 5750, 16, 43, 1216, 1631, 1090, 1054, 1667, 1191, 16]
+      ],
+      [
+        "And when they had spoken the word in Perga, they went down to Attalia.",
+        [
+          1004, 1049, 1033, 1024, 4293, 1002, 1779, 1005, 1572, 2660, 16, 1033, 1259, 1097, 1006,
+          1018, 8086, 1407, 18
+        ]
+      ],
+      [
+        "and fasten the other ends of the two chains to the two filigree settings, attaching them to the shoulder pieces of the ephod at the front.",
+        [
+          1004, 2441, 1374, 1002, 1066, 3521, 1003, 1002, 1054, 7865, 1006, 1002, 1054, 9888, 2675,
+          27643, 9912, 16, 21482, 1081, 1074, 1006, 1002, 2250, 3115, 1003, 1002, 3964, 5812, 1100,
+          1018, 1002, 1398, 18
+        ]
+      ],
+      [
+        "so He will sprinkle many nations. Kings will shut their mouths because of Him. For they will see what they have not been told, and they will understand what they have not heard.",
+        [
+          1067, 1008, 1103, 10873, 5663, 18105, 1122, 2747, 18, 4471, 1103, 2850, 1043, 14082, 1144,
+          1003, 1038, 18, 1011, 1033, 1103, 1162, 1060, 1033, 1037, 1031, 1048, 1415, 16, 1004,
+          1033, 1103, 2311, 1060, 1033, 1037, 1031, 1663, 18
+        ]
+      ],
+      [
+        "When the disciples heard this, they were greatly astonished and asked, \u201cWho then can be saved?\u201d",
+        [
+          1049, 1002, 16108, 1663, 1029, 16, 1033, 1026, 5557, 21747, 1004, 1362, 16, 529, 1046,
+          1065, 1070, 1028, 4558, 35, 530
+        ]
+      ],
+      [
+        "Or if someone swears thoughtlessly with his lips to do anything good or evil\u2014in whatever matter a man may rashly pronounce an oath\u2014even if he is unaware of it, when he realizes it, he is guilty in the matter.",
+        [
+          1036, 1071, 1625, 7421, 1021, 1251, 9901, 1013, 1016, 1976, 1006, 1085, 1511, 1210, 1036,
+          3769, 523, 1005, 2655, 2049, 43, 1164, 1095, 22444, 1141, 3019, 2636, 16463, 1025, 10298,
+          523, 1136, 1071, 1008, 1009, 10505, 1003, 1015, 16, 1049, 1008, 9925, 1015, 16, 1008,
+          1009, 4911, 1005, 1002, 2049, 18
+        ]
+      ],
+      [
+        "From what seemed to be His waist up, I saw a gleam like amber, with what looked like fire within it all around. And from what seemed to be His waist down, I saw what looked like fire; and brilliant light surrounded Him.",
+        [
+          1019, 1060, 1796, 1006, 1028, 1016, 4814, 1045, 16, 51, 1393, 43, 23699, 1072, 8000, 16,
+          1013, 1060, 1252, 1072, 1549, 1312, 1015, 1041, 1111, 18, 1004, 1019, 1060, 1796, 1006,
+          1028, 1016, 4814, 1097, 16, 51, 1393, 1060, 1252, 1072, 1549, 31, 1004, 7241, 1428, 4135,
+          1038, 18
+        ]
+      ],
+      [
+        "Then Satan entered Judas Iscariot, who was one of the Twelve.",
+        [1065, 15801, 2139, 24332, 1009, 9016, 24191, 16, 1046, 1007, 1034, 1003, 1002, 3382, 18]
+      ],
+      [
+        "But the eyes of the wicked will fail, and escape will elude them; they will hope for their last breath.\u201d",
+        [
+          1027, 1002, 1165, 1003, 1002, 9439, 1103, 7252, 16, 1004, 3025, 1103, 2455, 11678, 1074,
+          31, 1033, 1103, 2252, 1011, 1043, 1203, 2058, 18, 530
+        ]
+      ],
+      [
+        "And if in spite of these things you do not accept My discipline, but continue to walk in hostility toward Me,",
+        [
+          1004, 1071, 1005, 7747, 1003, 1128, 1483, 1023, 1085, 1031, 4144, 1032, 8015, 16, 1027,
+          2619, 1006, 2334, 1005, 17264, 1652, 1039, 16
+        ]
+      ],
+      [
+        "The next day Moses entered the Tent of the Testimony and saw that Aaron\u2019s staff, representing the house of Levi, had sprouted, put forth buds, blossomed, and produced almonds.",
+        [
+          1002, 1285, 1160, 8958, 2139, 1002, 8317, 1003, 1002, 9902, 1004, 1393, 1014, 6164, 527,
+          61, 2101, 16, 4058, 1002, 1166, 1003, 10908, 16, 1024, 10873, 24855, 16, 1410, 4749,
+          25740, 16, 19599, 1104, 16, 1004, 1556, 25017, 1021, 18
+        ]
+      ],
+      [
+        "And she looked out and saw the king standing by the pillar, according to the custom. The officers and trumpeters were beside the king, and all the people of the land were rejoicing and blowing trumpets. Then Athaliah tore her clothes and screamed, \u201cTreason! Treason!\u201d",
+        [
+          1004, 1022, 1252, 1047, 1004, 1393, 1002, 1338, 2067, 1017, 1002, 13815, 16, 1435, 1006,
+          1002, 6667, 18, 1002, 2744, 1004, 27226, 1021, 1026, 2881, 1002, 1338, 16, 1004, 1041,
+          1002, 1117, 1003, 1002, 1461, 1026, 1134, 4564, 22559, 1004, 10227, 25512, 18, 1065, 1018,
+          7871, 11221, 8544, 1020, 3259, 1004, 6216, 16, 529, 13718, 5, 13718, 5, 530
+        ]
+      ],
+      [
+        "Behold, I will bring them from the land of the north and gather them from the farthest parts of the earth, including the blind and the lame, expectant mothers and women in labor. They will return as a great assembly!",
+        [
+          26547, 16, 51, 1103, 2294, 1074, 1019, 1002, 1461, 1003, 1002, 1173, 1004, 7593, 1074,
+          1019, 1002, 1527, 19521, 2039, 1003, 1002, 2017, 16, 1170, 1002, 5403, 1004, 1002, 19348,
+          16, 4993, 3636, 9762, 1004, 1314, 1005, 3456, 18, 1033, 1103, 1715, 1010, 43, 1313, 2326,
+          5
+        ]
+      ],
+      [
+        "If I speak in the tongues of men and of angels, but have not love, I am only a ringing gong or a clanging cymbal.",
+        [
+          1071, 51, 2719, 1005, 1002, 18683, 1003, 1279, 1004, 1003, 6054, 16, 1027, 1037, 1031,
+          1299, 16, 51, 1578, 1075, 43, 12066, 16248, 1036, 43, 5344, 3732, 21336, 10207, 1146, 18
+        ]
+      ],
+      [
+        "You are to take the ram of ordination and boil its flesh in a holy place.",
+        [
+          1023, 1030, 1006, 1208, 1002, 7229, 1003, 17135, 1004, 25083, 1055, 4777, 1005, 43, 3157,
+          1179, 18
+        ]
+      ],
+      [
+        "Just then David\u2019s soldiers and Joab returned from a raid, bringing with them a great plunder. But Abner was not with David in Hebron, because David had sent him on his way in peace.",
+        [
+          1080, 1065, 1591, 527, 61, 2554, 1004, 7189, 6881, 1519, 1019, 43, 7124, 16, 4032, 1013,
+          1074, 43, 1313, 19234, 19830, 18, 1027, 10119, 2684, 1007, 1031, 1013, 1591, 1005, 1008,
+          20343, 16, 1144, 1591, 1024, 1747, 1038, 1012, 1016, 1132, 1005, 2527, 18
+        ]
+      ],
+      [
+        "Listen to my cry, for I am brought quite low. Rescue me from my pursuers, for they are too strong for me.",
+        [
+          3958, 1006, 1032, 4396, 16, 1011, 51, 1578, 1722, 2249, 1665, 18, 4349, 1039, 1019, 1032,
+          6329, 1875, 16, 1011, 1033, 1030, 1211, 1850, 1011, 1039, 18
+        ]
+      ],
+      [
+        "Nevertheless, we must live up to what we have already attained.",
+        [5606, 16, 1063, 1448, 1450, 1045, 1006, 1060, 1063, 1037, 1531, 11760, 18]
+      ],
+      [
+        "He trains my hands for battle; my arms can bend a bow of bronze.",
+        [1008, 3505, 1032, 1404, 1011, 1651, 31, 1032, 1614, 1070, 7821, 43, 5818, 1003, 3427, 18]
+      ],
+      [
+        "When the people heard this bad news, they went into mourning, and no one put on any of his jewelry.",
+        [
+          1049, 1002, 1117, 1663, 1029, 1925, 1745, 16, 1033, 1259, 1052, 15242, 16, 1004, 1059,
+          1034, 1410, 1012, 1157, 1003, 1016, 10918, 18
+        ]
+      ],
+      [
+        "Just as you who formerly disobeyed God have now received mercy through their disobedience,",
+        [
+          1080, 1010, 1023, 1046, 2845, 3493, 5505, 18188, 1104, 1649, 1037, 1091, 1369, 7679, 1089,
+          1043, 3493, 5505, 7276, 12690, 16
+        ]
+      ],
+      [
+        "My servants will shout for joy with a glad heart, but you will cry out with a heavy heart and wail with a broken spirit.",
+        [
+          1032, 7864, 1103, 10251, 1011, 5575, 1013, 43, 4586, 1546, 16, 1027, 1023, 1103, 4396,
+          1047, 1013, 43, 2088, 1546, 1004, 22707, 1146, 1013, 43, 2720, 3388, 18
+        ]
+      ],
+      [
+        "Since he had much livestock in the foothills and in the plain, he built towers in the desert and dug many cisterns. And since he was a lover of the soil, he had farmers and vinedressers in the hill country and in the fertile fields.",
+        [
+          1150, 1008, 1024, 1178, 10474, 1005, 1002, 17461, 1004, 1005, 1002, 4816, 16, 1008, 1334,
+          6632, 1005, 1002, 4538, 1004, 7661, 1122, 19205, 15457, 1021, 18, 1004, 1150, 1008, 1007,
+          43, 6095, 1003, 1002, 4806, 16, 1008, 1024, 5623, 1004, 14357, 15206, 17122, 1021, 1005,
+          1002, 1946, 1412, 1004, 1005, 1002, 13952, 3255, 18
+        ]
+      ],
+      [
+        "Even the beasts of the field pant for You, for the streams of water have dried up, and fire has consumed the open pastures.",
+        [
+          1136, 1002, 14115, 1003, 1002, 1498, 5096, 1108, 1011, 1023, 16, 1011, 1002, 8205, 1003,
+          1306, 1037, 8556, 1045, 16, 1004, 1549, 1044, 9208, 1002, 1336, 23819, 18
+        ]
+      ],
+      [
+        "The works of His hands are truth and justice; all His precepts are trustworthy.",
+        [
+          1002, 1579, 1003, 1016, 1404, 1030, 2612, 1004, 2431, 31, 1041, 1016, 2659, 2407, 21804,
+          1030, 2410, 12972, 18
+        ]
+      ],
+      [
+        "\u201cI afflicted all your cities with cleanness of teeth and all your towns with lack of bread, yet you did not return to Me,\u201d declares the LORD.",
+        [
+          529, 51, 20364, 28307, 1104, 1041, 1121, 2661, 1013, 3556, 1797, 1003, 3097, 1004, 1041,
+          1121, 3871, 1013, 2774, 1003, 6858, 16, 1670, 1023, 1112, 1031, 1715, 1006, 1039, 16, 530,
+          17812, 1002, 1941, 18
+        ]
+      ],
+      [
+        "fracture for fracture, eye for eye, tooth for tooth. Just as he injured the other person, the same must be inflicted on him.",
+        [
+          18589, 1011, 18589, 16, 2245, 1011, 2245, 16, 10874, 1011, 10874, 18, 1080, 1010, 1008,
+          4235, 1002, 1066, 1717, 16, 1002, 1174, 1448, 1028, 16309, 1012, 1038, 18
+        ]
+      ],
+      [
+        "Yet for the sake of His servant David, the LORD was unwilling to destroy Judah, since He had promised to maintain a lamp for David and his descendants forever.",
+        [
+          1670, 1011, 1002, 7745, 1003, 1016, 6953, 1591, 16, 1002, 1941, 1007, 14181, 1006, 5039,
+          22028, 16, 1150, 1008, 1024, 4769, 1006, 4447, 43, 9443, 1011, 1591, 1004, 1016, 7487,
+          4097, 18
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "model": "minishlab/potion-base-8M",
+  "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+  "license": "MIT",
+  "url": "https://huggingface.co/minishlab/potion-base-8M",
+  "dims": 148,
+  "vocabSize": 29528,
+  "verseCount": 31102,
+  "tokenScale": 1.2237605297659326,
+  "verseScale": 0.003919462754031804,
+  "lowercase": true,
+  "stripAccents": true,
+  "cleanText": true,
+  "handleChineseChars": true,
+  "unkToken": "[UNK]",
+  "continuingPrefix": "##",
+  "maxInputCharsPerWord": 100,
+  "specialTokens": [
+    "[PAD]",
+    "[UNK]",
+    "[CLS]",
+    "[SEP]",
+    "[MASK]"
+  ],
+  "files": {
+    "vocab": "vocab.json",
+    "tokens": "tokens.bin",
+    "verses": "verses.bin"
+  },
+  "bytes": {
+    "vocab": 278751,
+    "tokens": 4370144,
+    "verses": 4603096
+  },
+  "projection": null,
+  "transform": {
+    "sourceDims": 256,
+    "keptDims": 148,
+    "whitenAlpha": 0.75,
+    "whitenFit": "principal axes of the unit BSB verse vectors (uncentred), baked into both matrices",
+    "tokenClipPercentile": 99.97
+  }
+}
