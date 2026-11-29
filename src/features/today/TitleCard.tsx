@@ -2,10 +2,11 @@ import { useMemo, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, type Variants } from 'motion/react';
 import { BookOpen, Check, ChevronRight, Layers, Mic, PenLine, RotateCcw, Shuffle } from 'lucide-react';
-import { Button, MotionGlass, SplitText, cx, fade, fadeUp, cineReveal, pop, EASE_OUT, EASE_CINE } from '@/ui';
+import { Button, MotionGlass, Segmented, SplitText, cx, fade, fadeUp, cineReveal, pop, EASE_OUT, EASE_CINE } from '@/ui';
 import { to } from '@/app/routes';
 import { formatVerse, type Book } from '@/lib/canon';
 import type { Verse } from '@/lib/bible';
+import { LENGTHS, type ReadingLength } from '@/lib/daily';
 import type { DailyEntry, JournalEntry } from '@/store';
 import { buildExcerpt, clip, fitEms, groupName, plural, unbreakable } from './helpers';
 
@@ -24,6 +25,8 @@ export interface TitleCardProps {
   unveil: boolean;
   rerollsLeft: number;
   onReroll: () => void;
+  length: ReadingLength;
+  onLength: (length: ReadingLength) => void;
   scopeName: string;
   unread: number;
   onOpenScope: () => void;
@@ -165,6 +168,13 @@ export function TitleCard(p: TitleCardProps) {
             </Button>
 
             <div className="today-draw">
+              <Segmented
+                label="Reading length"
+                block
+                value={p.length}
+                onChange={p.onLength}
+                options={LENGTHS.map((l) => ({ value: l.id, label: l.label, ariaLabel: `${l.name}: ${l.blurb.toLowerCase()}` }))}
+              />
               <div className="today-draw__row">
                 <Button
                   variant="ghost"

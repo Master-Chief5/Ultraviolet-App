@@ -14,6 +14,8 @@ was just said.
 yet, so over time it walks you through the whole Bible without a fixed plan. You choose where it
 draws from: the whole Bible, the Old or New Testament, the Gospels, Psalms & Wisdom, or the
 Letters. If today's chapter is not the right one, you can draw another up to three times a day.
+You can also ask for a shorter reading (about 2 minutes or less) or a longer one (about 4
+minutes or more); switching between them on Today is free and brings back the same two passages.
 Once every chapter in a scope has been read, it starts revisiting the ones you read longest ago.
 
 **The reader.** Three public-domain translations are bundled: the Berean Standard Bible (the

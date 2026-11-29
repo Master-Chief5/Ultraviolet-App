@@ -7,7 +7,8 @@ import { useProgress, progressSnapshot, type ProgressData } from '@/store/progre
 import { useDaily, dailySnapshot, type DailyData } from '@/store/daily';
 import { useJournal, journalSnapshot, type JournalData } from '@/store/journal';
 import { useSaved, savedSnapshot, type SavedData } from '@/store/saved';
-import { parseChapterKey, TOTAL_VERSES } from './canon';
+import { parseChapterKey, TOTAL_VERSES, type ChapterKey } from './canon';
+import type { ReadingLength } from './daily';
 import { dayKey, isDayKey } from './dates';
 import { saveTextFile } from './platform';
 import { useAccount } from '@/sync/account';
@@ -64,6 +65,12 @@ export interface BackupSummary {
 const isObj = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === 'string';
+const isLength = (v: unknown): v is ReadingLength => v === 'short' || v === 'any' || v === 'long';
+const drawnMap = (v: Record<string, unknown>): Partial<Record<ReadingLength, ChapterKey>> => {
+  const out: Partial<Record<ReadingLength, ChapterKey>> = {};
+  for (const [l, k] of Object.entries(v)) if (isLength(l) && isStr(k) && parseChapterKey(k)) out[l] = k;
+  return out;
+};
 
 /** Validate and normalise untrusted JSON into a BackupFile. Throws an Error with a friendly message. */
 export function parseBackup(text: string): BackupFile {
@@ -116,6 +123,9 @@ export function parseBackup(text: string): BackupFile {
         rerolls: typeof e.rerolls === 'number' ? e.rerolls : 0,
         passed: Array.isArray(e.passed) ? e.passed.filter(isStr) : [],
         completedAt: isStr(e.completedAt) ? e.completedAt : undefined,
+        ...(isLength(e.length) ? { length: e.length } : {}),
+        ...(isObj(e.drawn) ? { drawn: drawnMap(e.drawn) } : {}),
+        ...(isStr(e.lengthAt) ? { lengthAt: e.lengthAt } : {}),
       };
     }
   }

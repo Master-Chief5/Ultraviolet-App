@@ -11,6 +11,7 @@
  *  - verseOrd:   0..31101 global verse ordinal (used by search, topics, cross references, embeddings)
  */
 import verseCounts from '../data/verse-counts.json';
+import chapterWordCounts from '../data/chapter-words.json';
 
 export type Testament = 'OT' | 'NT';
 
@@ -240,6 +241,20 @@ export function versesInChapter(bookId: BookId, chapter: number): number {
 export function chapterVerseCount(key: ChapterKey): number {
   const ref = parseChapterKey(key);
   return ref ? ref.book.verses[ref.chapter - 1] : 0;
+}
+
+/** Reflective reading pace used for every "min read" in the app. */
+export const WORDS_PER_MINUTE = 180;
+
+/** Words in a chapter of the Berean Standard Bible (scripts/build-chapter-words.py). 0 when out of range. */
+export function chapterWords(key: ChapterKey): number {
+  const ref = parseChapterKey(key);
+  return ref ? ((chapterWordCounts as number[][])[ref.book.index]?.[ref.chapter - 1] ?? 0) : 0;
+}
+
+/** Whole minutes to read a chapter (BSB), minimum 1 — the same rounding as readingMinutes. */
+export function chapterMinutes(key: ChapterKey): number {
+  return Math.max(1, Math.round(chapterWords(key) / WORDS_PER_MINUTE));
 }
 
 /** Every chapter key in canonical order (length 1189). */

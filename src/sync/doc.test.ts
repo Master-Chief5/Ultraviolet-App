@@ -26,7 +26,7 @@ function genDoc(seed: number): SyncDoc {
   const d = emptyDoc();
   const chapters = ['GEN.1', 'GEN.2', 'PSA.23', 'JHN.3', 'ROM.8'];
   if (r() < 0.8) {
-    d.settings = { data: { ...syncedSettings(defaultSettings()), name: pick(['', 'Ann', 'Ben']), since: T(int(5)), seed: 1 }, updatedAt: pick(['', T(int(20))]) };
+    d.settings = { data: { ...syncedSettings(defaultSettings()), name: pick(['', 'Ann', 'Ben']), readingLength: pick(['short', 'any', 'long'] as const), since: T(int(5)), seed: 1 }, updatedAt: pick(['', T(int(20))]) };
   }
   for (const k of chapters) {
     if (r() < 0.5) {
@@ -43,6 +43,12 @@ function genDoc(seed: number): SyncDoc {
     if (r() < 0.6) {
       const e: DailyEntry = { key: pick(chapters), scope: 'whole', drawnAt: T(int(10)), rerolls: int(3), passed: chapters.slice(0, int(3)) };
       if (r() < 0.4) e.completedAt = T(10 + int(5));
+      if (r() < 0.5) {
+        // Newer entries remember their length and the chapter drawn for each length that day.
+        e.length = pick(['short', 'any', 'long'] as const);
+        e.drawn = { [e.length]: e.key, ...(r() < 0.5 ? { [pick(['short', 'long'] as const)]: pick(chapters) } : {}) };
+        if (r() < 0.6) e.lengthAt = T(int(12));
+      }
       d.daily.days[day] = e;
     }
   }
@@ -157,6 +163,13 @@ describe('daily', () => {
   });
   it('then more rerolls, then the earlier draw; passed lists are united', () => {
     expect(merge(day({ key: 'A.1', rerolls: 1, passed: ['X.1'] }), day({ key: 'B.1', passed: ['Y.1'] }))).toMatchObject({ key: 'A.1', passed: ['X.1', 'Y.1'] });
+    // Same draw, different length chosen: the later switch wins and carries its length and cache.
+    const shortE = day({ key: 'A.1', length: 'short', drawn: { short: 'A.1', long: 'B.1' }, lengthAt: T(3) });
+    const longE = day({ key: 'B.1', length: 'long', drawn: { short: 'A.1', long: 'B.1' }, lengthAt: T(4) });
+    expect(merge(shortE, longE)).toMatchObject({ key: 'B.1', length: 'long', drawn: { short: 'A.1', long: 'B.1' } });
+    expect(merge(longE, shortE).key).toBe('B.1');
+    // A legacy entry without the new fields still merges.
+    expect(merge(day({ key: 'A.1' }), longE).key).toBe('B.1');
     expect(merge(day({ key: 'A.1', drawnAt: T(3) }), day({ key: 'B.1', drawnAt: T(2) })).key).toBe('B.1');
   });
 });

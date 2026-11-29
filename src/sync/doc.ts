@@ -10,7 +10,8 @@
  *    log events on the device (visibleProgress). progress.log: union by key|day|source (earliest
  *    kept), sorted by time.
  *  - daily.days: completed beats uncompleted (earlier completion if both), then more rerolls, then
- *    the earlier draw; passed lists are united.
+ *    the earlier draw, then the later switch of length; the winner's length and per-length cache
+ *    travel with it; passed lists are united.
  *  - settings: whole-object last-write-wins by updatedAt; "since" is the earliest.
  */
 import type { ChapterKey } from '@/lib/canon';
@@ -157,7 +158,10 @@ function mergeDays(a: SyncDoc['daily']['days'], b: SyncDoc['daily']['days']): Sy
     const kx = dayKeyOf(x);
     const ky = dayKeyOf(y);
     let win: DailyEntry;
+    const lx = x.lengthAt ?? '';
+    const ly = y.lengthAt ?? '';
     if (kx !== ky) win = kx < ky ? x : y;
+    else if (lx !== ly) win = lx > ly ? x : y;
     else win = stable({ ...x, passed: [] }) <= stable({ ...y, passed: [] }) ? x : y;
     out[day] = { ...win, passed: [...new Set([...x.passed, ...y.passed])].sort() };
   }

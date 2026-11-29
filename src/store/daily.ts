@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { ChapterKey } from '@/lib/canon';
 import { addDays, todayKey, type DayKey } from '@/lib/dates';
-import { drawChapter, MAX_REROLLS_PER_DAY, type ReadingScope } from '@/lib/daily';
+import { drawChapter, MAX_REROLLS_PER_DAY, type ReadingLength, type ReadingScope } from '@/lib/daily';
 import { appStorage, STORAGE_KEYS } from './storage';
 import { useProgress } from './progress';
 import { useSettings } from './settings';
@@ -19,6 +19,12 @@ export interface DailyEntry {
   passed: ChapterKey[];
   /** ISO timestamp when the reading was completed */
   completedAt?: string;
+  /** Length the current chapter was drawn for (absent = 'any', as in older entries) */
+  length?: ReadingLength;
+  /** Chapter drawn for each length today, so switching back returns the same passage */
+  drawn?: Partial<Record<ReadingLength, ChapterKey>>;
+  /** ISO timestamp of the latest switch of length (sync: the later switch wins a tie) */
+  lengthAt?: string;
 }
 
 export interface DailyData {
@@ -32,6 +38,8 @@ export interface DailyState extends DailyData {
   reroll: (day?: DayKey) => DailyEntry | undefined;
   /** Mark today's reading complete (also records the chapter in the progress store). */
   complete: (day?: DayKey) => void;
+  /** Set the preferred length and, unless today is complete, switch today's chapter to it (free; cached per length). */
+  setLength: (length: ReadingLength, day?: DayKey) => DailyEntry | undefined;
   rerollsLeft: (day?: DayKey) => number;
   reset: () => void;
   replace: (data: DailyData) => void;
@@ -44,6 +52,13 @@ function recentKeys(days: Record<DayKey, DailyEntry>, day: DayKey, n = 14): Chap
     if (e) out.push(e.key);
   }
   return out;
+}
+
+/** Today's other drawn chapters, kept out of a new draw so each length shows its own passage. */
+function otherDrawn(e: DailyEntry, except: ReadingLength): ChapterKey[] {
+  return Object.entries(e.drawn ?? {})
+    .filter(([l, k]) => l !== except && k)
+    .map(([, k]) => k as ChapterKey);
 }
 
 function lastReadMap(): Record<ChapterKey, string> {
@@ -60,16 +75,25 @@ export const useDaily = create<DailyState>()(
       ensureToday: (day = todayKey()) => {
         const existing = get().days[day];
         if (existing) return existing;
-        const { seed, scope } = useSettings.getState();
+        const { seed, scope, readingLength: length } = useSettings.getState();
         const key = drawChapter({
           seed,
           day,
           scope,
+          length,
           read: useProgress.getState().read,
           avoid: recentKeys(get().days, day),
           lastRead: lastReadMap(),
         });
-        const entry: DailyEntry = { key, scope, drawnAt: new Date().toISOString(), rerolls: 0, passed: [] };
+        const entry: DailyEntry = {
+          key,
+          scope,
+          drawnAt: new Date().toISOString(),
+          rerolls: 0,
+          passed: [],
+          length,
+          drawn: { [length]: key },
+        };
         set((s) => ({ days: { ...s.days, [day]: entry } }));
         return entry;
       },
@@ -77,22 +101,27 @@ export const useDaily = create<DailyState>()(
         const current = get().days[day] ?? get().ensureToday(day);
         if (current.completedAt || current.rerolls >= MAX_REROLLS_PER_DAY) return undefined;
         const { seed, scope } = useSettings.getState();
+        const length = current.length ?? 'any';
         const passed = [...current.passed, current.key];
         const key = drawChapter({
           seed,
           day,
           scope,
+          length,
           read: useProgress.getState().read,
           attempt: current.rerolls + 1,
-          avoid: [...passed, ...recentKeys(get().days, day)],
+          avoid: [...passed, ...otherDrawn(current, length), ...recentKeys(get().days, day)],
           lastRead: lastReadMap(),
         });
         const entry: DailyEntry = {
+          ...current,
           key,
           scope,
           drawnAt: new Date().toISOString(),
           rerolls: current.rerolls + 1,
           passed,
+          length,
+          drawn: { ...current.drawn, [length]: key },
         };
         set((s) => ({ days: { ...s.days, [day]: entry } }));
         return entry;
@@ -104,6 +133,35 @@ export const useDaily = create<DailyState>()(
         useProgress.getState().markRead(entry.key, 'daily', now);
         if (entry.completedAt) return;
         set((s) => ({ days: { ...s.days, [day]: { ...entry, completedAt: now.toISOString() } } }));
+      },
+      setLength: (length, day = todayKey()) => {
+        useSettings.getState().update({ readingLength: length });
+        const current = get().days[day] ?? get().ensureToday(day);
+        const was = current.length ?? 'any';
+        if (current.completedAt || was === length) return current;
+        let key = current.drawn?.[length];
+        if (!key) {
+          const { seed } = useSettings.getState();
+          key = drawChapter({
+            seed,
+            day,
+            scope: current.scope,
+            length,
+            read: useProgress.getState().read,
+            attempt: current.rerolls,
+            avoid: [...current.passed, current.key, ...otherDrawn(current, length), ...recentKeys(get().days, day)],
+            lastRead: lastReadMap(),
+          });
+        }
+        const entry: DailyEntry = {
+          ...current,
+          key,
+          length,
+          drawn: { ...current.drawn, [was]: current.key, [length]: key },
+          lengthAt: new Date().toISOString(),
+        };
+        set((s) => ({ days: { ...s.days, [day]: entry } }));
+        return entry;
       },
       rerollsLeft: (day = todayKey()) => {
         const e = get().days[day];
