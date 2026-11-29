@@ -35,7 +35,13 @@ describe('clock', () => {
 });
 
 describe('reminderDue', () => {
-  const base = { enabled: true, time: '07:30', eveningNudge: false, completedToday: false, record: {} };
+  const base = {
+    enabled: true,
+    time: '07:30',
+    eveningNudge: false,
+    completedToday: false,
+    record: {},
+  };
   it('is due from the reminder time, once per day', () => {
     expect(reminderDue({ ...base, now: at(7, 29) })).toBeNull();
     expect(reminderDue({ ...base, now: at(7, 30) })).toBe('daily');
@@ -49,11 +55,21 @@ describe('reminderDue', () => {
   it('adds the evening nudge only when on and not yet shown', () => {
     const shown = markShown({}, 'daily', at(7, 30), 'page');
     expect(reminderDue({ ...base, now: at(21), record: shown })).toBeNull();
-    expect(reminderDue({ ...base, eveningNudge: true, now: at(21), record: shown })).toBe('evening');
+    expect(reminderDue({ ...base, eveningNudge: true, now: at(21), record: shown })).toBe(
+      'evening',
+    );
     const after = markShown(shown, 'evening', at(21), 'page');
     expect(reminderDue({ ...base, eveningNudge: true, now: at(21, 30), record: after })).toBeNull();
     // A late reminder time makes the nudge pointless.
-    expect(reminderDue({ ...base, time: '20:00', eveningNudge: true, now: at(21), record: markShown({}, 'daily', at(20), 'page') })).toBeNull();
+    expect(
+      reminderDue({
+        ...base,
+        time: '20:00',
+        eveningNudge: true,
+        now: at(21),
+        record: markShown({}, 'daily', at(20), 'page'),
+      }),
+    ).toBeNull();
   });
   it('re-arms when the time moves later today', () => {
     const rec = markShown({}, 'daily', at(7, 30), 'page');
@@ -88,7 +104,10 @@ describe('decideLocalAction', () => {
   };
   it('notifies in the background, toasts in the foreground', () => {
     expect(decideLocalAction(base)).toEqual({ type: 'notify', kind: 'daily' });
-    expect(decideLocalAction({ ...base, foreground: true })).toEqual({ type: 'toast', kind: 'daily' });
+    expect(decideLocalAction({ ...base, foreground: true })).toEqual({
+      type: 'toast',
+      kind: 'daily',
+    });
   });
   it('acknowledges quietly when you are already here or it was missed long ago', () => {
     expect(decideLocalAction({ ...base, foreground: true, onToday: true }).type).toBe('ack');
@@ -116,7 +135,10 @@ describe('push wire formats', () => {
     expect(parsePushConfig('<!doctype html>').enabled).toBe(false);
     expect(parsePushConfig({ enabled: true, publicKey: 'short' }).enabled).toBe(false);
     expect(parsePushConfig({ enabled: false, publicKey: KEY }).enabled).toBe(false);
-    expect(parsePushConfig({ enabled: true, publicKey: KEY })).toEqual({ enabled: true, publicKey: KEY });
+    expect(parsePushConfig({ enabled: true, publicKey: KEY })).toEqual({
+      enabled: true,
+      publicKey: KEY,
+    });
   });
   it('compares subscription keys', () => {
     expect(sameServerKey(urlBase64ToUint8Array(KEY).buffer, KEY)).toBe(true);
@@ -126,17 +148,26 @@ describe('push wire formats', () => {
     expect(parsePushPayload(undefined).title).toBe('Today’s reading is ready');
     expect(parsePushPayload({ title: 'Hi', url: 'https://evil.test' }).url).toBe('/');
     expect(safePath('//evil.test')).toBe('/');
-    expect(parsePushPayload({ title: 'Hi', url: '/read/PSA/27', tag: 'x', badgeCount: 2 })).toMatchObject({ url: '/read/PSA/27', tag: 'x', badgeCount: 2 });
+    expect(
+      parsePushPayload({ title: 'Hi', url: '/read/PSA/27', tag: 'x', badgeCount: 2 }),
+    ).toMatchObject({ url: '/read/PSA/27', tag: 'x', badgeCount: 2 });
   });
   it('builds prefs and state', () => {
-    expect(buildPushPrefs({ time: '7:05', eveningNudge: true, name: ' Ana ' }, 'Europe/Lisbon')).toEqual({
+    expect(
+      buildPushPrefs({ time: '7:05', eveningNudge: true, name: ' Ana ' }, 'Europe/Lisbon'),
+    ).toEqual({
       time: '07:05',
       tz: 'Europe/Lisbon',
       eveningNudge: true,
       name: 'Ana',
     });
     const days = { '2026-11-27': { key: 'JHN.3', completedAt: 'x' }, [TODAY]: { key: 'PSA.27' } };
-    expect(buildPushState(days, TODAY, 4)).toEqual({ lastReadDay: '2026-11-27', streak: 4, todayDay: TODAY, todayRef: 'Psalm 27' });
+    expect(buildPushState(days, TODAY, 4)).toEqual({
+      lastReadDay: '2026-11-27',
+      streak: 4,
+      todayDay: TODAY,
+      todayRef: 'Psalm 27',
+    });
   });
   it('reads persisted zustand JSON defensively', () => {
     expect(parsePersisted<{ a: number }>('{"state":{"a":1},"version":1}')).toEqual({ a: 1 });

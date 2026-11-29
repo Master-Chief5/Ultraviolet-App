@@ -7,8 +7,12 @@ import { useProgress, progressSnapshot, type ProgressData } from '@/store/progre
 import { useDaily, dailySnapshot, type DailyData } from '@/store/daily';
 import { useJournal, journalSnapshot, type JournalData } from '@/store/journal';
 import { useSaved, savedSnapshot, type SavedData } from '@/store/saved';
-import { parseChapterKey, TOTAL_VERSES } from './canon';
+import { parseChapterKey, TOTAL_VERSES, type ChapterKey } from './canon';
+import type { ReadingLength } from './daily';
 import { dayKey, isDayKey } from './dates';
+import { saveTextFile } from './platform';
+import { useAccount } from '@/sync/account';
+import { useSyncMeta } from '@/sync/meta';
 
 export const BACKUP_FORMAT = 'selah-backup';
 export const BACKUP_VERSION = 1;
@@ -41,17 +45,13 @@ export function backupFileName(date = new Date()): string {
   return `selah-backup-${dayKey(date)}.json`;
 }
 
-/** Trigger a download of the backup JSON in the browser. */
-export function downloadBackup(): void {
-  const blob = new Blob([JSON.stringify(createBackup(), null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = backupFileName();
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+/** Save the backup JSON: a download in the browser, the share sheet in the Android app. */
+export function downloadBackup(): Promise<'saved' | 'shared' | 'cancelled'> {
+  return saveTextFile(
+    backupFileName(),
+    JSON.stringify(createBackup(), null, 2),
+    'application/json',
+  );
 }
 
 export interface BackupSummary {
@@ -62,8 +62,15 @@ export interface BackupSummary {
   exportedAt?: string;
 }
 
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isObj = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === 'string';
+const isLength = (v: unknown): v is ReadingLength => v === 'short' || v === 'any' || v === 'long';
+const drawnMap = (v: Record<string, unknown>): Partial<Record<ReadingLength, ChapterKey>> => {
+  const out: Partial<Record<ReadingLength, ChapterKey>> = {};
+  for (const [l, k] of Object.entries(v)) if (isLength(l) && isStr(k) && parseChapterKey(k)) out[l] = k;
+  return out;
+};
 
 /** Validate and normalise untrusted JSON into a BackupFile. Throws an Error with a friendly message. */
 export function parseBackup(text: string): BackupFile {
@@ -73,7 +80,8 @@ export function parseBackup(text: string): BackupFile {
   } catch {
     throw new Error('That file is not valid JSON.');
   }
-  if (!isObj(raw) || raw.format !== BACKUP_FORMAT) throw new Error('That does not look like a Selah backup file.');
+  if (!isObj(raw) || raw.format !== BACKUP_FORMAT)
+    throw new Error('That does not look like a Selah backup file.');
   if (typeof raw.version !== 'number' || raw.version > BACKUP_VERSION) {
     throw new Error('This backup was made by a newer version of Selah.');
   }
@@ -94,8 +102,12 @@ export function parseBackup(text: string): BackupFile {
   const log: ProgressData['log'] = [];
   if (Array.isArray(progressIn.log)) {
     for (const e of progressIn.log) {
-      if (!isObj(e) || !isStr(e.key) || !parseChapterKey(e.key) || !isDayKey(e.day) || !isStr(e.at)) continue;
-      const source = e.source === 'daily' || e.source === 'reader' || e.source === 'manual' ? e.source : 'reader';
+      if (!isObj(e) || !isStr(e.key) || !parseChapterKey(e.key) || !isDayKey(e.day) || !isStr(e.at))
+        continue;
+      const source =
+        e.source === 'daily' || e.source === 'reader' || e.source === 'manual'
+          ? e.source
+          : 'reader';
       log.push({ key: e.key, at: e.at, day: e.day, source });
     }
   }
@@ -111,6 +123,9 @@ export function parseBackup(text: string): BackupFile {
         rerolls: typeof e.rerolls === 'number' ? e.rerolls : 0,
         passed: Array.isArray(e.passed) ? e.passed.filter(isStr) : [],
         completedAt: isStr(e.completedAt) ? e.completedAt : undefined,
+        ...(isLength(e.length) ? { length: e.length } : {}),
+        ...(isObj(e.drawn) ? { drawn: drawnMap(e.drawn) } : {}),
+        ...(isStr(e.lengthAt) ? { lengthAt: e.lengthAt } : {}),
       };
     }
   }
@@ -121,7 +136,10 @@ export function parseBackup(text: string): BackupFile {
     for (const e of journalIn.entries) {
       if (!isObj(e) || !isStr(e.id) || !isStr(e.body) || !isStr(e.createdAt)) continue;
       const ref =
-        isObj(e.ref) && isStr(e.ref.bookId) && typeof e.ref.chapter === 'number' && parseChapterKey(`${e.ref.bookId}.${e.ref.chapter}`)
+        isObj(e.ref) &&
+        isStr(e.ref.bookId) &&
+        typeof e.ref.chapter === 'number' &&
+        parseChapterKey(`${e.ref.bookId}.${e.ref.chapter}`)
           ? {
               bookId: e.ref.bookId,
               chapter: e.ref.chapter,
@@ -151,7 +169,13 @@ export function parseBackup(text: string): BackupFile {
   const verses: SavedData['verses'] = [];
   if (isObj(raw.saved) && Array.isArray(raw.saved.verses)) {
     for (const v of raw.saved.verses) {
-      if (!isObj(v) || !isStr(v.id) || typeof v.startOrd !== 'number' || typeof v.endOrd !== 'number') continue;
+      if (
+        !isObj(v) ||
+        !isStr(v.id) ||
+        typeof v.startOrd !== 'number' ||
+        typeof v.endOrd !== 'number'
+      )
+        continue;
       if (v.startOrd < 0 || v.endOrd >= TOTAL_VERSES || v.endOrd < v.startOrd) continue;
       verses.push({
         id: v.id,
@@ -160,6 +184,7 @@ export function parseBackup(text: string): BackupFile {
         createdAt: isStr(v.createdAt) ? v.createdAt : new Date().toISOString(),
         color: v.color === 'rose' || v.color === 'sage' || v.color === 'sky' ? v.color : 'gold',
         note: isStr(v.note) ? v.note : undefined,
+        updatedAt: isStr(v.updatedAt) ? v.updatedAt : undefined,
       });
     }
   }
@@ -245,9 +270,10 @@ export function restoreBackup(b: BackupFile, mode: 'replace' | 'merge'): BackupS
 
   const sv = savedSnapshot();
   const have = new Set(sv.verses.map((v) => `${v.startOrd}-${v.endOrd}`));
-  const verses = [...sv.verses, ...b.saved.verses.filter((v) => !have.has(`${v.startOrd}-${v.endOrd}`))].sort((a, z) =>
-    z.createdAt.localeCompare(a.createdAt),
-  );
+  const verses = [
+    ...sv.verses,
+    ...b.saved.verses.filter((v) => !have.has(`${v.startOrd}-${v.endOrd}`)),
+  ].sort((a, z) => z.createdAt.localeCompare(a.createdAt));
   useSaved.getState().replace({ verses });
 
   return {
@@ -259,11 +285,17 @@ export function restoreBackup(b: BackupFile, mode: 'replace' | 'merge'): BackupS
   };
 }
 
-/** Erase everything on this device (keeps nothing). */
+/**
+ * Erase everything on this device (keeps nothing). Signs out of sync first — otherwise the next
+ * sync would bring everything back — and forgets the sync bookkeeping afterwards, so the erase
+ * is not recorded as deletions. The cloud copy is left alone ("Delete cloud copy" is separate).
+ */
 export function eraseAll(): void {
+  useAccount.getState().signOutLocal(null);
   useProgress.getState().reset();
   useDaily.getState().reset();
   useJournal.getState().reset();
   useSaved.getState().reset();
   useSettings.getState().reset();
+  useSyncMeta.getState().reset();
 }

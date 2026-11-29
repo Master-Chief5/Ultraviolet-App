@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base application theme: dark, so nothing ever flashes white. -->
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/selah_night</item>
+        <item name="colorPrimaryDark">@color/selah_night</item>
+        <item name="colorAccent">@color/selah_amber</item>
+        <item name="android:windowBackground">@color/selah_night</item>
+        <item name="android:statusBarColor">@color/selah_night</item>
+        <item name="android:navigationBarColor">@color/selah_night</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="AppTheme">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+    </style>
+
+    <!-- Android 12+ splash (and the compat splash before it): Selah's flame on the night background. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/selah_night</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="android:statusBarColor">@color/selah_night</item>
+        <item name="android:navigationBarColor">@color/selah_night</item>
+    </style>
+</resources>

@@ -23,7 +23,8 @@
   ],
   "functions": {
     "api/cron/remind.ts": { "maxDuration": 60 },
-    "api/push/*.ts": { "maxDuration": 15 }
+    "api/push/*.ts": { "maxDuration": 15 },
+    "api/cloud/*.ts": { "maxDuration": 15, "includeFiles": "selah.cloud.json" }
   },
   "crons": [
     { "path": "/api/cron/remind", "schedule": "0 0 * * *" },

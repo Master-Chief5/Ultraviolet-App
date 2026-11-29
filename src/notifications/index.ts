@@ -13,7 +13,8 @@
  * call requestNotificationPermission().
  */
 import { useDaily, useProgress, useSettings, type DailyEntry, type SettingsState } from '@/store';
-import { dayKey, timeZone } from '@/lib/dates';
+import { dayKey, msUntilMidnight, timeZone } from '@/lib/dates';
+import { isNative } from '@/native/platform';
 import { isIOS, isStandalone } from '@/lib/platform';
 import { streaks } from '@/lib/stats';
 import { toast } from '@/ui';
@@ -34,10 +35,27 @@ import {
   nextWake,
   rearmForNewTime,
   refLabel,
+  type PermissionState_,
   type ReminderKind,
   type ReminderMessage,
 } from './logic';
-import { ensurePushSubscription, fetchPushConfig, pushCapable, registration, removePushSubscription, requestServerTest, syncPush } from './push';
+import {
+  TEST_ID,
+  capacitorAdapter,
+  onAppResume,
+  onNotificationTap,
+  syncNativeReminders,
+  type NotificationAdapter,
+} from './native';
+import {
+  ensurePushSubscription,
+  fetchPushConfig,
+  pushCapable,
+  registration,
+  removePushSubscription,
+  requestServerTest,
+  syncPush,
+} from './push';
 import { setStatus, useReminderStatus } from './status';
 
 export { useReminderStatus, arrivesWhenClosed } from './status';
@@ -62,7 +80,22 @@ export interface NotificationSupport {
 
 export function notificationSupport(): NotificationSupport {
   if (typeof window === 'undefined') {
-    return { supported: false, permission: 'unsupported', standalone: false, needsInstall: false, pushSupported: false };
+    return {
+      supported: false,
+      permission: 'unsupported',
+      standalone: false,
+      needsInstall: false,
+      pushSupported: false,
+    };
+  }
+  if (isNative()) {
+    return {
+      supported: true,
+      permission: nativePermission,
+      standalone: true,
+      needsInstall: false,
+      pushSupported: false,
+    };
   }
   const supported = 'Notification' in window;
   const standalone = isStandalone();
@@ -76,7 +109,19 @@ export function notificationSupport(): NotificationSupport {
 }
 
 /** Show the browser's permission prompt (only call from a user gesture). Never throws. */
-export async function requestNotificationPermission(): Promise<NotificationPermission | 'unsupported'> {
+export async function requestNotificationPermission(): Promise<
+  NotificationPermission | 'unsupported'
+> {
+  if (isNative()) {
+    try {
+      nativePermission = await nativeAdapter().requestPermission();
+    } catch {
+      /* keep the cached state */
+    }
+    setStatus({ permission: nativePermission });
+    void replanNative();
+    return nativePermission;
+  }
   if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
   let result: NotificationPermission = Notification.permission;
   if (result === 'default') {
@@ -84,7 +129,8 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
       // Old Safari only supports the callback form.
       result = await new Promise<NotificationPermission>((resolve) => {
         const p = Notification.requestPermission(resolve);
-        if (p && typeof p.then === 'function') p.then(resolve, () => resolve(Notification.permission));
+        if (p && typeof p.then === 'function')
+          p.then(resolve, () => resolve(Notification.permission));
       });
     } catch {
       result = Notification.permission;
@@ -95,7 +141,12 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
 }
 
 /** Send a notification right now, through the strongest layer available. */
-export async function sendTestNotification(): Promise<{ ok: boolean; reason?: string; via?: 'push' | 'local' }> {
+export async function sendTestNotification(): Promise<{
+  ok: boolean;
+  reason?: string;
+  via?: 'push' | 'local';
+}> {
+  if (isNative()) return sendNativeTest();
   const support = notificationSupport();
   if (!support.supported) {
     return {
@@ -114,17 +165,26 @@ export async function sendTestNotification(): Promise<{ ok: boolean; reason?: st
           : 'Allow notifications first.',
     };
   }
-  if (useReminderStatus.getState().push === 'active' && (await requestServerTest())) return { ok: true, via: 'push' };
+  if (useReminderStatus.getState().push === 'active' && (await requestServerTest()))
+    return { ok: true, via: 'push' };
   const shown = await showSystem(
     { title: 'A quiet test', body: 'This is how your daily reminder will arrive.' },
     { tag: TEST_TAG, url: '/settings#reminders' },
   );
-  return shown ? { ok: true, via: 'local' } : { ok: false, reason: useReminderStatus.getState().lastError ?? 'The notification could not be shown.' };
+  return shown
+    ? { ok: true, via: 'local' }
+    : {
+        ok: false,
+        reason: useReminderStatus.getState().lastError ?? 'The notification could not be shown.',
+      };
 }
 
 // ───────────────────────────── showing things ─────────────────────────────
 
-async function showSystem(msg: ReminderMessage, opts: { tag: string; url: string }): Promise<boolean> {
+async function showSystem(
+  msg: ReminderMessage,
+  opts: { tag: string; url: string },
+): Promise<boolean> {
   const options: RichNotificationOptions = {
     body: msg.body,
     tag: opts.tag,
@@ -148,12 +208,17 @@ async function showSystem(msg: ReminderMessage, opts: { tag: string; url: string
     };
     return true;
   } catch (err) {
-    setStatus({ lastError: err instanceof Error ? err.message : 'The notification could not be shown.' });
+    setStatus({
+      lastError: err instanceof Error ? err.message : 'The notification could not be shown.',
+    });
     return false;
   }
 }
 
-type BadgeNavigator = Navigator & { setAppBadge?: (n?: number) => Promise<void>; clearAppBadge?: () => Promise<void> };
+type BadgeNavigator = Navigator & {
+  setAppBadge?: (n?: number) => Promise<void>;
+  clearAppBadge?: () => Promise<void>;
+};
 let badgeOn: boolean | undefined;
 
 function setBadge(on: boolean): void {
@@ -225,7 +290,9 @@ async function runCheck({ fromPush = false }: { fromPush?: boolean }): Promise<v
   const r = settings.reminder;
   const now = new Date();
   const completedToday = Boolean(todayEntry(now)?.completedAt);
-  setBadge(settings.onboarded && badgeWanted({ now, enabled: r.enabled, time: r.time, completedToday }));
+  setBadge(
+    settings.onboarded && badgeWanted({ now, enabled: r.enabled, time: r.time, completedToday }),
+  );
   if (!r.enabled || !settings.onboarded) return;
 
   const record = await readNotify();
@@ -251,7 +318,10 @@ async function runCheck({ fromPush = false }: { fromPush?: boolean }): Promise<v
   }
   const msg = compose(action.kind, now);
   if (action.type === 'toast') {
-    toast(`${msg.title} · ${msg.body}`, { duration: 9000, action: { label: 'Begin', onClick: () => navigateTo('/') } });
+    toast(`${msg.title} · ${msg.body}`, {
+      duration: 9000,
+      action: { label: 'Begin', onClick: () => navigateTo('/') },
+    });
   } else if (!(await showSystem(msg, { tag: DAILY_TAG, url: '/' }))) {
     return;
   }
@@ -288,7 +358,9 @@ type PeriodicSyncManager = {
 
 async function reconcilePeriodic(): Promise<void> {
   const reg = await registration();
-  const ps = (reg as (ServiceWorkerRegistration & { periodicSync?: PeriodicSyncManager }) | undefined)?.periodicSync;
+  const ps = (
+    reg as (ServiceWorkerRegistration & { periodicSync?: PeriodicSyncManager }) | undefined
+  )?.periodicSync;
   if (!ps) {
     setStatus({ periodic: 'unavailable' });
     return;
@@ -300,7 +372,9 @@ async function reconcilePeriodic(): Promise<void> {
     return;
   }
   try {
-    const perm = await navigator.permissions.query({ name: 'periodic-background-sync' as PermissionName });
+    const perm = await navigator.permissions.query({
+      name: 'periodic-background-sync' as PermissionName,
+    });
     if (perm.state !== 'granted') {
       setStatus({ periodic: 'unavailable' });
       return;
@@ -315,7 +389,10 @@ async function reconcilePeriodic(): Promise<void> {
 function pushPayload() {
   const s = useSettings.getState();
   const today = dayKey();
-  const prefs = buildPushPrefs({ time: s.reminder.time, eveningNudge: s.reminder.eveningNudge, name: s.name }, timeZone());
+  const prefs = buildPushPrefs(
+    { time: s.reminder.time, eveningNudge: s.reminder.eveningNudge, name: s.name },
+    timeZone(),
+  );
   const streak = streaks(useProgress.getState().log, today).current;
   return { prefs, state: buildPushState(useDaily.getState().days, today, streak) };
 }
@@ -356,7 +433,10 @@ async function reconcilePush(forceSync = false): Promise<void> {
       }
       if (res === 'failed') {
         // The server may still deliver, but we cannot be sure: let the local layers stay on duty too.
-        setStatus({ push: 'error', lastError: 'The reminder service could not be reached just now.' });
+        setStatus({
+          push: 'error',
+          lastError: 'The reminder service could not be reached just now.',
+        });
         return;
       }
     }
@@ -398,6 +478,10 @@ function onWake(): void {
 }
 
 function onSettings(next: SettingsState, prev: SettingsState): void {
+  if (isNative()) {
+    if (next.reminder !== prev.reminder || next.onboarded !== prev.onboarded) void replanNative();
+    return;
+  }
   const a = next.reminder;
   const b = prev.reminder;
   const onboardedChanged = next.onboarded !== prev.onboarded;
@@ -418,12 +502,19 @@ function onSettings(next: SettingsState, prev: SettingsState): void {
   else if (a.push && a.enabled) void enqueue(() => reconcilePush(true));
 }
 
-function onDaily(next: { days: Record<string, DailyEntry> }, prev: { days: Record<string, DailyEntry> }): void {
+function onDaily(
+  next: { days: Record<string, DailyEntry> },
+  prev: { days: Record<string, DailyEntry> },
+): void {
   if (next.days === prev.days) return;
   const today = dayKey();
   const n = next.days[today];
   const p = prev.days[today];
   if (n?.key === p?.key && n?.completedAt === p?.completedAt) return;
+  if (isNative()) {
+    void replanNative();
+    return;
+  }
   if (n?.completedAt && !p?.completedAt) void closeShownReminders();
   void checkNow();
   // Tell the server what today holds, so it names the passage — and stays quiet once it is read.
@@ -431,10 +522,14 @@ function onDaily(next: { days: Record<string, DailyEntry> }, prev: { days: Recor
 }
 
 function onWorkerMessage(event: MessageEvent): void {
-  const data = event.data as { type?: string; payload?: { tag?: string; title?: string; body?: string } } | null;
+  const data = event.data as {
+    type?: string;
+    payload?: { tag?: string; title?: string; body?: string };
+  } | null;
   if (data?.type !== 'PUSH') return;
   if (data.payload?.tag === DAILY_TAG) void checkNow({ fromPush: true });
-  else if (data.payload?.title) toast(data.payload.body ? `${data.payload.title} · ${data.payload.body}` : data.payload.title);
+  else if (data.payload?.title)
+    toast(data.payload.body ? `${data.payload.title} · ${data.payload.body}` : data.payload.title);
 }
 
 let started = false;
@@ -443,6 +538,10 @@ let started = false;
 export function initNotifications(): void {
   if (started || typeof window === 'undefined') return;
   started = true;
+  if (isNative()) {
+    initNative();
+    return;
+  }
 
   onPermissionMaybeChanged();
   schedule();
@@ -457,7 +556,8 @@ export function initNotifications(): void {
   try {
     navigator.serviceWorker?.addEventListener('message', onWorkerMessage);
     // On a first visit the worker registers after we start: set up sync and push once it is ready.
-    if (!navigator.serviceWorker?.controller) void navigator.serviceWorker?.ready.then(() => reconcile());
+    if (!navigator.serviceWorker?.controller)
+      void navigator.serviceWorker?.ready.then(() => reconcile());
   } catch {
     /* no service worker */
   }
@@ -478,4 +578,109 @@ export function initNotifications(): void {
     reconcile: () => reconcile(true),
     status: () => useReminderStatus.getState(),
   };
+}
+
+// ───────────────────────────── native (Android app) ─────────────────────────────
+
+/** Last known notification permission on native; kept fresh on start and resume so notificationSupport() stays synchronous. */
+let nativePermission: PermissionState_ = 'default';
+let adapter: NotificationAdapter | undefined;
+const nativeAdapter = () => (adapter ??= capacitorAdapter());
+
+async function refreshNativePermission(): Promise<void> {
+  try {
+    nativePermission = await nativeAdapter().permission();
+  } catch {
+    /* keep the cached state */
+  }
+  setStatus({ permission: nativePermission });
+}
+
+let midnight: ReturnType<typeof setTimeout> | undefined;
+
+/** Re-plan the scheduled reminders from the stores. Serialised; safe to call as often as you like. */
+function replanNative(): Promise<void> {
+  return enqueue(async () => {
+    const s = useSettings.getState();
+    const now = new Date();
+    const today = dayKey(now);
+    const days = useDaily.getState().days;
+    const st = streaks(useProgress.getState().log, today);
+    try {
+      const res = await syncNativeReminders(nativeAdapter(), {
+        now,
+        reminder: s.reminder,
+        onboarded: s.onboarded,
+        permission: nativePermission,
+        completedDays: Object.keys(days).filter((d) => days[d]?.completedAt),
+        todayRef: refLabel(days[today]?.key),
+        streak: st.current,
+        atRisk: st.atRisk,
+      });
+      const on = s.reminder.enabled && s.onboarded;
+      setStatus({
+        native: !on
+          ? 'off'
+          : nativePermission === 'granted'
+            ? 'active'
+            : nativePermission === 'denied'
+              ? 'denied'
+              : 'pending',
+        local: on && res.next ? 'active' : 'off',
+        nextAt: res.next?.getTime(),
+        lastError: undefined,
+      });
+    } catch (err) {
+      setStatus({
+        native: 'error',
+        lastError: err instanceof Error ? err.message : 'Reminders could not be scheduled.',
+      });
+    }
+    // The day rolls over: plan again just after midnight.
+    if (midnight) clearTimeout(midnight);
+    midnight = setTimeout(() => void replanNative(), msUntilMidnight(new Date()) + 5000);
+  });
+}
+
+async function sendNativeTest(): Promise<{ ok: boolean; reason?: string; via?: 'local' }> {
+  await refreshNativePermission();
+  if (nativePermission !== 'granted') {
+    return {
+      ok: false,
+      reason:
+        nativePermission === 'denied'
+          ? 'Notifications are turned off for Selah in Android settings.'
+          : 'Allow notifications first.',
+    };
+  }
+  try {
+    const a = nativeAdapter();
+    await a.ensureChannel();
+    await a.schedule([
+      {
+        id: TEST_ID,
+        title: 'A quiet test',
+        body: 'This is how your daily reminder will arrive.',
+        url: '/settings#reminders',
+      },
+    ]);
+    return { ok: true, via: 'local' };
+  } catch (err) {
+    return {
+      ok: false,
+      reason: err instanceof Error ? err.message : 'The notification could not be shown.',
+    };
+  }
+}
+
+function initNative(): void {
+  setStatus({ periodic: 'unavailable', push: 'unavailable', serverReady: false });
+  const wake = () => {
+    void refreshNativePermission().then(() => replanNative());
+  };
+  wake();
+  void onAppResume(wake).catch(() => undefined);
+  void onNotificationTap((url) => navigateTo(url)).catch(() => undefined);
+  useSettings.subscribe(onSettings);
+  useDaily.subscribe(onDaily);
 }

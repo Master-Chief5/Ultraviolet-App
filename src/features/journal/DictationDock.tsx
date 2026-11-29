@@ -4,6 +4,10 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Keyboard, Mic, MicOff, Square } from 'lucide-react';
 import { Button, cx } from '@/ui';
 import { isIOS } from '@/lib/platform';
+import { isNative } from '@/native/platform';
+
+/** The Android app's WebView cannot listen; the keyboard's own microphone can. */
+export const KEYBOARD_MIC_LINE = 'Tap the microphone on your keyboard to speak your reflection';
 import { describeError, describePause, formatElapsed, type DictationNotice } from './dictation';
 import type { UseDictation } from './useDictation';
 
@@ -47,13 +51,23 @@ export function DictationDock({
   const listening = snap.status === 'listening';
   const starting = snap.status === 'requesting';
   const elapsed = useElapsed(snap.since, listening);
+  // In the Android app there is no speech recognition in the WebView: voice typing is the keyboard's job.
+  const keyboardOnly = !d.supported && isNative();
+
+  // ?voice=1 in the app: just open the keyboard on the page.
+  useEffect(() => {
+    if (!armed || !keyboardOnly) return;
+    onDisarm();
+    onUseKeyboard();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   let notice: (DictationNotice & { kind: 'error' | 'pause' }) | undefined;
   if (snap.status === 'error' && snap.error)
     notice = { ...describeError(snap.error, platform()), kind: 'error' };
   else if (snap.status === 'paused' && snap.pause)
     notice = { ...describePause(snap.pause), kind: 'pause' };
-  else if (armed && !d.supported)
+  else if (armed && !d.supported && !keyboardOnly)
     notice = { ...describeError('unsupported', platform()), kind: 'error' };
 
   const showInvite = armed && d.supported && snap.status === 'idle';
@@ -66,7 +80,9 @@ export function DictationDock({
         ? 'Paused'
         : snap.status === 'error'
           ? 'Not listening'
-          : 'Tap to speak';
+          : keyboardOnly
+            ? 'Voice typing'
+            : 'Tap to speak';
 
   const act = () => {
     if (!notice) return;
@@ -187,10 +203,17 @@ export function DictationDock({
           type="button"
           className={cx('journal-mic', (listening || starting) && 'is-on')}
           aria-pressed={listening || starting}
-          aria-label={listening || starting ? 'Stop voice typing' : 'Start voice typing'}
+          aria-label={
+            keyboardOnly
+              ? KEYBOARD_MIC_LINE
+              : listening || starting
+                ? 'Stop voice typing'
+                : 'Start voice typing'
+          }
           onClick={() => {
             onDisarm();
-            d.toggle();
+            if (keyboardOnly) onUseKeyboard();
+            else d.toggle();
           }}
         >
           <span className="journal-mic__glow" aria-hidden />
@@ -212,8 +235,12 @@ export function DictationDock({
               {formatElapsed(elapsed)}
             </span>
           ) : (
-            <span className="journal-dock__sub">
-              {d.supported ? 'Or type. Both work together.' : 'Use your keyboard’s microphone'}
+            <span className={cx('journal-dock__sub', keyboardOnly && 'journal-dock__sub--wrap')}>
+              {d.supported
+                ? 'Or type. Both work together.'
+                : keyboardOnly
+                  ? KEYBOARD_MIC_LINE
+                  : 'Use your keyboard’s microphone'}
             </span>
           )}
         </div>

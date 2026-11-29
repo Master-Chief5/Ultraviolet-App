@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { drawChapter, scopeChapters, SCOPES, unreadInScope } from './daily';
-import { ALL_CHAPTER_KEYS, parseChapterKey } from './canon';
+import { drawChapter, lengthInfo, LENGTHS, LONG_MIN_MINUTES, scopeChapters, SCOPES, unreadInScope } from './daily';
+import { ALL_CHAPTER_KEYS, chapterMinutes, chapterWords, parseChapterKey } from './canon';
 import { summarize, streaks, pace, formatPercent, activityByDay } from './stats';
 import { addDays } from './dates';
 
@@ -100,5 +100,48 @@ describe('stats', () => {
     expect(p.chaptersPerDay).toBeCloseTo(1);
     expect(p.daysToFinish).toBe(1179);
     expect(pace([], 0).chaptersPerDay).toBe(0);
+  });
+});
+
+describe('reading length', () => {
+  it('bands are word-count based, non-empty and roughly a third each', () => {
+    expect(ALL_CHAPTER_KEYS.reduce((n, k) => n + chapterWords(k), 0)).toBeGreaterThan(700_000);
+    expect(ALL_CHAPTER_KEYS.every((k) => chapterWords(k) > 0)).toBe(true);
+    const share = (id: 'short' | 'long') => ALL_CHAPTER_KEYS.filter(lengthInfo(id).includes).length / ALL_CHAPTER_KEYS.length;
+    expect(share('short')).toBeGreaterThan(0.28);
+    expect(share('short')).toBeLessThan(0.4);
+    expect(share('long')).toBeGreaterThan(0.28);
+    expect(share('long')).toBeLessThan(0.45);
+    expect(ALL_CHAPTER_KEYS.filter(lengthInfo('any').includes)).toHaveLength(1189);
+    expect(chapterMinutes('PSA.117')).toBe(1);
+    expect(chapterMinutes('PSA.119')).toBeGreaterThanOrEqual(LONG_MIN_MINUTES);
+    expect(LENGTHS.map((l) => l.id)).toEqual(['short', 'any', 'long']);
+    for (const s of SCOPES) {
+      const pool = scopeChapters(s.id);
+      expect(pool.some(lengthInfo('short').includes) || s.id === 'law').toBe(true);
+      expect(pool.some(lengthInfo('long').includes)).toBe(true);
+    }
+  });
+  it('draws inside the band while it has unread chapters, then falls back gracefully', () => {
+    for (const length of ['short', 'long'] as const) {
+      const band = lengthInfo(length);
+      const read = new Set<string>();
+      let day = '2026-01-01';
+      const inBand = scopeChapters('gospels').filter(band.includes).length;
+      for (let i = 0; i < 89; i++) {
+        const k = drawChapter({ seed: 3, day, scope: 'gospels', read, length });
+        expect(read.has(k)).toBe(false);
+        expect(band.includes(k)).toBe(i < inBand);
+        read.add(k);
+        day = addDays(day, 1);
+      }
+      expect(parseChapterKey(drawChapter({ seed: 3, day, scope: 'gospels', read, length }))).toBeDefined();
+    }
+  });
+  it('is deterministic, and the default is the original draw', () => {
+    const base = { seed: 11, day: '2026-11-29', scope: 'whole' as const, read: {} };
+    expect(drawChapter({ ...base, length: 'long' })).toBe(drawChapter({ ...base, length: 'long' }));
+    expect(drawChapter({ ...base, length: 'any' })).toBe(drawChapter(base));
+    expect(lengthInfo('short').includes(drawChapter({ ...base, length: 'short' }))).toBe(true);
   });
 });

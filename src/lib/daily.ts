@@ -2,7 +2,7 @@
  * The daily draw: one random chapter per day, stable for that day, preferring chapters
  * that have not been read yet so that — a day at a time — the whole of Scripture is covered.
  */
-import { BOOKS, chapterKey, type Book, type ChapterKey } from './canon';
+import { BOOKS, chapterKey, chapterMinutes, type Book, type ChapterKey } from './canon';
 import type { DayKey } from './dates';
 import { seededRandom, pick } from './rng';
 
@@ -55,6 +55,47 @@ export function scopeInfo(id: ReadingScope): ScopeInfo {
   return SCOPES.find((s) => s.id === id) ?? SCOPES[0];
 }
 
+export type ReadingLength = 'short' | 'any' | 'long';
+
+export interface LengthInfo {
+  id: ReadingLength;
+  /** Short label for compact controls */
+  label: string;
+  name: string;
+  blurb: string;
+  includes: (key: ChapterKey) => boolean;
+}
+
+/**
+ * Reading-length bands, by whole minutes at the app's reading pace (BSB word counts).
+ * The thresholds split the 1,189 chapters roughly into thirds: 393 chapters (33%) take about
+ * 2 minutes or less, 510 (43%) about 4 minutes or more (286 sit at 3 minutes in between).
+ */
+export const SHORT_MAX_MINUTES = 2;
+export const LONG_MIN_MINUTES = 4;
+
+export const LENGTHS: LengthInfo[] = [
+  {
+    id: 'short',
+    label: 'Shorter',
+    name: 'Shorter',
+    blurb: `About ${SHORT_MAX_MINUTES} minutes or less`,
+    includes: (k) => chapterMinutes(k) <= SHORT_MAX_MINUTES,
+  },
+  { id: 'any', label: 'Any', name: 'Any length', blurb: 'Any chapter, short or long', includes: () => true },
+  {
+    id: 'long',
+    label: 'Longer',
+    name: 'Longer',
+    blurb: `About ${LONG_MIN_MINUTES} minutes or more`,
+    includes: (k) => chapterMinutes(k) >= LONG_MIN_MINUTES,
+  },
+];
+
+export function lengthInfo(id: ReadingLength | undefined): LengthInfo {
+  return LENGTHS.find((l) => l.id === id) ?? LENGTHS[1];
+}
+
 const POOLS = new Map<ReadingScope, ChapterKey[]>();
 
 /** Every chapter key inside a scope, canonical order. */
@@ -73,6 +114,8 @@ export interface DrawInput {
   seed: number;
   day: DayKey;
   scope: ReadingScope;
+  /** Preferred chapter length (default 'any') */
+  length?: ReadingLength;
   /** Chapters already read (any source) */
   read: ReadonlySet<ChapterKey> | Record<ChapterKey, unknown>;
   /** 0 for the first draw of the day, 1.. for each "draw another" */
@@ -89,17 +132,24 @@ function has(read: DrawInput['read'], key: ChapterKey): boolean {
 
 /**
  * Deterministically draw the chapter for a day.
+ *  0. With a length other than 'any': unread chapters in scope and in that band (minus `avoid`).
  *  1. Unread chapters in scope (minus `avoid`) — uniform random.
  *  2. If the scope is finished: the least-recently-read third of the scope (minus `avoid`).
  *  3. Fallback: anything in scope.
  */
 export function drawChapter(input: DrawInput): ChapterKey {
-  const { seed, day, scope, read, attempt = 0, lastRead } = input;
+  const { seed, day, scope, read, attempt = 0, lastRead, length = 'any' } = input;
   const avoid = new Set(input.avoid ?? []);
   const all = scopeChapters(scope);
-  const rand = seededRandom(seed, day, scope, attempt);
+  // 'any' keeps the original seed so existing draws are unchanged.
+  const rand = length === 'any' ? seededRandom(seed, day, scope, attempt) : seededRandom(seed, day, scope, attempt, length);
 
   const unread = all.filter((k) => !has(read, k) && !avoid.has(k));
+  if (length !== 'any') {
+    const band = lengthInfo(length);
+    const inBand = unread.filter(band.includes);
+    if (inBand.length) return pick(inBand, rand);
+  }
   if (unread.length) return pick(unread, rand);
 
   const unreadAny = all.filter((k) => !has(read, k));

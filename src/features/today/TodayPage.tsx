@@ -5,7 +5,7 @@ import { Button, EmptyState, IconButton, Page, PageSection } from '@/ui';
 import { to } from '@/app/routes';
 import { parseChapterKey } from '@/lib/canon';
 import { chapterVerses, chapterWordCount, readingMinutes } from '@/lib/bible';
-import { scopeInfo, unreadInScope } from '@/lib/daily';
+import { scopeInfo, unreadInScope, type ReadingLength } from '@/lib/daily';
 import { formatLongDate, greeting } from '@/lib/dates';
 import { activityByDay, streaks, summarize } from '@/lib/stats';
 import { haptic } from '@/lib/platform';
@@ -39,6 +39,7 @@ export default function TodayPage() {
   const days = useDaily((s) => s.days);
   const ensureToday = useDaily((s) => s.ensureToday);
   const reroll = useDaily((s) => s.reroll);
+  const setLength = useDaily((s) => s.setLength);
   const rerollsLeft = useDaily((s) => s.rerollsLeft(day));
   const name = useSettings((s) => s.name);
   const scope = useSettings((s) => s.scope);
@@ -87,6 +88,13 @@ export default function TodayPage() {
   const onReroll = useCallback(() => {
     if (reroll(day)) haptic(8);
   }, [reroll, day]);
+  const onLength = useCallback(
+    (l: ReadingLength) => {
+      setLength(l, day);
+      haptic(8);
+    },
+    [setLength, day],
+  );
 
   const g = greetingParts(greeting(), name);
 
@@ -141,6 +149,8 @@ export default function TodayPage() {
               unveil={unveil}
               rerollsLeft={rerollsLeft}
               onReroll={onReroll}
+              length={entry.length ?? 'any'}
+              onLength={onLength}
               scopeName={scopeInfo(drawnScope).name}
               unread={unread}
               onOpenScope={() => setScopeOpen(true)}

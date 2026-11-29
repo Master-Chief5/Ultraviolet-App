@@ -1,23 +1,33 @@
 {
   "name": "selah",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Selah — a cinematic Bible companion: a daily reading, a reflection journal, progress across all of Scripture and deep topical search.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "build:native": "vite build --mode native --outDir dist-native",
+    "android:sync": "npm run build:native && cap sync android",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/browser": "^8.0.5",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/share": "^8.0.3",
     "@fontsource-variable/cormorant": "^5.3.0",
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/newsreader": "^5.3.0",
     "@vercel/blob": "^2.9.0",
     "idb-keyval": "^6.3.0",
+    "jose": "^6.2.18",
     "lucide-react": "^1.82.0",
     "motion": "^14.14.0",
     "react": "^19.3.1",
@@ -27,6 +37,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

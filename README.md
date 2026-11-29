@@ -14,6 +14,8 @@ was just said.
 yet, so over time it walks you through the whole Bible without a fixed plan. You choose where it
 draws from: the whole Bible, the Old or New Testament, the Gospels, Psalms & Wisdom, or the
 Letters. If today's chapter is not the right one, you can draw another up to three times a day.
+You can also ask for a shorter reading (about 2 minutes or less) or a longer one (about 4
+minutes or more); switching between them on Today is free and brings back the same two passages.
 Once every chapter in a scope has been read, it starts revisiting the ones you read longest ago.
 
 **The reader.** Three public-domain translations are bundled: the Berean Standard Bible (the
@@ -77,12 +79,62 @@ Berean Standard Bible work offline; the other translations, the topical index, c
 and the meaning-search model are downloaded the first time they are used and then also work
 offline. Use your browser's "Install" or "Add to Home Screen" to keep it like an app.
 
-**Your data.** There is no account and no server-side copy of your journal or progress. Everything
-is stored in the browser on this device (IndexedDB). Settings → Your data lets you export a backup
+**Your data.** Everything is stored in the browser on this device (IndexedDB), and Selah works fully
+without an account. If you sign in with Google (see *Sync and Google sign-in* below), a copy is also
+kept with your account so it appears on your other devices. Settings → Your data lets you export a backup
 file, import one (merge or replace) and erase everything. Make a backup before clearing browser
 data or changing phones. If you switch on push reminders, the server stores only what it needs to
 send them: the push subscription, your reminder time and time zone, your first name if you gave
 one (for the greeting), today's chapter, your streak and whether today's reading is done.
+
+## Sync and Google sign-in
+
+Your data always lives on each device, and Selah keeps working signed out and offline. When you
+sign in with Google (Settings → Account & sync, or "Sign in to restore" on the first welcome
+card), your progress, daily readings, reflections, saved verses and settings sync through your
+Vercel deployment and appear on every device where you sign in with the same account. Journal
+drafts, the onboarding state and the push-reminder switch stay on each device.
+
+**How conflicts resolve.** Devices merge rather than overwrite: for each reflection or saved verse
+the most recently edited copy wins, and a deletion wins over any older copy, so deleting on one
+device removes it everywhere. Reading progress is combined from all devices, and settings follow
+whichever device changed them last. The first sign-in on a device that already has data simply
+combines it with your account's copy.
+
+**Privacy.** The copy is stored as one private file per Google account in the project owner's own
+Vercel Blob store (the file name is a hash of the account id, not the email). Nobody else's
+service holds it. Sign-in only proves which Google account you are; Selah never sees your
+password. "Delete cloud copy" removes the file; "Sign out" keeps this device's data.
+
+**One-time setup** (until then the app quietly shows "Sync is not set up yet"):
+
+1. In the Vercel project, open **Storage → Create → Blob**, create a store with **private** access
+   and connect it to the project (this adds `BLOB_READ_WRITE_TOKEN`; the push-reminder store can
+   be reused).
+2. In the Google Cloud console, **APIs & Services → Credentials → Create credentials → OAuth
+   client ID**, type **Web application**. Under **Authorised JavaScript origins** add your site's
+   address, e.g. `https://your-selah.vercel.app` (and `http://localhost:5173` if you want to try
+   it with `vercel dev`). No redirect URIs are needed. If Google asks for a consent screen, an
+   "External" app in testing mode with yourself as a test user is enough.
+3. Put the client ID and the site address in `selah.cloud.json`:
+
+   ```json
+   { "googleClientId": "1234-abc.apps.googleusercontent.com", "siteOrigin": "https://your-selah.vercel.app", "allowedEmails": [] }
+   ```
+
+   or set `GOOGLE_CLIENT_ID` and `SITE_ORIGIN` as environment variables instead (they win over
+   the file). Optionally list the Google accounts allowed to sync in `allowedEmails` (or
+   `ALLOWED_EMAILS`, comma separated); when the list is empty, up to 50 accounts can sign in.
+   These values are public, not secrets.
+4. Redeploy. To use sync in the Android app, rebuild the APK after step 3, or type the site
+   address into Settings → Account & sync in the app.
+
+The session signing key is generated automatically and kept in the private Blob store; set a
+`SESSION_SECRET` (32+ random characters) only if you prefer to manage it yourself. Changing it
+signs every device out (their data stays on the devices).
+
+In the Android app, Google does not allow sign-in inside the app itself, so "Sign in with Google"
+opens your browser at `/auth/app`, and "Return to Selah" brings you back signed in.
 
 ## Running it
 
@@ -99,6 +151,61 @@ npm run preview    # serve the production build locally
 The service worker is only active in the production build, so test offline behaviour with
 `npm run build` and `npm run preview`.
 
+## Android app (APK)
+
+Selah also comes as an Android app, built with Capacitor from the same code. The APK carries
+everything inside it: the app, all three translations, the topical index, cross references and the
+meaning-search pack. It works with no network from the very first launch, and nothing is
+downloaded later.
+
+On Android a few things work differently:
+
+- **Reminders** are scheduled on the phone itself for the next two weeks (re-planned each time
+  you open Selah), so they arrive even when Selah is closed, with no server. Android may deliver
+  them a few minutes late to save battery. Tapping one opens Today.
+- **Voice typing** uses your keyboard's microphone key (the in-app microphone needs speech
+  recognition, which the Android WebView does not have).
+- **Exporting** a backup or your journal opens the share sheet, so you can save the file to Files
+  or Drive, or send it somewhere.
+
+**Installing it.** Copy the `.apk` to the phone (or download it there) and open it. Android asks
+you to allow installs from the app you opened it with (your browser or Files app): allow it, then
+tap Install. Open Selah and allow notifications when it asks for them.
+
+**Your data lives inside the app.** Uninstalling Selah deletes your progress and journal. Before
+you uninstall or change phones, export a backup in Settings → Your data, and import it again
+afterwards. The Android app and the website keep separate data unless you sign in to sync on both.
+
+**Updates** install over the old version only if they are signed with the same keystore. Keep
+the keystore and its password safe: if they are lost, a new build has to be installed fresh
+(after exporting a backup and uninstalling the old app).
+
+**Rebuilding it.** You need Node.js 22+, JDK 21 and the Android SDK (platform 36, build-tools 35)
+with `ANDROID_HOME` pointing at it.
+
+```sh
+npm install
+npm run android:sync          # vite build --mode native → dist-native (no service worker), then cap sync
+cd android && ./gradlew assembleRelease
+# → android/app/build/outputs/apk/release/app-release.apk
+```
+
+Release signing comes from `android/keystore.properties` (gitignored, never commit it):
+
+```properties
+storeFile=/absolute/path/to/selah-release.keystore
+storePassword=...
+keyAlias=selah
+keyPassword=...
+```
+
+Without that file the release build is signed with the debug key, which is fine for trying it
+out but cannot update an APK signed with the release key. The version name comes from
+`package.json`; raise `versionCode` in `android/app/build.gradle` for each release you hand out.
+The native-only code lives in `src/native/platform.ts` (`isNative()`), `src/notifications/plan.ts`
+and `src/notifications/native.ts`; `capacitor.config.ts` holds the app id (`app.selah.bible`) and
+the system-bar and notification settings.
+
 ## Project layout
 
 | Path | What lives there |
@@ -113,8 +220,9 @@ The service worker is only active in the production build, so test offline behav
 | `src/scene` | the WebGL backdrop and its painted fallbacks |
 | `src/pwa` | service-worker registration and updates |
 | `src/notifications` | reminder scheduling across the three delivery layers |
+| `src/sync` | Google sign-in and cloud sync: the sync document and its merge, deletion tracking, the sync engine |
 | `src/sw.ts` | the service worker |
-| `api` | Vercel serverless functions for push reminders (`api/push/*`, `api/cron/remind`) |
+| `api` | Vercel serverless functions for push reminders (`api/push/*`, `api/cron/remind`) and sync (`api/cloud/*`) |
 | `scripts` | Python scripts that build the data files; `scripts/dev` holds Playwright helpers for development |
 | `public/data` | the Bible texts, topical index, cross references and meaning-search pack |
 

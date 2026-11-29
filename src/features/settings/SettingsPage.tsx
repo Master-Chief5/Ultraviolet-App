@@ -2,19 +2,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Languages, Sparkles, UserRound } from 'lucide-react';
-import { useProgress, useSettings } from '@/store';
-import { SCOPES, unreadInScope } from '@/lib/daily';
+import { useDaily, useProgress, useSettings } from '@/store';
+import { LENGTHS, SCOPES, unreadInScope } from '@/lib/daily';
 import { Page, PageSection, RowItem, Switch } from '@/ui';
 import { version } from '../../../package.json';
 import { AtmosphereSection } from './Atmosphere';
 import { DataSection } from './DataSection';
 import { ReadingSection } from './Reading';
 import { RemindersSection } from './Reminders';
+import { SyncSection } from './SyncSection';
 import { Block, ChoiceList, ICON, Section } from './parts';
 import './settings.css';
 
 const NAV = [
   { id: 'you', label: 'You' },
+  { id: 'sync', label: 'Account & sync' },
   { id: 'daily', label: 'Daily reading' },
   { id: 'reminders', label: 'Reminders' },
   { id: 'reading', label: 'Reading' },
@@ -104,7 +106,9 @@ function NameRow() {
 
 function DailySection() {
   const scope = useSettings((s) => s.scope);
+  const length = useSettings((s) => s.readingLength);
   const update = useSettings((s) => s.update);
+  const setLength = useDaily((s) => s.setLength);
   const read = useProgress((s) => s.read);
   const remaining = useMemo(() => new Map(SCOPES.map((s) => [s.id, unreadInScope(s.id, read)])), [read]);
   const left = remaining.get(scope) ?? 0;
@@ -129,6 +133,14 @@ function DailySection() {
             description: s.blurb,
             trailing: <span className="tabular faint">{(remaining.get(s.id) ?? 0).toLocaleString()} left</span>,
           }))}
+        />
+      </Block>
+      <Block label="Length of each day’s chapter">
+        <ChoiceList
+          label="Daily reading length"
+          value={length}
+          onChange={(v) => setLength(v)}
+          options={LENGTHS.map((l) => ({ value: l.id, title: l.name, description: l.blurb }))}
         />
       </Block>
     </Section>
@@ -232,6 +244,7 @@ export default function SettingsPage() {
           <Section id="you" title="You">
             <NameRow />
           </Section>
+          <SyncSection />
           <DailySection />
           <RemindersSection />
           <SearchSection />

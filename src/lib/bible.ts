@@ -8,7 +8,7 @@
  *
  * Works in the main thread and in workers (only uses fetch).
  */
-import { BOOKS, verseFromOrd, type BookId, getBook } from './canon';
+import { BOOKS, verseFromOrd, type BookId, getBook, WORDS_PER_MINUTE } from './canon';
 
 export type TranslationId = 'bsb' | 'kjv' | 'web';
 
@@ -140,7 +140,7 @@ export function chapterWordCount(data: TranslationData, bookId: BookId, chapter:
 
 /** Minutes to read a chapter at a reflective pace (~180 wpm), minimum 1. */
 export function readingMinutes(words: number): number {
-  return Math.max(1, Math.round(words / 180));
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 
 /** Sanity check used by tests and the data scripts. */

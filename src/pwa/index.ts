@@ -7,6 +7,7 @@
  */
 import { create } from 'zustand';
 import { isIOS, isStandalone } from '@/lib/platform';
+import { isNative } from '@/native/platform';
 import { toast } from '@/ui';
 import { navigateTo } from './navigate';
 
@@ -40,7 +41,7 @@ let deferred: BeforeInstallPromptEvent | null = null;
 let waitingWorker: ServiceWorker | null = null;
 let reloading = false;
 
-const safeStandalone = () => (typeof window === 'undefined' ? false : isStandalone());
+const safeStandalone = () => (typeof window === 'undefined' ? false : isNative() || isStandalone());
 
 export const usePwa = create<PwaState>()(() => ({
   canInstall: false,
@@ -123,6 +124,8 @@ let started = false;
 export function initPwa(): void {
   if (started || typeof window === 'undefined') return;
   started = true;
+  // The Android app ships its files inside the APK: no service worker, no install or update prompts.
+  if (isNative()) return;
 
   const display = window.matchMedia?.('(display-mode: standalone)');
   display?.addEventListener?.('change', () => {

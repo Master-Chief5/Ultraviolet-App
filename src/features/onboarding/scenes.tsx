@@ -3,13 +3,29 @@
  * word by word, one sentence, and at most one choice. Choices persist to the settings store
  * the moment they are made, so nothing is lost on refresh.
  */
-import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type MutableRefObject } from 'react';
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type MutableRefObject,
+} from 'react';
+import { RestoreFromAccount } from '@/features/account/RestoreFromAccount';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Bell, BellOff, Check, PlusSquare, Share, Upload } from 'lucide-react';
 import { Button, MotionGlass, cx, EASE_OUT, EASE_CINE } from '@/ui';
 import { useSettings } from '@/store';
 import { SCOPES, scopeChapters, scopeInfo, type ReadingScope } from '@/lib/daily';
-import { TRANSLATIONS, loadTranslation, translationInfo, verseTextByOrd, type TranslationId } from '@/lib/bible';
+import {
+  TRANSLATIONS,
+  loadTranslation,
+  translationInfo,
+  verseTextByOrd,
+  type TranslationId,
+} from '@/lib/bible';
 import { getBook, verseOrd } from '@/lib/canon';
 import { formatClock } from '@/lib/dates';
 import { parseBackup, restoreBackup } from '@/lib/backup';
@@ -30,7 +46,19 @@ import {
   type TitlePart,
 } from './logic';
 import { askNotificationPermission, currentReminderSupport } from './notify';
-import { ChoiceGlow, CountUp, SceneActions, SceneBody, SceneEyebrow, SceneLede, WelcomeTitle, useLayer, useRadioKeys, useScene } from './parts';
+import { isNative } from '@/native/platform';
+import {
+  ChoiceGlow,
+  CountUp,
+  SceneActions,
+  SceneBody,
+  SceneEyebrow,
+  SceneLede,
+  WelcomeTitle,
+  useLayer,
+  useRadioKeys,
+  useScene,
+} from './parts';
 
 /** What every card is given by the flow. */
 export interface SceneProps {
@@ -57,7 +85,11 @@ function usePrimary(primaryRef: SceneProps['primaryRef'], fn: () => void) {
 
 const LETTERS = 'Selah'.split('');
 
-export function TitleScene({ next, primaryRef, onRestored }: SceneProps & { onRestored: (message: string) => void }) {
+export function TitleScene({
+  next,
+  primaryRef,
+  onRestored,
+}: SceneProps & { onRestored: (message: string) => void }) {
   const { reduced } = useScene();
   usePrimary(primaryRef, next);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -74,7 +106,8 @@ export function TitleScene({ next, primaryRef, onRestored }: SceneProps & { onRe
     setError(null);
     setBusy(true);
     try {
-      if (file.size > BACKUP_MAX_BYTES) throw new Error('That file is far too large to be a Selah backup.');
+      if (file.size > BACKUP_MAX_BYTES)
+        throw new Error('That file is far too large to be a Selah backup.');
       const backup = parseBackup(await file.text());
       const summary = restoreBackup(backup, 'replace');
       onRestored(restoreMessage(summary));
@@ -122,15 +155,22 @@ export function TitleScene({ next, primaryRef, onRestored }: SceneProps & { onRe
         pause <span aria-hidden>·</span> read <span aria-hidden>·</span> reflect
       </motion.p>
       <motion.p className="welcome-meaning" {...deepLayer}>
-        A word found in the Psalms, where it calls the reader to stop and consider what was just said.
+        A word found in the Psalms, where it calls the reader to stop and consider what was just
+        said.
       </motion.p>
       <SceneActions
         secondary={
           <>
-            <button type="button" className="welcome-link" onClick={() => fileRef.current?.click()} disabled={busy}>
+            <button
+              type="button"
+              className="welcome-link"
+              onClick={() => fileRef.current?.click()}
+              disabled={busy}
+            >
               <Upload size={15} strokeWidth={1.7} aria-hidden />
               {busy ? 'Restoring your backup…' : 'I have a backup'}
             </button>
+            <RestoreFromAccount onRestored={onRestored} />
             <input
               ref={fileRef}
               type="file"
@@ -147,7 +187,12 @@ export function TitleScene({ next, primaryRef, onRestored }: SceneProps & { onRe
           </>
         }
       >
-        <Button variant="primary" size="lg" onClick={next} iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}>
+        <Button
+          variant="primary"
+          size="lg"
+          onClick={next}
+          iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}
+        >
           Begin
         </Button>
       </SceneActions>
@@ -158,7 +203,11 @@ export function TitleScene({ next, primaryRef, onRestored }: SceneProps & { onRe
 // ───────────────────────────── 2 · Scope ─────────────────────────────
 
 const SCOPE_IDS = SCOPES.map((s) => s.id);
-const SCOPE_TITLE: TitlePart[] = [{ text: 'A reading, ' }, { text: 'drawn for you', em: true }, { text: ' each day.' }];
+const SCOPE_TITLE: TitlePart[] = [
+  { text: 'A reading, ' },
+  { text: 'drawn for you', em: true },
+  { text: ' each day.' },
+];
 
 export function ScopeScene({ next, primaryRef }: SceneProps) {
   usePrimary(primaryRef, next);
@@ -175,13 +224,18 @@ export function ScopeScene({ next, primaryRef }: SceneProps) {
       <SceneEyebrow>Each day</SceneEyebrow>
       <WelcomeTitle parts={SCOPE_TITLE} />
       <SceneLede>
-        Every day Selah draws one chapter at random, from the chapters you have not read yet, until you have read all{' '}
-        <CountUp value={1189} />.
+        Every day Selah draws one chapter at random, from the chapters you have not read yet, until
+        you have read all <CountUp value={1189} />.
       </SceneLede>
       <p id={labelId} className="welcome-question">
         Where should it draw from?
       </p>
-      <div className="welcome-choices welcome-choices--scope" role="radiogroup" aria-labelledby={labelId} onKeyDown={onKeyDown}>
+      <div
+        className="welcome-choices welcome-choices--scope"
+        role="radiogroup"
+        aria-labelledby={labelId}
+        onKeyDown={onKeyDown}
+      >
         {SCOPES.map((s) => {
           const on = s.id === scope;
           return (
@@ -209,14 +263,21 @@ export function ScopeScene({ next, primaryRef }: SceneProps) {
                   </span>
                 </span>
                 <span className="welcome-choice__blurb">{s.blurb}</span>
-                <span className="welcome-choice__meta tabular">{plural(counts.get(s.id) ?? 0, 'chapter')}</span>
+                <span className="welcome-choice__meta tabular">
+                  {plural(counts.get(s.id) ?? 0, 'chapter')}
+                </span>
               </button>
             </MotionGlass>
           );
         })}
       </div>
       <SceneActions>
-        <Button variant="primary" size="lg" onClick={next} iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}>
+        <Button
+          variant="primary"
+          size="lg"
+          onClick={next}
+          iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}
+        >
           Continue
         </Button>
       </SceneActions>
@@ -248,7 +309,9 @@ export function NameScene({ next, primaryRef }: SceneProps) {
     <SceneBody>
       <SceneEyebrow>Reflect</SceneEyebrow>
       <WelcomeTitle parts={NAME_TITLE} />
-      <SceneLede>After each reading, write, or simply speak, what you heard. It stays here with you.</SceneLede>
+      <SceneLede>
+        After each reading, write, or simply speak, what you heard. It stays here with you.
+      </SceneLede>
       <motion.form className="welcome-name" onSubmit={onSubmit} {...fieldLayer}>
         <label htmlFor={inputId} className="welcome-question">
           What should Selah call you?
@@ -273,7 +336,12 @@ export function NameScene({ next, primaryRef }: SceneProps) {
         </p>
       </motion.form>
       <SceneActions>
-        <Button variant="primary" size="lg" onClick={go} iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}>
+        <Button
+          variant="primary"
+          size="lg"
+          onClick={go}
+          iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}
+        >
           {name.trim() ? 'Continue' : 'Continue without a name'}
         </Button>
       </SceneActions>
@@ -284,9 +352,15 @@ export function NameScene({ next, primaryRef }: SceneProps) {
 // ───────────────────────────── 4 · Translation ─────────────────────────────
 
 const TRANSLATION_IDS = TRANSLATIONS.map((t) => t.id);
-const TRANSLATION_TITLE: TitlePart[] = [{ text: 'Choose your ' }, { text: 'translation.', em: true }];
+const TRANSLATION_TITLE: TitlePart[] = [
+  { text: 'Choose your ' },
+  { text: 'translation.', em: true },
+];
 
-type Preview = { status: 'idle' | 'loading' } | { status: 'ready'; text: string } | { status: 'error'; message: string };
+type Preview =
+  | { status: 'idle' | 'loading' }
+  | { status: 'ready'; text: string }
+  | { status: 'error'; message: string };
 
 function john316Ord(): number {
   const john = getBook('JHN');
@@ -296,7 +370,11 @@ function john316Ord(): number {
 /** John 3:16 in each translation, loaded one after another (BSB first: it is the default). */
 function useJohnPreviews() {
   const [previews, setPreviews] = useState<Record<TranslationId, Preview>>(
-    () => Object.fromEntries(TRANSLATION_IDS.map((id) => [id, { status: 'idle' }])) as Record<TranslationId, Preview>,
+    () =>
+      Object.fromEntries(TRANSLATION_IDS.map((id) => [id, { status: 'idle' }])) as Record<
+        TranslationId,
+        Preview
+      >,
   );
   const [attempt, setAttempt] = useState<Record<TranslationId, number>>(
     () => Object.fromEntries(TRANSLATION_IDS.map((id) => [id, 0])) as Record<TranslationId, number>,
@@ -318,11 +396,17 @@ function useJohnPreviews() {
           if (!alive) return;
           setPreviews((p) => ({
             ...p,
-            [id]: text ? { status: 'ready', text } : { status: 'error', message: 'This verse is not in this translation.' },
+            [id]: text
+              ? { status: 'ready', text }
+              : { status: 'error', message: 'This verse is not in this translation.' },
           }));
         } catch {
           if (!alive) return;
-          if (!settled) setPreviews((p) => ({ ...p, [id]: { status: 'error', message: 'Could not load this translation.' } }));
+          if (!settled)
+            setPreviews((p) => ({
+              ...p,
+              [id]: { status: 'error', message: 'Could not load this translation.' },
+            }));
         }
       }
     })();
@@ -353,7 +437,12 @@ export function TranslationScene({ next, primaryRef }: SceneProps) {
       <p id={labelId} className="sr-only">
         Translation
       </p>
-      <div className="welcome-choices welcome-choices--tr" role="radiogroup" aria-labelledby={labelId} onKeyDown={onKeyDown}>
+      <div
+        className="welcome-choices welcome-choices--tr"
+        role="radiogroup"
+        aria-labelledby={labelId}
+        onKeyDown={onKeyDown}
+      >
         {TRANSLATIONS.map((t) => {
           const on = t.id === translation;
           const pv = previews[t.id];
@@ -411,7 +500,12 @@ export function TranslationScene({ next, primaryRef }: SceneProps) {
         })}
       </div>
       <SceneActions>
-        <Button variant="primary" size="lg" onClick={next} iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}>
+        <Button
+          variant="primary"
+          size="lg"
+          onClick={next}
+          iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}
+        >
           Read in {translationInfo(translation).abbr}
         </Button>
       </SceneActions>
@@ -426,7 +520,9 @@ const REMINDER_TITLE: TitlePart[] = [{ text: 'A gentle ' }, { text: 'reminder.',
 const PHASE_COPY: Record<Exclude<ReminderPhase, 'ask'>, { title: string; body: string }> = {
   denied: {
     title: 'Notifications are turned off for Selah.',
-    body: 'That is all right. Your time is saved, and you can allow notifications later from your browser and Settings.',
+    body: isNative()
+      ? 'That is all right. Your time is saved, and you can allow notifications later from Settings.'
+      : 'That is all right. Your time is saved, and you can allow notifications later from your browser and Settings.',
   },
   dismissed: {
     title: 'No answer yet.',
@@ -479,8 +575,15 @@ export function ReminderScene({ next, primaryRef }: SceneProps) {
       <WelcomeTitle parts={REMINDER_TITLE} />
       <AnimatePresence mode="wait" initial={false}>
         {phase === 'ask' ? (
-          <motion.div key="ask" className="welcome-reminder" exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}>
-            <SceneLede>Once a day, at a time you choose, Selah will let you know your reading is waiting.</SceneLede>
+          <motion.div
+            key="ask"
+            className="welcome-reminder"
+            exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
+          >
+            <SceneLede>
+              Once a day, at a time you choose, Selah will let you know your reading is waiting
+              {isNative() ? ', even when the app is closed.' : '.'}
+            </SceneLede>
             <motion.div className="welcome-time" {...fieldLayer}>
               <label htmlFor={inputId} className="welcome-question">
                 Remind me at
@@ -491,13 +594,20 @@ export function ReminderScene({ next, primaryRef }: SceneProps) {
                 type="time"
                 value={value}
                 step={300}
-                onChange={(e) => e.target.value && updateReminder({ time: normalizeTime(e.target.value, value) })}
+                onChange={(e) =>
+                  e.target.value && updateReminder({ time: normalizeTime(e.target.value, value) })
+                }
                 aria-describedby={presetsId}
               />
               <p className="welcome-hint" aria-live="polite">
                 Every day {timeOfDayPhrase(value)}, at {formatClock(value)}.
               </p>
-              <div className="welcome-presets" id={presetsId} role="group" aria-label="Suggested times">
+              <div
+                className="welcome-presets"
+                id={presetsId}
+                role="group"
+                aria-label="Suggested times"
+              >
                 {TIME_PRESETS.map((p) => (
                   <button
                     key={p.time}
@@ -514,7 +624,11 @@ export function ReminderScene({ next, primaryRef }: SceneProps) {
             </motion.div>
             <SceneActions
               secondary={
-                <Button variant="ghost" onClick={notNow} icon={<BellOff size={16} strokeWidth={1.7} aria-hidden />}>
+                <Button
+                  variant="ghost"
+                  onClick={notNow}
+                  icon={<BellOff size={16} strokeWidth={1.7} aria-hidden />}
+                >
                   Not now
                 </Button>
               }
@@ -544,21 +658,28 @@ export function ReminderScene({ next, primaryRef }: SceneProps) {
               {phase === 'ios-install' && (
                 <ol className="welcome-steps-list">
                   <li>
-                    <Share size={16} strokeWidth={1.7} aria-hidden /> Tap <strong>Share</strong> in Safari’s toolbar.
+                    <Share size={16} strokeWidth={1.7} aria-hidden /> Tap <strong>Share</strong> in
+                    Safari’s toolbar.
                   </li>
                   <li>
-                    <PlusSquare size={16} strokeWidth={1.7} aria-hidden /> Choose <strong>Add to Home Screen</strong>.
+                    <PlusSquare size={16} strokeWidth={1.7} aria-hidden /> Choose{' '}
+                    <strong>Add to Home Screen</strong>.
                   </li>
                   <li>
-                    <Bell size={16} strokeWidth={1.7} aria-hidden /> Open Selah from your Home Screen, then turn on reminders in
-                    Settings.
+                    <Bell size={16} strokeWidth={1.7} aria-hidden /> Open Selah from your Home
+                    Screen, then turn on reminders in Settings.
                   </li>
                 </ol>
               )}
               <p className="welcome-note__time tabular">Saved for {formatClock(value)}</p>
             </div>
             <div className="welcome-actions">
-              <Button variant="primary" size="lg" onClick={next} iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}>
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={next}
+                iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}
+              >
                 Continue
               </Button>
               <div className="welcome-actions__secondary">
@@ -576,7 +697,10 @@ export function ReminderScene({ next, primaryRef }: SceneProps) {
 
 // ───────────────────────────── 6 · Ready ─────────────────────────────
 
-const READY_TITLE: TitlePart[] = [{ text: 'Your first reading ' }, { text: 'is waiting.', em: true }];
+const READY_TITLE: TitlePart[] = [
+  { text: 'Your first reading ' },
+  { text: 'is waiting.', em: true },
+];
 
 export function ReadyScene({ primaryRef, onFinish }: SceneProps & { onFinish: () => void }) {
   usePrimary(primaryRef, onFinish);
@@ -594,7 +718,8 @@ export function ReadyScene({ primaryRef, onFinish }: SceneProps & { onFinish: ()
       <WelcomeTitle parts={READY_TITLE} />
       <motion.figure className="welcome-blessing" {...quoteLayer}>
         <blockquote className="scripture--quote">
-          The LORD bless you and keep you; the LORD make His face shine upon you and be gracious to you.
+          The LORD bless you and keep you; the LORD make His face shine upon you and be gracious to
+          you.
         </blockquote>
         <figcaption className="welcome-blessing__ref">Numbers 6:24–25</figcaption>
       </motion.figure>
@@ -604,7 +729,12 @@ export function ReadyScene({ primaryRef, onFinish }: SceneProps & { onFinish: ()
         <li>{reminder.enabled ? `Reminder at ${formatClock(reminder.time)}` : 'No reminder'}</li>
       </motion.ul>
       <SceneActions>
-        <Button variant="primary" size="lg" onClick={onFinish} iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}>
+        <Button
+          variant="primary"
+          size="lg"
+          onClick={onFinish}
+          iconRight={<ArrowRight size={18} strokeWidth={1.8} aria-hidden />}
+        >
           Open today’s reading
         </Button>
       </SceneActions>

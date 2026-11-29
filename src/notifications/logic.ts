@@ -83,7 +83,15 @@ export function eveningNudgeApplies(time: string): boolean {
 
 /** Today's Date for a local "HH:MM". */
 function todayAt(now: Date, minutes: number): Date {
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(minutes / 60), minutes % 60, 0, 0);
+  return new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate(),
+    Math.floor(minutes / 60),
+    minutes % 60,
+    0,
+    0,
+  );
 }
 
 // ───────────────────────────── is a reminder due? ─────────────────────────────
@@ -112,7 +120,12 @@ export function reminderDue(i: DueInput): ReminderKind | null {
   if (!i.enabled || i.completedToday) return null;
   const today = dayKey(i.now);
   const minutes = minutesOfDay(i.now);
-  if (i.eveningNudge && eveningNudgeApplies(i.time) && minutes >= EVENING_MINUTES && i.record.evening !== today) {
+  if (
+    i.eveningNudge &&
+    eveningNudgeApplies(i.time) &&
+    minutes >= EVENING_MINUTES &&
+    i.record.evening !== today
+  ) {
     return 'evening';
   }
   if (minutes >= reminderMinutes(i.time) && i.record.day !== today) return 'daily';
@@ -125,11 +138,17 @@ export function dueMoment(kind: ReminderKind, time: string, now: Date): Date {
 }
 
 /** The record after a reminder has been shown (or acknowledged). */
-export function markShown(record: NotifyRecord, kind: ReminderKind, now: Date, by: NonNullable<NotifyRecord['by']>): NotifyRecord {
+export function markShown(
+  record: NotifyRecord,
+  kind: ReminderKind,
+  now: Date,
+  by: NonNullable<NotifyRecord['by']>,
+): NotifyRecord {
   const today = dayKey(now);
   const next: NotifyRecord = { ...record, day: today, at: now.getTime(), by };
   // A reminder shown in the evening covers the nudge too — never two within the same evening.
-  if (kind === 'evening' || minutesOfDay(now) >= EVENING_MINUTES - EVENING_MIN_GAP) next.evening = today;
+  if (kind === 'evening' || minutesOfDay(now) >= EVENING_MINUTES - EVENING_MIN_GAP)
+    next.evening = today;
   return next;
 }
 
@@ -148,7 +167,10 @@ export function rearmForNewTime(record: NotifyRecord, time: string, now: Date): 
  * The next moment the page should wake up and look again: the reminder time, the evening nudge,
  * or just after midnight (to reset the badge) — whichever comes first.
  */
-export function nextWake(now: Date, s: { enabled: boolean; time: string; eveningNudge: boolean }): Date | null {
+export function nextWake(
+  now: Date,
+  s: { enabled: boolean; time: string; eveningNudge: boolean },
+): Date | null {
   if (!s.enabled) return null;
   const candidates: number[] = [];
   const add = (minutes: number) => {
@@ -158,12 +180,16 @@ export function nextWake(now: Date, s: { enabled: boolean; time: string; evening
   };
   add(reminderMinutes(s.time));
   if (s.eveningNudge && eveningNudgeApplies(s.time)) add(EVENING_MINUTES);
-  candidates.push(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5, 0).getTime());
+  candidates.push(
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5, 0).getTime(),
+  );
   return new Date(Math.min(...candidates));
 }
 
 /** The app badge shows while today's reading is still pending after the reminder time. */
-export function badgeWanted(i: Pick<DueInput, 'now' | 'enabled' | 'time' | 'completedToday'>): boolean {
+export function badgeWanted(
+  i: Pick<DueInput, 'now' | 'enabled' | 'time' | 'completedToday'>,
+): boolean {
   return i.enabled && !i.completedToday && minutesOfDay(i.now) >= reminderMinutes(i.time);
 }
 
@@ -201,7 +227,8 @@ export function decideLocalAction(i: LocalInput): LocalAction {
   const kind = reminderDue(i);
   if (!kind) return { type: 'none' };
   if (i.foreground) {
-    const fresh = i.fromPush || i.now.getTime() - dueMoment(kind, i.time, i.now).getTime() <= FRESH_MS;
+    const fresh =
+      i.fromPush || i.now.getTime() - dueMoment(kind, i.time, i.now).getTime() <= FRESH_MS;
     if (!fresh || i.onToday) return { type: 'ack', kind };
     return { type: 'toast', kind };
   }
@@ -227,7 +254,12 @@ export interface MessageInput {
 }
 
 /** Warm, plain, no exclamation marks. */
-export function composeReminder({ kind, ref, streak = 0, atRisk = streak > 0 }: MessageInput): ReminderMessage {
+export function composeReminder({
+  kind,
+  ref,
+  streak = 0,
+  atRisk = streak > 0,
+}: MessageInput): ReminderMessage {
   const keep = atRisk && streak >= 2 ? `keep your ${streak}-day streak` : '';
   if (kind === 'evening') {
     const body = ref
@@ -265,7 +297,10 @@ export const PUSH_UNAVAILABLE: PushConfig = { enabled: false, publicKey: null };
 
 /** base64url (or base64) → bytes. Throws on malformed input. */
 export function urlBase64ToUint8Array(value: string): Uint8Array<ArrayBuffer> {
-  const padded = value.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(value.length / 4) * 4, '=');
+  const padded = value
+    .replace(/-/g, '+')
+    .replace(/_/g, '/')
+    .padEnd(Math.ceil(value.length / 4) * 4, '=');
   const raw = atob(padded);
   const out = new Uint8Array(new ArrayBuffer(raw.length));
   for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
@@ -301,9 +336,15 @@ export function parsePushConfig(value: unknown): PushConfig {
 }
 
 /** Do a subscription's key and the server's current key match? */
-export function sameServerKey(subscriptionKey: ArrayBuffer | null | undefined, publicKey: string | null | undefined): boolean {
+export function sameServerKey(
+  subscriptionKey: ArrayBuffer | null | undefined,
+  publicKey: string | null | undefined,
+): boolean {
   if (!subscriptionKey || !publicKey) return false;
-  return uint8ToUrlBase64(subscriptionKey) === publicKey.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return (
+    uint8ToUrlBase64(subscriptionKey) ===
+    publicKey.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  );
 }
 
 export interface PushPrefs {
@@ -324,8 +365,15 @@ export interface PushState {
   todayRef?: string;
 }
 
-export function buildPushPrefs(s: { time: string; eveningNudge: boolean; name?: string }, tz: string): PushPrefs {
-  const prefs: PushPrefs = { time: normalizeClock(s.time), tz: tz || 'UTC', eveningNudge: Boolean(s.eveningNudge) };
+export function buildPushPrefs(
+  s: { time: string; eveningNudge: boolean; name?: string },
+  tz: string,
+): PushPrefs {
+  const prefs: PushPrefs = {
+    time: normalizeClock(s.time),
+    tz: tz || 'UTC',
+    eveningNudge: Boolean(s.eveningNudge),
+  };
   const name = (s.name ?? '').trim().slice(0, 60);
   if (name) prefs.name = name;
   return prefs;
@@ -336,7 +384,11 @@ interface DayLike {
   completedAt?: string;
 }
 
-export function buildPushState(days: Record<DayKey, DayLike | undefined>, today: DayKey, streak: number): PushState {
+export function buildPushState(
+  days: Record<DayKey, DayLike | undefined>,
+  today: DayKey,
+  streak: number,
+): PushState {
   const state: PushState = {};
   let last: DayKey | undefined;
   for (const day in days) {
@@ -366,7 +418,8 @@ const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1
 
 /** A same-origin path, or "/" for anything else (absolute URLs, protocol-relative, junk). */
 export function safePath(url: unknown): string {
-  if (typeof url !== 'string' || !url.startsWith('/') || url.startsWith('//') || url.includes('\\')) return '/';
+  if (typeof url !== 'string' || !url.startsWith('/') || url.startsWith('//') || url.includes('\\'))
+    return '/';
   return url;
 }
 

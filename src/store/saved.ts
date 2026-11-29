@@ -13,6 +13,8 @@ export interface SavedVerse {
   createdAt: string;
   color: SavedColor;
   note?: string;
+  /** ISO timestamp of the last edit (colour or note); absent until edited */
+  updatedAt?: string;
 }
 
 export interface SavedData {
@@ -50,7 +52,8 @@ export const useSaved = create<SavedState>()(
         set((s) => ({ verses: [v, ...s.verses] }));
         return v;
       },
-      update: (id, patch) => set((s) => ({ verses: s.verses.map((v) => (v.id === id ? { ...v, ...patch } : v)) })),
+      update: (id, patch) =>
+        set((s) => ({ verses: s.verses.map((v) => (v.id === id ? { ...v, ...patch, updatedAt: new Date().toISOString() } : v)) })),
       remove: (id) => {
         const v = get().verses.find((x) => x.id === id);
         if (v) set((s) => ({ verses: s.verses.filter((x) => x.id !== id) }));

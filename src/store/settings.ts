@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { TranslationId } from '@/lib/bible';
-import type { ReadingScope } from '@/lib/daily';
+import type { ReadingLength, ReadingScope } from '@/lib/daily';
 import { randomSeed } from '@/lib/rng';
 import { appStorage, STORAGE_KEYS } from './storage';
 
@@ -28,6 +28,8 @@ export interface SettingsData {
   translation: TranslationId;
   /** Pool the daily reading is drawn from */
   scope: ReadingScope;
+  /** Preferred length of the daily chapter */
+  readingLength: ReadingLength;
   /** Reader typography */
   readerScale: number; // 0.85 – 1.6
   readerLeading: number; // 1.5 – 2.1
@@ -64,6 +66,7 @@ export function defaultSettings(): SettingsData {
     name: '',
     translation: 'bsb',
     scope: 'whole',
+    readingLength: 'any',
     readerScale: 1,
     readerLeading: 1.75,
     readerFont: 'serif',
